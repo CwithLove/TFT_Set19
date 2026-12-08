@@ -1,0 +1,24 @@
+name: Import TFT Set 19 data
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-data.yml'
+      - 'scripts/download_data.py'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/download_data.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Import official localized TFT data"
+            git pull --rebase origin main
+            git push
+          fi
