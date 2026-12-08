@@ -7,12 +7,71 @@ const neighbors=p=>[[0,-1],[0,1],[-1,(p.r&1)-1],[-1,p.r&1],[1,(p.r&1)-1],[1,p.r&
 const key=p=>p.r*W+p.c;
 function path(u,target,occupied){const queue=[{p:{r:u.r,c:u.c},first:null}],seen=new Set([key(u)]);for(let i=0;i<queue.length;i++){const {p,first}=queue[i];if(distance(p,target)<=u.range)return first;for(const n of neighbors(p)){const k=key(n);if(seen.has(k)||occupied.has(k))continue;seen.add(k);queue.push({p:n,first:first||n})}}return null}
 function mitigation(value){return value>=0?100/(100+value):2-100/(100-value)}
-function create(placements,champions,seed=12345){let rng=seed>>>0;const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};const units=placements.map((p,i)=>{const c=champions[p.champ],s=c.stats,m=c.mana||{};return {...p,items:[...p.items],id:i,hp:s.hpStars?.[p.star-1]??s.hp,maxHp:s.hpStars?.[p.star-1]??s.hp,ad:s.adStars?.[p.star-1]??s.ad,as:s.as||0.65,armor:s.armor??0,mr:s.mr??0,range:s.hexRange??s.range??1,mana:m.start??0,maxMana:m.max??0,ap:100,crit:.25,attackAt:0,moveAt:0,damage:0,taken:0,shield:0,heal:0,stunUntil:0,casts:0,target:null,name:c.name}});return {units,random,time:0,shots:[],events:[],winner:null,skills:root.TFTSkills||{}}}
-function hit(state,u,v,amount,type="physical",crit=false){if(v.hp<=0)return;const dmg=Math.max(0,amount*(type==="true"?1:mitigation(type==="magic"?v.mr:v.armor)));const blocked=Math.min(v.shield,dmg);v.shield-=blocked;const loss=Math.min(v.hp,dmg-blocked);v.hp-=loss;u.damage+=loss+blocked;v.taken+=loss+blocked;state.events.push({kind:"hit",id:v.id,amount:Math.round(loss+blocked),crit,type,t:state.time});if(loss>0&&v.maxMana>4)v.mana=Math.min(v.maxMana,v.mana+Math.min(10,loss*.03))}
-function step(s,dt){if(s.winner!==null)return;s.time+=dt;const alive=()=>s.units.filter(u=>u.hp>0);for(const shot of s.shots){if(shot.done||shot.at>s.time)continue;shot.done=true;const u=s.units[shot.from],v=s.units[shot.to];if(v.hp>0)hit(s,u,v,shot.amount,"physical",shot.crit)}s.shots=s.shots.filter(x=>!x.done);
-for(const u of alive()){if(u.hp<=0||u.stunUntil>s.time)continue;const foes=alive().filter(v=>v.side!==u.side).sort((a,b)=>distance(u,a)-distance(u,b)||a.id-b.id);if(!foes.length)continue;const skill=s.skills[u.champ];if(skill&&u.maxMana>0&&u.mana>=u.maxMana){u.mana=0;u.casts++;skill({state:s,unit:u,enemies:foes,hit:(v,n,t)=>hit(s,u,v,n,t)});continue}
-let v=foes.find(v=>v.id===u.target)||foes[0];if(distance(u,v)>u.range){v=foes.find(v=>distance(u,v)<=u.range)||foes[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(alive().filter(x=>x!==u).map(key));let next=null;for(const enemy of foes){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){u.r=next.r;u.c=next.c;u.moveAt=s.time+.32}}continue}}
-if(u.champ==="DA_Sona19"||s.time<u.attackAt)continue;u.attackAt=s.time+1/Math.max(.1,u.as);u.target=v.id;const crit=s.random()<u.crit;const amount=u.ad*(crit?1.4:1);if(u.maxMana>4)u.mana=Math.min(u.maxMana,u.mana+10);s.shots.push({from:u.id,to:v.id,r:u.r,c:u.c,tr:v.r,tc:v.c,start:s.time,at:s.time+.12+distance(u,v)*.065,amount,crit})}
-const sides=[0,1].map(side=>alive().some(u=>u.side===side));if(!sides[0]||!sides[1]||s.time>=60)s.winner=sides[0]&&!sides[1]?0:sides[1]&&!sides[0]?1:-1;s.events=s.events.filter(e=>s.time-e.t<.8)}
-root.TFTCombat={W,H,distance,neighbors,path,create,step,hit,mitigation};
+// V0.2: shared effect API. Numerical defaults are provisional, not Riot's engine.
+const DEFAULTS=Object.freeze({attackMana:10,damageManaRate:.03,damageManaCap:10,castLock:1,critChance:.25,critMultiplier:1.4});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const living=s=>s.units.filter(u=>u.hp>0);
+const ordinaryMana=u=>u.maxMana>4;
+function emit(s,kind,u,extra={}){s.events.push({kind,id:u.id,t:s.time,...extra})}
+function create(placements,champions,seed=12345,options={}){
+ let rng=seed>>>0;const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
+ const units=placements.map((p,i)=>{const c=champions[p.champ],st=c.stats,m=c.mana||{},hp=st.hpStars?.[p.star-1]??st.hp,ad=st.adStars?.[p.star-1]??st.ad;
+ return {...p,items:[...p.items],traits:[...(c.traits||[])],role:c.role,id:i,name:c.name,
+ hp,maxHp:hp,baseHp:hp,ad,baseAd:ad,as:st.as||.65,baseAs:st.as||.65,armor:st.armor??0,mr:st.mr??0,range:st.hexRange??st.range??1,
+ mana:m.start??0,maxMana:m.max??0,manaRegen:0,attackMana:DEFAULTS.attackMana,manaLockedUntil:0,castLock:DEFAULTS.castLock,
+ ap:100,crit:DEFAULTS.critChance,critMultiplier:DEFAULTS.critMultiplier,precision:false,damageAmp:0,durability:0,omnivamp:0,healAmp:0,shieldAmp:0,
+ attackAt:0,moveAt:0,damage:0,taken:0,shield:0,shields:[],heal:0,shieldGranted:0,shieldAbsorbed:0,stunUntil:0,casts:0,attacks:0,target:null,
+ effects:[],counters:{},hooks:{}}});
+ const s={units,random,time:0,shots:[],events:[],winner:null,skills:{...(root.TFTSkills||{}),...(options.skills||{})},rules:{...DEFAULTS,...(options.rules||{})},modifiers:options.modifiers||[]};
+ for(const fn of s.modifiers)fn(s,api);
+ for(const u of units){u.hp=u.maxHp;u.mana=clamp(u.mana,0,u.maxMana)}
+ return s;
+}
+function stat(u,k){return (Number(u[k])||0)+u.effects.reduce((n,e)=>n+(e.kind==="stat"&&e.stat===k?e.value:0),0)}
+function has(u,kind){return u.effects.some(e=>e.kind===kind)}
+function mana(s,u,n,{ignoreLock=false}={}){if(u.hp<=0||!ordinaryMana(u)||(!ignoreLock&&s.time<u.manaLockedUntil))return 0;const before=u.mana;u.mana=clamp(u.mana+n,0,u.maxMana);return u.mana-before}
+function heal(s,source,u,amount){if(u.hp<=0)return 0;const reduction=clamp(stat(u,"wound"),0,1);const n=Math.min(u.maxHp-u.hp,Math.max(0,amount*(1+stat(u,"healAmp"))*(1-reduction)));u.hp+=n;if(source)source.heal+=n;if(n>0)emit(s,"heal",u,{amount:Math.round(n)});return n}
+function syncShield(u){u.shield=u.shields.reduce((n,x)=>n+x.amount,0)}
+function shield(s,source,u,amount,duration=4){if(u.hp<=0)return 0;const n=Math.max(0,amount*(1+stat(u,"shieldAmp")));if(n<=0)return 0;u.shields.push({amount:n,expires:s.time+Math.max(0,duration)});syncShield(u);if(source)source.shieldGranted+=n;emit(s,"shield",u,{amount:Math.round(n)});return n}
+function effect(s,u,e){if(u.hp<=0)return false;const entry={...e,expires:s.time+Math.max(0,e.duration??0)};if(e.key)u.effects=u.effects.filter(x=>x.key!==e.key);u.effects.push(entry);return true}
+function stun(s,u,duration){if(u.hp<=0||has(u,"unstoppable")||has(u,"ccImmune"))return false;u.stunUntil=Math.max(u.stunUntil,s.time+Math.max(0,duration));emit(s,"stun",u,{amount:"Stun"});return true}
+function hook(s,u,name,payload){const fn=u.hooks[name];if(typeof fn==="function")fn(payload,s,api);else if(Array.isArray(fn))for(const f of fn)f(payload,s,api)}
+function on(u,name,fn){if(!u.hooks[name])u.hooks[name]=[];u.hooks[name].push(fn)}
+function hit(s,u,v,amount,type="physical",critical=false,opts={}){
+ if(v.hp<=0||!Number.isFinite(amount)||amount<=0)return 0;
+ const crit=opts.canCrit? s.random()<clamp(stat(u,"crit"),0,1):critical;
+ const raw=amount*(opts.canCrit&&crit?stat(u,"critMultiplier"):1);
+ const resist=type==="magic"?stat(v,"mr")*(1-clamp(stat(v,"shred"),0,1)):stat(v,"armor")*(1-clamp(stat(v,"sunder"),0,1));
+ const mult=type==="true"?1:mitigation(resist*(1-clamp(opts.penetration||0,0,1)));
+ const dmg=Math.max(0,raw*(1+stat(u,"damageAmp"))*(1-clamp(stat(u,"weaken"),0,1))*(1+stat(v,"vulnerable"))*mult*(type==="true"?1:1-clamp(stat(v,"durability"),0,.95)));
+ let remaining=dmg;v.shields.sort((a,b)=>a.expires-b.expires);for(const sh of v.shields){const blocked=Math.min(sh.amount,remaining);sh.amount-=blocked;remaining-=blocked;v.shieldAbsorbed+=blocked;if(remaining<=0)break}v.shields=v.shields.filter(x=>x.amount>1e-8);syncShield(v);
+ const loss=Math.min(v.hp,remaining),absorbed=dmg-remaining,total=loss+absorbed;v.hp=Math.max(0,v.hp-loss);u.damage+=total;v.taken+=total;
+ emit(s,"hit",v,{amount:Math.round(total),crit,type});
+ if(loss>0)mana(s,v,Math.min(s.rules.damageManaCap,loss*s.rules.damageManaRate));
+ if(total>0&&u.hp>0&&stat(u,"omnivamp")>0)heal(s,u,u,total*stat(u,"omnivamp"));
+ const payload={source:u,target:v,amount:total,hpDamage:loss,absorbed,type,crit,kind:opts.kind||"damage"};
+ if(!opts.noHooks){hook(s,u,"damage",payload);hook(s,v,"damaged",payload);if(v.hp<=0){hook(s,u,"kill",payload);hook(s,v,"death",payload)}}
+ return total;
+}
+function spell(s,u,v,amount,type="magic",options={}){return hit(s,u,v,amount,type,false,{...options,kind:"spell",canCrit:options.canCrit??!!u.precision})}
+function tick(s,u,dt){u.effects=u.effects.filter(e=>e.expires>s.time);u.shields=u.shields.filter(x=>x.expires>s.time);syncShield(u);if(stat(u,"manaRegen"))mana(s,u,stat(u,"manaRegen")*dt);hook(s,u,"tick",{unit:u,dt})}
+function launch(s,u,v,amount,crit){s.shots.push({from:u.id,to:v.id,r:u.r,c:u.c,tr:v.r,tc:v.c,start:s.time,at:s.time+.12+distance(u,v)*.065,amount,crit})}
+function step(s,dt){
+ if(s.winner!==null||!Number.isFinite(dt)||dt<=0)return;s.time+=dt;
+ for(const u of living(s))tick(s,u,dt);
+ for(const shot of s.shots){if(shot.done||shot.at>s.time)continue;shot.done=true;const u=s.units[shot.from],v=s.units[shot.to];if(v.hp>0){const n=hit(s,u,v,shot.amount,"physical",shot.crit,{kind:"attack"});hook(s,u,"attackHit",{source:u,target:v,amount:n,crit:shot.crit})}}s.shots=s.shots.filter(x=>!x.done);
+ for(const u of living(s)){if(u.hp<=0||u.stunUntil>s.time)continue;
+ const foes=living(s).filter(v=>v.side!==u.side).sort((a,b)=>distance(u,a)-distance(u,b)||a.id-b.id);if(!foes.length)continue;
+ const skill=s.skills[u.champ],canCast=typeof skill==="function"&&ordinaryMana(u)&&u.mana>=u.maxMana&&s.time>=u.manaLockedUntil;
+ if(canCast){u.mana=0;u.casts++;u.manaLockedUntil=s.time+u.castLock;emit(s,"cast",u,{amount:"CAST"});const context={state:s,unit:u,enemies:foes,allies:living(s).filter(v=>v.side===u.side),api,hit:(v,n,t,o)=>spell(s,u,v,n,t,o)};hook(s,u,"cast",context);skill(context);continue}
+ let v=foes.find(v=>v.id===u.target)||foes[0];if(distance(u,v)>u.range){v=foes.find(v=>distance(u,v)<=u.range)||foes[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(living(s).filter(x=>x!==u).map(key));let next=null;for(const enemy of foes){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){u.r=next.r;u.c=next.c;u.moveAt=s.time+.32}}continue}}
+ if(u.champ==="DA_Sona19"||s.time<u.attackAt)continue;
+ u.attackAt=s.time+1/Math.max(.1,stat(u,"as"));u.target=v.id;u.attacks++;
+ const crit=s.random()<clamp(stat(u,"crit"),0,1),amount=stat(u,"ad")*(crit?stat(u,"critMultiplier"):1);
+ mana(s,u,u.attackMana);hook(s,u,"attack",{source:u,target:v,amount,crit});launch(s,u,v,amount,crit);
+ }
+ const sides=[0,1].map(side=>living(s).some(u=>u.side===side));if(!sides[0]||!sides[1]||s.time>=60)s.winner=sides[0]&&!sides[1]?0:sides[1]&&!sides[0]?1:-1;s.events=s.events.filter(e=>s.time-e.t<.8);
+}
+const api={W,H,distance,neighbors,path,create,step,hit,spell,mitigation,stat,mana,heal,shield,effect,stun,on,living,DEFAULTS};
+root.TFTCombat=api;
 })(typeof globalThis!=="undefined"?globalThis:window);
