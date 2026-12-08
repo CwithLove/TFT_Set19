@@ -62,9 +62,44 @@ DA_Artifact_SeekersArmguard:{"seeker":20},
 DA_Artifact_Hullcrusher:{"hull":true},
 DA_Artifact_LightshieldCrest:{"lightshield":true},
 DA_Item_Artifact_TalismanOfAscension:{"ascension":true},
-DA_Artifact_TitanicHydra:{"hydra":true}
+DA_Artifact_TitanicHydra:{"hydra":true},
+DA_BrambleVest:{"hpPct":0.06,"bramble":[0.05,100]},
+DA_BrambleVestRadiant:{"hpPct":0.12,"bramble":[0.1,200]},
+DA_EdgeOfNight:{"escape":0.15},
+DA_EdgeOfNightRadiant:{"escape":1},
+DA_Evenshroud:{"aura":["sunder",2],"earlyResist":[15,15]},
+DA_EvenshroudRadiant:{"aura":["sunder",3],"earlyResist":[50,20]},
+DA_IonicSpark:{"aura":["shred",2],"zap":1.5},
+DA_IonicSparkRadiant:{"aura":["shred",2],"zap":3},
+DA_Morellonomicon:{"burn":[0.01,10]},
+DA_MorellonomiconRadiant:{"burn":[0.02,10]},
+DA_RedBuff:{"burn":[0.01,5]},
+DA_RedBuffRadiant:{"burn":[0.02,5]},
+DA_ProtectorsVow:{"mana":20,"vow":[15,0.2]},
+DA_ProtectorsVowRadiant:{"mana":40,"vow":[30,0.5]},
+DA_SteraksGage:{"sterak":[0.4,4]},
+DA_SteraksGageRadiant:{"sterak":[0.8,6]},
+DA_StrikersFlail:{"flail":0.05},
+DA_StrikersFlailRadiant:{"flail":0.1},
+DA_SunfireCape:{"hpPct":0.08,"sunfire":0.01},
+DA_SunfireCape_Radiant:{"hpPct":0.16,"sunfire":0.02},
+DA_HandOfJusticeRadiant:{"justice":[0.35,0.25]},
+DA_Artifact_BlightingJewel:{"jewel":true},
+DA_Artifact_CappaJuice:{"hat":true},
+DA_Artifact_Dawncore:{"dawncore":true},
+DA_Artifact_DeathsDefiance:{"delayDamage":0.5},
+DA_Artifact_Fishbones:{"range":2,"randomTarget":true},
+DA_Artifact_ForbiddenIdol:{"shieldConversion":0.4},
+DA_Artifact_GoldCollector:{"executeThreshold":0.12},
+DA_Artifact_HellfireHatchet:{"hatchet":true},
+DA_Artifact_HorizonFocus:{"horizon":true},
+DA_Artifact_LudensTempest:{"luden":true},
+DA_Artifact_Manazane:{"manazane":true},
+DA_Artifact_Mittens:{"mittens":true},
+DA_Artifact_VoidGauntlet:{"voidGauntlet":true},
+DA_Artifact_ZhonyasParadox:{"zhonya":true}
 };
-function apply(s,E){for(const u of s.units){u.itemStacks=u.items.map(id=>{const d=definitions[id];return d?.titan?{count:0,max:25}:d?.kraken?{count:0,max:15}:d?.mogul?{count:0,max:35}:(d?.timeStack||d?.apStack||d?.flicker||d?.seeker||d?.rangeKill)?{count:0,max:null}:null});let hp=0,hpPct=0,ad=0,as=0;const start=[];for(const [i,id] of u.items.entries()){const d=definitions[id];if(!d)continue;hp+=d.hp||0;hpPct+=d.hpPct||0;ad+=d.adPct||0;as+=d.asPct||0;for(const k of ["ap","armor","mr","mana","crit","damageAmp","omnivamp","healAmp","shieldAmp","attackMana","manaRegen","range","adAmp","apAmp","tankAmp","manaGainAmp"])u[k]=(u[k]||0)+(d[k]||0);if(d.precision){if(u.precision)u.critMultiplier+=.10;u.precision=true}
+function apply(s,E){for(const u of s.units){u.itemStacks=u.items.map(id=>{const d=definitions[id];return d?.titan?{count:0,max:25}:d?.kraken?{count:0,max:15}:d?.mogul?{count:0,max:35}:d?.flail?{count:0,max:4}:(d?.timeStack||d?.apStack||d?.flicker||d?.seeker||d?.rangeKill||d?.hat||d?.dawncore||d?.voidGauntlet)?{count:0,max:null}:null});let hp=0,hpPct=0,ad=0,as=0;const start=[];for(const [i,id] of u.items.entries()){const d=definitions[id];if(!d)continue;hp+=d.hp||0;hpPct+=d.hpPct||0;ad+=d.adPct||0;as+=d.asPct||0;for(const k of ["ap","armor","mr","mana","crit","damageAmp","omnivamp","healAmp","shieldAmp","attackMana","manaRegen","range","adAmp","apAmp","tankAmp","manaGainAmp"])u[k]=(u[k]||0)+(d[k]||0);if(d.precision){if(u.precision)u.critMultiplier+=.10;u.precision=true}
 if(d.timeStack)E.on(u,"tick",()=>{const n=Math.floor(s.time+1e-8),stack=u.itemStacks[i],delta=n-stack.count;if(delta>0){stack.count=n;u.as+=u.baseAs*d.timeStack*delta}});
 if(d.gargoyle)E.on(u,"tick",()=>{const n=E.living(s).filter(v=>v.side!==u.side&&v.target===u.id).length;for(const k of ["armor","mr"])E.effect(s,u,{kind:"stat",stat:k,value:n*d.gargoyle,duration:.15,key:id+i+k})});
 if(d.lowShield){let used=false;E.on(u,"damaged",()=>{if(!used&&u.hp>0&&u.hp/u.maxHp<=(d.threshold??.4)){used=true;E.shield(s,u,u,u.maxHp*d.lowShield,5);u.omnivamp+=d.triggerVamp||0}})}
@@ -79,7 +114,7 @@ if(d.unstoppable)start.push(()=>E.effect(s,u,{kind:"unstoppable",duration:d.unst
 if(d.asLock)u.asLock=d.asLock;
 if(d.roleBonus){if(/Tank|Fighter/.test(u.role)){u.armor+=d.roleBonus[0];u.mr+=d.roleBonus[0]}else{ad+=d.roleBonus[1];u.ap+=100*d.roleBonus[1]}}
 if(d.startShield)start.push(()=>E.shield(s,u,u,u.maxHp*d.startShield,8));
-if(d.nashor)E.on(u,"attack",({crit})=>E.mana(s,u,d.nashor*(crit?2:1)));
+if(d.nashor)E.on(u,"attack",({crit})=>E.mana(s,u,d.nashor+(crit?2:0)));
 if(d.heart)E.on(u,"tick",()=>E.effect(s,u,{kind:"stat",stat:"durability",value:u.hp/u.maxHp>.5?d.heart[1]:d.heart[0],duration:.15,key:id+i}));
 if(d.sunder||d.shred)E.on(u,"damage",({target,kind})=>{if(kind!=="attack"&&kind!=="spell")return;const stat=d.sunder?"sunder":"shred";E.effect(s,target,{kind:"stat",stat,value:.3,duration:d[stat],key:"item-"+stat})});
 if(d.allyHeal)E.on(u,"damage",({amount})=>{const target=allies().sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];if(target)E.heal(s,u,target,amount*d.allyHeal)});
@@ -87,12 +122,37 @@ if(d.flicker)E.on(u,"attack",()=>{stack.count++;u.as+=u.baseAs*.04;if(stack.coun
 if(d.mogul)E.on(u,"damaged",()=>{if(stack.count<35&&u.hp>0){stack.count++;u.armor++;u.mr++;u.maxHp+=3;u.hp+=3}});
 if(d.rangeKill)E.on(u,"kill",()=>{stack.count++;u.range+=d.rangeKill});
 if(d.seeker)E.on(u,"kill",()=>{stack.count++;u.armor+=d.seeker;u.mr+=d.seeker;u.ap+=d.seeker});
-if(d.stunAttack)E.on(u,"attackHit",({target})=>E.stun(s,target,d.stunAttack));
+if(d.stunAttack)E.on(u,"attackHit",({target})=>E.stun(s,target,d.stunAttack,u));
 if(d.shiv){let n=0;E.on(u,"attackHit",({target})=>{if(++n%3!==0)return;for(const v of foes().sort((a,b)=>E.distance(a,target)-E.distance(b,target)).slice(0,6))E.hit(s,u,v,15+.35*E.stat(u,"ap"),"magic",false,{kind:"item"})})}
 if(d.hull&&allies().every(v=>v===u||E.distance(u,v)>1)){hp+=500;ad+=.15;u.ap+=15}
 if(d.lightshield){const cast=v=>E.shield(s,u,v,.7*(E.stat(u,"armor")+E.stat(u,"mr")),5);periodic(3,()=>{const v=allies().sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];if(v)cast(v)});E.on(u,"death",()=>allies().forEach(cast))}
 if(d.ascension){let used=false;E.on(u,"tick",()=>{if(!used&&s.time>=22){used=true;u.hp+=u.maxHp;u.maxHp*=2;u.manaRegen+=12;u.damageAmp+=1.2}})}
 if(d.hydra)E.on(u,"attackHit",({target})=>{for(const v of foes().filter(v=>E.distance(target,v)<=1))E.hit(s,u,v,.02*u.maxHp+.04*E.stat(u,"ad"),"physical",false,{kind:"item"})});
+if(d.bramble){u.attackReduction=(u.attackReduction||0)+d.bramble[0];let ready=0;E.on(u,"damaged",({kind})=>{if(kind!=="attack"||s.time<ready||u.hp<=0)return;ready=s.time+2;for(const v of foes().filter(v=>E.distance(u,v)<=1))E.hit(s,u,v,d.bramble[1],"magic",false,{kind:"item"})})}
+const onceBelow=(threshold,fn)=>{let used=false;E.on(u,"damaged",()=>{if(!used&&u.hp>0&&u.hp/u.maxHp<=threshold){used=true;fn()}})};
+if(d.escape)onceBelow(.4,()=>{u.effects=u.effects.filter(e=>e.kind!=="burn"&&!(e.kind==="stat"&&["wound","sunder","shred","weaken","vulnerable","slow"].includes(e.stat)));u.stunUntil=s.time;E.effect(s,u,{kind:"untargetable",duration:.5});E.heal(s,u,u,(u.maxHp-u.hp)*d.escape)});
+if(d.earlyResist)start.push(()=>{for(const k of ["armor","mr"])E.effect(s,u,{kind:"stat",stat:k,value:d.earlyResist[0],duration:d.earlyResist[1],key:id+i+k})});
+if(d.aura)E.on(u,"tick",()=>{for(const v of foes().filter(v=>E.distance(u,v)<=d.aura[1]))E.effect(s,v,{kind:"stat",stat:d.aura[0],value:.3,duration:.1,key:"aura-"+d.aura[0]})});
+if(d.zap)E.on(u,"enemyCast",({unit,manaSpent})=>{if(E.distance(u,unit)<=2)E.hit(s,u,unit,manaSpent*d.zap,"magic",false,{kind:"item"})});
+const burn=(v,pct,duration)=>{if(v.statusImmune)return;const old=v.effects.find(e=>e.kind==="burn");if(old&&old.value>pct)return;E.effect(s,v,{kind:"burn",value:pct,source:u,next:old?.next??s.time+1,duration,key:"burn"});E.effect(s,v,{kind:"stat",stat:"wound",value:.33,duration,key:"wound"})};
+if(d.burn)E.on(u,"damage",({target,kind})=>{if(kind==="attack"||kind==="spell")burn(target,...d.burn)});
+if(d.sunfire)periodic(2,()=>{const v=foes().filter(v=>E.distance(u,v)<=2).sort((a,b)=>Number(E.has(a,"burn"))-Number(E.has(b,"burn"))||a.id-b.id)[0];if(v)burn(v,d.sunfire,10)});
+if(d.vow)onceBelow(.4,()=>{E.mana(s,u,d.vow[0]);E.shield(s,u,u,u.maxHp*d.vow[1],5)});
+if(d.sterak)onceBelow(.6,()=>{E.shield(s,u,u,u.maxHp*d.sterak[0],d.sterak[1]);const sh=u.shields.at(-1);if(sh)sh.decay=sh.amount/d.sterak[1]});
+if(d.flail){const times=[];E.on(u,"damage",({crit})=>{if(!crit)return;while(times.length&&times[0]<=s.time)times.shift();if(times.length===4)times.shift();times.push(s.time+5)});E.on(u,"tick",()=>{while(times.length&&times[0]<=s.time)times.shift();stack.count=times.length;E.effect(s,u,{kind:"stat",stat:"damageAmp",value:times.length*d.flail,duration:.1,key:id+i})})}
+if(d.justice)E.on(u,"tick",()=>{const high=u.hp/u.maxHp>.5;for(const [k,value] of [["ad",u.baseAd*d.justice[0]*(high?2:1)],["ap",100*d.justice[0]*(high?2:1)],["omnivamp",d.justice[1]*(high?1:2)]])E.effect(s,u,{kind:"stat",stat:k,value,duration:.1,key:id+i+k})});
+if(d.jewel)E.on(u,"damage",({target,type})=>{if(type==="magic"){if(target.mr<=0)E.mana(s,u,2);else target.mr=Math.max(0,target.mr-3)}});
+if(d.hat){E.on(u,"kill",()=>{stack.count++;u.ad+=u.baseAd*.01;u.ap+=1});E.on(u,"death",()=>{stack.count=Math.floor(stack.count*.8)})}
+if(d.dawncore){u.maxMana=Math.max(15,u.maxMana-10);E.on(u,"cast",()=>{stack.count++;u.maxMana=Math.max(15,u.maxMana*.95)})}
+for(const k of ["delayDamage","shieldConversion","executeThreshold"])if(d[k])u[k]=(u[k]||0)+d[k];
+if(d.randomTarget)u.randomTarget=true;
+if(d.hatchet){E.on(u,"attackHit",({target})=>E.hit(s,u,target,u.maxHp*.03,"physical",false,{kind:"item"}));E.on(u,"tick",()=>E.effect(s,u,{kind:"stat",stat:"as",value:u.baseAs*1.5*(1-u.hp/u.maxHp),duration:.1,key:id+i}))}
+if(d.horizon)E.on(u,"stunned",({target})=>E.hit(s,u,target,target.maxHp*.3,"magic",false,{kind:"item"}));
+if(d.luden)E.on(u,"kill",({target,overkill})=>{for(const v of foes().sort((a,b)=>E.distance(a,target)-E.distance(b,target)).slice(0,2))E.hit(s,u,v,130+overkill,"magic",false,{kind:"item",noHooks:true})});
+if(d.manazane){let until=0,used=false;E.on(u,"cast",()=>{if(!used){used=true;until=s.time+5}});E.on(u,"tick",({dt})=>{if(s.time<=until&&used)E.mana(s,u,22*dt,{ignoreLock:true})})}
+if(d.mittens){u.statusImmune=true;u.moveSpeed=1.5}
+if(d.voidGauntlet){periodic(1,()=>stack.count++);E.on(u,"death",()=>{const targets=foes().filter(v=>E.distance(u,v)<=4);for(const v of targets)E.hit(s,u,v,u.maxHp*(.3+.025*stack.count)/targets.length,"magic",false,{kind:"item"})})}
+if(d.zhonya)onceBelow(.4,()=>{for(const k of ["invulnerable","untargetable","unstoppable"])E.effect(s,u,{kind:k,duration:3});u.stunUntil=s.time});
 }u.maxHp=(u.baseHp+hp)*(1+hpPct);u.ad+=u.baseAd*ad;u.as+=u.baseAs*as;for(const fn of start)fn();}}
-root.TFTItems={definitions,apply,provisional:true,source:'https://mobalytics.gg/tft/items/combined',hasStacks:id=>{const d=definitions[id];return !!(d&&(d.titan||d.kraken||d.mogul||d.timeStack||d.apStack||d.flicker||d.seeker||d.rangeKill))}};
+root.TFTItems={definitions,apply,provisional:true,source:'https://mobalytics.gg/tft/items/combined',hasStacks:id=>{const d=definitions[id];return !!(d&&(d.titan||d.kraken||d.mogul||d.timeStack||d.apStack||d.flicker||d.seeker||d.rangeKill||d.flail||d.hat||d.dawncore||d.voidGauntlet))}};
 })(globalThis);
