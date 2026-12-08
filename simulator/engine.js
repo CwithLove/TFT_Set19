@@ -5,7 +5,20 @@ const cube=(r,c)=>{const x=c-(r-(r&1))/2,z=r;return [x,-x-z,z]};
 const distance=(a,b)=>{const x=cube(a.r,a.c),y=cube(b.r,b.c);return Math.max(...x.map((v,i)=>Math.abs(v-y[i])))};
 const neighbors=p=>[[0,-1],[0,1],[-1,(p.r&1)-1],[-1,p.r&1],[1,(p.r&1)-1],[1,p.r&1]].map(([dr,dc])=>({r:p.r+dr,c:p.c+dc})).filter(x=>x.r>=0&&x.r<H&&x.c>=0&&x.c<W);
 const key=p=>p.r*W+p.c;
-function path(u,target,occupied){const queue=[{p:{r:u.r,c:u.c},first:null}],seen=new Set([key(u)]);for(let i=0;i<queue.length;i++){const {p,first}=queue[i];if(distance(p,target)<=u.range)return first;for(const n of neighbors(p)){const k=key(n);if(seen.has(k)||occupied.has(k))continue;seen.add(k);queue.push({p:n,first:first||n})}}return null}
+// Search reachable attack positions once, rather than choosing an enemy by straight-line distance.
+function plan(u,targets,occupied){
+ const queue=[{p:{r:u.r,c:u.c},first:null,steps:0}],seen=new Set([key(u)]);let best=null;
+ for(let i=0;i<queue.length;i++){const node=queue[i];if(best&&node.steps>best.steps)break;
+ for(const v of targets){const d=distance(node.p,v);if(d>u.range)continue;
+ const rank=[node.steps,v.id===u.target?0:1,distance(u,v),u.range-d,node.first?distance(node.first,v):0,v.id,key(node.p)];
+ if(!best||rank.some((x,j)=>x<best.rank[j]&&rank.slice(0,j).every((y,k)=>y===best.rank[k])))best={...node,target:v,rank};
+ }
+ if(best)continue;
+ const ns=neighbors(node.p).sort((a,b)=>Math.min(...targets.map(v=>distance(a,v)))-Math.min(...targets.map(v=>distance(b,v)))||key(a)-key(b));
+ for(const n of ns){const k=key(n);if(seen.has(k)||occupied.has(k))continue;seen.add(k);queue.push({p:n,first:node.first||n,steps:node.steps+1})}
+ }return best;
+}
+function path(u,target,occupied){return plan(u,[target],occupied)?.first||null}
 function mitigation(value){return value>=0?100/(100+value):2-100/(100-value)}
 // V0.2: shared effect API. Numerical defaults are provisional, not Riot's engine.
 const DEFAULTS=Object.freeze({attackMana:10,damageManaRate:.03,damageManaCap:10,castLock:1,critChance:.25,critMultiplier:1.4});
@@ -67,7 +80,10 @@ function step(s,dt){
  const foes=living(s).filter(v=>v.side!==u.side&&!has(v,"untargetable")).sort((a,b)=>distance(u,a)-distance(u,b)||a.id-b.id);if(!foes.length)continue;
  const skill=s.skills[u.champ],canCast=typeof skill==="function"&&ordinaryMana(u)&&u.mana>=u.maxMana&&s.time>=u.manaLockedUntil;
  if(canCast){u.mana=0;u.casts++;const timing=root.TFTSkillKit?.timings[u.champ];u.manaLockedUntil=s.time+(timing?.manaLock??u.castLock);u.actionLockedUntil=s.time+(timing?.cast??0);emit(s,"cast",u,{amount:"CAST"});const context={manaSpent:u.maxMana,state:s,unit:u,enemies:foes,allies:living(s).filter(v=>v.side===u.side),api,hit:(v,n,t,o)=>spell(s,u,v,n,t,o)};hook(s,u,"cast",context);for(const v of living(s).filter(v=>v.side!==u.side))hook(s,v,"enemyCast",context);if(u.hp>0)skill(context);continue}
- const attackable=foes.filter(v=>!has(v,"attackUntargetable"));if(!attackable.length)continue;let v=attackable.find(v=>v.id===u.target)||attackable[0];if(u.pullTarget&&distance(u,v)>1){const occupied=new Set(living(s).map(key));const p=neighbors(u).filter(n=>!occupied.has(key(n))).sort((a,b)=>distance(a,v)-distance(b,v))[0];if(p){v.r=p.r;v.c=p.c}}if(distance(u,v)>u.range){v=attackable.find(v=>distance(u,v)<=u.range)||attackable[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(living(s).filter(x=>x!==u).map(key));let next=null;for(const enemy of attackable){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){const duration=.55/(u.moveSpeed||1);u.motion={r:u.r,c:u.c,start:s.time,end:s.time+duration};u.r=next.r;u.c=next.c;u.moveAt=s.time+duration}}continue}}
+ const attackable=foes.filter(v=>!has(v,"attackUntargetable"));if(!attackable.length)continue;
+ let v=attackable.find(v=>v.id===u.target&&distance(u,v)<=u.range)||attackable.find(v=>distance(u,v)<=u.range);
+ if(!v){if(s.time<u.moveAt)continue;const occupied=new Set(living(s).filter(x=>x!==u).map(key));const route=plan(u,attackable,occupied);if(!route)continue;v=route.target;u.target=v.id;if(u.pullTarget&&distance(u,v)>1){const p=neighbors(u).filter(n=>!occupied.has(key(n))).sort((a,b)=>distance(a,v)-distance(b,v)||key(a)-key(b))[0];if(p){v.r=p.r;v.c=p.c;v.motion=null}}if(distance(u,v)>u.range){if(route.first){const duration=.55/(u.moveSpeed||1);u.motion={r:u.r,c:u.c,start:s.time,end:s.time+duration};u.r=route.first.r;u.c=route.first.c;u.moveAt=s.time+duration}continue}}
+ u.target=v.id;
  if(u.champ==="DA_Sona19"||s.time<u.attackAt)continue;
  if(u.randomTarget){const targets=attackable.filter(x=>distance(u,x)<=u.range);if(targets.length)v=targets[Math.floor(s.random()*targets.length)]}u.attackAt=s.time+1/Math.max(.1,stat(u,"as"));u.target=v.id;u.attacks++;
  const crit=s.random()<clamp(stat(u,"crit"),0,1),amount=stat(u,"ad")*(crit?stat(u,"critMultiplier"):1);
@@ -76,6 +92,6 @@ function step(s,dt){
  const sides=[0,1].map(side=>living(s).some(u=>u.side===side));if(!sides[0]||!sides[1]||s.time>=60)s.winner=sides[0]&&!sides[1]?0:sides[1]&&!sides[0]?1:-1;s.events=s.events.filter(e=>s.time-e.t<.8);
 }
 function spawn(s,source,p,stats){const occupied=new Set(living(s).map(key));const candidates=[];for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(!occupied.has(key({r,c})))candidates.push({r,c});const pos=candidates.sort((a,b)=>distance(a,p)-distance(b,p)||key(a)-key(b))[0];if(!pos)return null;const u={...source,...stats,...pos,id:s.units.length,uid:'summon-'+s.units.length,side:source.side,summon:true,traits:[],items:[],effects:[],hooks:{},counters:{},traitStacks:{},itemStacks:[],shields:[],shield:0,shieldGranted:0,shieldAbsorbed:0,shieldReceived:0,healReceived:0,heal:0,damage:0,taken:0,casts:0,attacks:0,target:null,deathNotified:false,motion:null,stunUntil:0,attackAt:s.time,moveAt:s.time,manaLockedUntil:0,redirectTo:null,redirectPct:0,delayDamage:0,deferred:[],executeThreshold:0,omnivamp:0,healAmp:0,shieldAmp:0,precision:false,damageAmp:0,durability:0,crit:.25,critMultiplier:1.4,attackMana:10,manaRegen:0,ap:100,mana:0,maxMana:0,role:'ADTank',range:1,baseAs:stats.as,baseAd:stats.ad,baseHp:stats.maxHp,hp:stats.maxHp};for(const k of ['asLock','convertBonusToAP','pullTarget','randomTarget','statusImmune','adAmp','apAmp','tankAmp','attackReduction','shieldConversion','abilityReduction','moveSpeed','manaGainAmp','mounted','encoreFactor'])delete u[k];s.units.push(u);return u}
-const api={schedule,projectile,spawn,has,W,H,distance,neighbors,path,create,step,hit,spell,mitigation,stat,mana,heal,shield,effect,stun,on,living,DEFAULTS};
+const api={schedule,projectile,spawn,has,W,H,distance,neighbors,path,plan,create,step,hit,spell,mitigation,stat,mana,heal,shield,effect,stun,on,living,DEFAULTS};
 root.TFTCombat=api;
 })(typeof globalThis!=="undefined"?globalThis:window);
