@@ -32,47 +32,47 @@ function has(u,kind){return u.effects.some(e=>e.kind===kind)}
 function mana(s,u,n,{ignoreLock=false}={}){if(u.hp<=0||!ordinaryMana(u)||(!ignoreLock&&s.time<u.manaLockedUntil))return 0;const before=u.mana;u.mana=clamp(u.mana+n*(1+(u.manaGainAmp||0)),0,u.maxMana);return u.mana-before}
 function heal(s,source,u,amount){if(u.hp<=0)return 0;const reduction=clamp(stat(u,"wound"),0,1);const n=Math.min(u.maxHp-u.hp,Math.max(0,amount*(1+stat(u,"healAmp"))*(1-reduction)));u.hp+=n;if(source)source.heal+=n;if(n>0)emit(s,"heal",u,{amount:Math.round(n)});return n}
 function syncShield(u){u.shield=u.shields.reduce((n,x)=>n+x.amount,0)}
-function shield(s,source,u,amount,duration=4){if(u.hp<=0)return 0;const n=Math.max(0,amount*(1+stat(u,"shieldAmp")));if(n<=0)return 0;u.shields.push({amount:n,expires:s.time+Math.max(0,duration)});syncShield(u);if(source)source.shieldGranted+=n;emit(s,"shield",u,{amount:Math.round(n)});return n}
-function effect(s,u,e){if(u.hp<=0)return false;const entry={...e,expires:s.time+Math.max(0,e.duration??0)};if(e.key)u.effects=u.effects.filter(x=>x.key!==e.key);u.effects.push(entry);return true}
-function stun(s,u,duration){if(u.hp<=0||has(u,"unstoppable")||has(u,"ccImmune"))return false;u.stunUntil=Math.max(u.stunUntil,s.time+Math.max(0,duration));emit(s,"stun",u,{amount:"Stun"});return true}
+function shield(s,source,u,amount,duration=4){if(u.hp<=0)return 0;let n=Math.max(0,amount*(1+stat(u,"shieldAmp")));if(u.shieldConversion){const hp=n*Math.min(1,u.shieldConversion);u.maxHp+=hp;u.hp+=hp;n-=hp;}if(n<=0)return 0;u.shields.push({amount:n,expires:s.time+Math.max(0,duration)});syncShield(u);if(source)source.shieldGranted+=n;emit(s,"shield",u,{amount:Math.round(n)});return n}
+function effect(s,u,e){if(u.hp<=0)return false;if(u.statusImmune&&((e.kind==="burn")||(e.kind==="stat"&&["wound","slow"].includes(e.stat))))return false;const entry={...e,expires:s.time+Math.max(0,e.duration??0)};if(e.key)u.effects=u.effects.filter(x=>x.key!==e.key);u.effects.push(entry);return true}
+function stun(s,u,duration,source=null){if(u.hp<=0||has(u,"unstoppable")||has(u,"ccImmune"))return false;u.stunUntil=Math.max(u.stunUntil,s.time+Math.max(0,duration));emit(s,"stun",u,{amount:"Stun"});if(source)hook(s,source,"stunned",{target:u});return true}
 function hook(s,u,name,payload){const fn=u.hooks[name];if(typeof fn==="function")fn(payload,s,api);else if(Array.isArray(fn))for(const f of fn)f(payload,s,api)}
 function on(u,name,fn){if(!u.hooks[name])u.hooks[name]=[];u.hooks[name].push(fn)}
 function hit(s,u,v,amount,type="physical",critical=false,opts={}){
- if(v.hp<=0||!Number.isFinite(amount)||amount<=0)return 0;
+ if(v.hp<=0||has(v,'invulnerable')||!Number.isFinite(amount)||amount<=0)return 0;
  const crit=opts.canCrit? s.random()<clamp(stat(u,"crit"),0,1):critical;
  const raw=amount*(opts.canCrit&&crit?stat(u,"critMultiplier"):1);
  const resist=type==="magic"?stat(v,"mr")*(1-clamp(stat(v,"shred"),0,1)):stat(v,"armor")*(1-clamp(stat(v,"sunder"),0,1));
  const mult=type==="true"?1:mitigation(resist*(1-clamp(opts.penetration||0,0,1)));
- const dmg=Math.max(0,raw*(1+stat(u,"damageAmp")+(String(v.role).endsWith("Tank")?(u.tankAmp||0):0))*(1-clamp(stat(u,"weaken"),0,1))*(1+stat(v,"vulnerable"))*mult*(type==="true"?1:1-clamp(stat(v,"durability"),0,.95)));
- let remaining=dmg;v.shields.sort((a,b)=>a.expires-b.expires);for(const sh of v.shields){const blocked=Math.min(sh.amount,remaining);sh.amount-=blocked;remaining-=blocked;v.shieldAbsorbed+=blocked;if(remaining<=0)break}v.shields=v.shields.filter(x=>x.amount>1e-8);syncShield(v);
- const loss=Math.min(v.hp,remaining),absorbed=dmg-remaining,total=loss+absorbed;v.hp=Math.max(0,v.hp-loss);u.damage+=total;v.taken+=total;
+ let dmg=Math.max(0,raw*(1+stat(u,"damageAmp")+(String(v.role).endsWith("Tank")?(u.tankAmp||0):0))*(1-clamp(stat(u,"weaken"),0,1))*(1+stat(v,"vulnerable"))*mult*(type==="true"?1:1-clamp(stat(v,"durability"),0,.95)));
+ if(opts.kind==="attack")dmg*=1-clamp(v.attackReduction||0,0,.95);if(u.executeThreshold&&(opts.kind==="attack"||opts.kind==="spell")&&v.hp/v.maxHp<u.executeThreshold)dmg=Math.max(dmg,v.hp+v.shield);let remaining=dmg;v.shields.sort((a,b)=>a.expires-b.expires);for(const sh of v.shields){const blocked=Math.min(sh.amount,remaining);sh.amount-=blocked;remaining-=blocked;v.shieldAbsorbed+=blocked;if(remaining<=0)break}v.shields=v.shields.filter(x=>x.amount>1e-8);syncShield(v);
+ const absorbed=dmg-remaining;if(v.delayDamage&&!opts.delayed){const delayed=remaining*v.delayDamage;remaining-=delayed;(v.deferred??=[]).push({source:u,amount:delayed,remaining:4});}const loss=Math.min(v.hp,opts.nonlethal?Math.min(remaining,Math.max(0,v.hp-1)):remaining),total=loss+absorbed;v.hp=Math.max(0,v.hp-loss);u.damage+=total;v.taken+=total;
  if(absorbed>0)emit(s,"shieldHit",v,{amount:Math.round(absorbed),crit,type,split:loss>0});
  if(loss>0)emit(s,"hit",v,{amount:Math.round(loss),crit,type});
  if(loss>0)mana(s,v,Math.min(s.rules.damageManaCap,loss*s.rules.damageManaRate));
  if(total>0&&u.hp>0&&stat(u,"omnivamp")>0)heal(s,u,u,total*stat(u,"omnivamp"));
- const payload={source:u,target:v,amount:total,hpDamage:loss,absorbed,type,crit,kind:opts.kind||"damage"};
+ const payload={source:u,target:v,amount:total,hpDamage:loss,absorbed,overkill:Math.max(0,remaining-loss),type,crit,kind:opts.kind||"damage"};
  if(!opts.noHooks){hook(s,u,"damage",payload);hook(s,v,"damaged",payload);if(v.hp<=0){hook(s,u,"kill",payload);hook(s,v,"death",payload)}}
  return total;
 }
 function spell(s,u,v,amount,type="magic",options={}){return hit(s,u,v,amount,type,false,{...options,kind:"spell",canCrit:options.canCrit??!!u.precision})}
-function tick(s,u,dt){u.effects=u.effects.filter(e=>e.expires>s.time);u.shields=u.shields.filter(x=>x.expires>s.time);syncShield(u);if(stat(u,"manaRegen"))mana(s,u,stat(u,"manaRegen")*dt);hook(s,u,"tick",{unit:u,dt})}
+function tick(s,u,dt){for(const x of u.deferred||[]){const elapsed=Math.min(dt,x.remaining),n=x.amount*elapsed/Math.max(x.remaining,1e-8);x.remaining-=elapsed;x.amount-=n;hit(s,x.source,u,n,"true",false,{kind:"delayed",delayed:true,nonlethal:true,noHooks:true});}u.deferred=(u.deferred||[]).filter(x=>x.remaining>1e-8);u.effects=u.effects.filter(e=>e.expires>s.time);u.shields=u.shields.filter(x=>x.expires>s.time);syncShield(u);if(stat(u,"manaRegen"))mana(s,u,stat(u,"manaRegen")*dt);for(const b of u.effects.filter(e=>e.kind==="burn")){if(s.time+1e-8>=b.next){b.next+=1;hit(s,b.source,u,u.maxHp*b.value,"true",false,{kind:"burn",noHooks:true})}}hook(s,u,"tick",{unit:u,dt})}
 function launch(s,u,v,amount,crit){s.shots.push({from:u.id,to:v.id,r:u.r,c:u.c,tr:v.r,tc:v.c,start:s.time,at:s.time+.12+distance(u,v)*.065,amount,crit})}
 function step(s,dt){
  if(s.winner!==null||!Number.isFinite(dt)||dt<=0)return;s.time+=dt;
  for(const u of living(s))tick(s,u,dt);
  for(const shot of s.shots){if(shot.done||shot.at>s.time)continue;shot.done=true;const u=s.units[shot.from],v=s.units[shot.to];if(v.hp>0){const n=hit(s,u,v,shot.amount,"physical",shot.crit,{kind:"attack"});hook(s,u,"attackHit",{source:u,target:v,amount:n,crit:shot.crit})}}s.shots=s.shots.filter(x=>!x.done);
  for(const u of living(s)){if(u.hp<=0||u.stunUntil>s.time)continue;
- const foes=living(s).filter(v=>v.side!==u.side).sort((a,b)=>distance(u,a)-distance(u,b)||a.id-b.id);if(!foes.length)continue;
+ const foes=living(s).filter(v=>v.side!==u.side&&!has(v,"untargetable")).sort((a,b)=>distance(u,a)-distance(u,b)||a.id-b.id);if(!foes.length)continue;
  const skill=s.skills[u.champ],canCast=typeof skill==="function"&&ordinaryMana(u)&&u.mana>=u.maxMana&&s.time>=u.manaLockedUntil;
- if(canCast){u.mana=0;u.casts++;u.manaLockedUntil=s.time+u.castLock;emit(s,"cast",u,{amount:"CAST"});const context={manaSpent:u.maxMana,state:s,unit:u,enemies:foes,allies:living(s).filter(v=>v.side===u.side),api,hit:(v,n,t,o)=>spell(s,u,v,n,t,o)};hook(s,u,"cast",context);skill(context);continue}
- let v=foes.find(v=>v.id===u.target)||foes[0];if(distance(u,v)>u.range){v=foes.find(v=>distance(u,v)<=u.range)||foes[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(living(s).filter(x=>x!==u).map(key));let next=null;for(const enemy of foes){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){u.r=next.r;u.c=next.c;u.moveAt=s.time+.32}}continue}}
+ if(canCast){u.mana=0;u.casts++;u.manaLockedUntil=s.time+u.castLock;emit(s,"cast",u,{amount:"CAST"});const context={manaSpent:u.maxMana,state:s,unit:u,enemies:foes,allies:living(s).filter(v=>v.side===u.side),api,hit:(v,n,t,o)=>spell(s,u,v,n,t,o)};hook(s,u,"cast",context);for(const v of living(s).filter(v=>v.side!==u.side))hook(s,v,"enemyCast",context);if(u.hp>0)skill(context);continue}
+ let v=foes.find(v=>v.id===u.target)||foes[0];if(distance(u,v)>u.range){v=foes.find(v=>distance(u,v)<=u.range)||foes[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(living(s).filter(x=>x!==u).map(key));let next=null;for(const enemy of foes){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){u.r=next.r;u.c=next.c;u.moveAt=s.time+.32/(u.moveSpeed||1)}}continue}}
  if(u.champ==="DA_Sona19"||s.time<u.attackAt)continue;
- u.attackAt=s.time+1/Math.max(.1,stat(u,"as"));u.target=v.id;u.attacks++;
+ if(u.randomTarget){const targets=foes.filter(x=>distance(u,x)<=u.range);if(targets.length)v=targets[Math.floor(s.random()*targets.length)]}u.attackAt=s.time+1/Math.max(.1,stat(u,"as"));u.target=v.id;u.attacks++;
  const crit=s.random()<clamp(stat(u,"crit"),0,1),amount=stat(u,"ad")*(crit?stat(u,"critMultiplier"):1);
  mana(s,u,u.attackMana);hook(s,u,"attack",{source:u,target:v,amount,crit});launch(s,u,v,amount,crit);
  }
  const sides=[0,1].map(side=>living(s).some(u=>u.side===side));if(!sides[0]||!sides[1]||s.time>=60)s.winner=sides[0]&&!sides[1]?0:sides[1]&&!sides[0]?1:-1;s.events=s.events.filter(e=>s.time-e.t<.8);
 }
-const api={W,H,distance,neighbors,path,create,step,hit,spell,mitigation,stat,mana,heal,shield,effect,stun,on,living,DEFAULTS};
+const api={has,W,H,distance,neighbors,path,create,step,hit,spell,mitigation,stat,mana,heal,shield,effect,stun,on,living,DEFAULTS};
 root.TFTCombat=api;
 })(typeof globalThis!=="undefined"?globalThis:window);
