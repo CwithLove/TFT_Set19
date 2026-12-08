@@ -22,7 +22,7 @@ function create(placements,champions,seed=12345,options={}){
  ap:100,crit:DEFAULTS.critChance,critMultiplier:DEFAULTS.critMultiplier,precision:false,damageAmp:0,durability:0,omnivamp:0,healAmp:0,shieldAmp:0,
  attackAt:0,moveAt:0,damage:0,taken:0,shield:0,shields:[],heal:0,shieldGranted:0,shieldAbsorbed:0,stunUntil:0,casts:0,attacks:0,target:null,
  effects:[],counters:{},hooks:{}}});
- const s={units,random,time:0,shots:[],events:[],winner:null,skills:{...(root.TFTSkills||{}),...(options.skills||{})},rules:{...DEFAULTS,...(options.rules||{})},modifiers:options.modifiers||[]};
+ const s={units,random,stage:Math.max(2,Math.min(7,Number(options.stage)||4)),gold:[...(options.gold||[0,0])],goldEarned:[0,0],time:0,shots:[],events:[],winner:null,skills:{...(root.TFTSkills||{}),...(options.skills||{})},rules:{...DEFAULTS,...(options.rules||{})},modifiers:options.modifiers||[]};
  for(const fn of s.modifiers)fn(s,api);
  for(const u of units){u.hp=u.maxHp;u.mana=clamp(u.mana,0,u.maxMana)}
  return s;
@@ -44,14 +44,14 @@ function hit(s,u,v,amount,type="physical",critical=false,opts={}){
  const resist=type==="magic"?stat(v,"mr")*(1-clamp(stat(v,"shred"),0,1)):stat(v,"armor")*(1-clamp(stat(v,"sunder"),0,1));
  const mult=type==="true"?1:mitigation(resist*(1-clamp(opts.penetration||0,0,1)));
  let dmg=Math.max(0,raw*(1+stat(u,"damageAmp")+(String(v.role).endsWith("Tank")?(u.tankAmp||0):0))*(1-clamp(stat(u,"weaken"),0,1))*(1+stat(v,"vulnerable"))*mult*(type==="true"?1:1-clamp(stat(v,"durability"),0,.95)));
- if(opts.kind==="attack")dmg*=1-clamp(v.attackReduction||0,0,.95);if(u.executeThreshold&&(opts.kind==="attack"||opts.kind==="spell")&&v.hp/v.maxHp<u.executeThreshold)dmg=Math.max(dmg,v.hp+v.shield);let remaining=dmg;v.shields.sort((a,b)=>a.expires-b.expires);for(const sh of v.shields){const blocked=Math.min(sh.amount,remaining);sh.amount-=blocked;remaining-=blocked;v.shieldAbsorbed+=blocked;if(remaining<=0)break}v.shields=v.shields.filter(x=>x.amount>1e-8);syncShield(v);
+ if(opts.kind==="attack")dmg*=1-clamp(v.attackReduction||0,0,.95);const execute=u.executeThreshold&&(opts.kind==="attack"||opts.kind==="spell")&&(v.hp-Math.max(0,dmg-v.shield))/v.maxHp<u.executeThreshold;if(execute)dmg=Math.max(dmg,v.hp+v.shield);let remaining=dmg;v.shields.sort((a,b)=>a.expires-b.expires);for(const sh of v.shields){const blocked=Math.min(sh.amount,remaining);sh.amount-=blocked;remaining-=blocked;v.shieldAbsorbed+=blocked;if(remaining<=0)break}v.shields=v.shields.filter(x=>x.amount>1e-8);syncShield(v);
  const absorbed=dmg-remaining;if(v.delayDamage&&!opts.delayed){const delayed=remaining*v.delayDamage;remaining-=delayed;(v.deferred??=[]).push({source:u,amount:delayed,remaining:4});}const loss=Math.min(v.hp,opts.nonlethal?Math.min(remaining,Math.max(0,v.hp-1)):remaining),total=loss+absorbed;v.hp=Math.max(0,v.hp-loss);u.damage+=total;v.taken+=total;
  if(absorbed>0)emit(s,"shieldHit",v,{amount:Math.round(absorbed),crit,type,split:loss>0});
  if(loss>0)emit(s,"hit",v,{amount:Math.round(loss),crit,type});
  if(loss>0)mana(s,v,Math.min(s.rules.damageManaCap,loss*s.rules.damageManaRate));
  if(total>0&&u.hp>0&&stat(u,"omnivamp")>0)heal(s,u,u,total*stat(u,"omnivamp"));
- const payload={source:u,target:v,amount:total,hpDamage:loss,absorbed,overkill:Math.max(0,remaining-loss),type,crit,kind:opts.kind||"damage"};
- if(!opts.noHooks){hook(s,u,"damage",payload);hook(s,v,"damaged",payload);if(v.hp<=0&&!v.deathNotified){v.deathNotified=true;hook(s,u,"kill",payload);hook(s,v,"death",payload)}}
+ const payload={source:u,target:v,amount:total,hpDamage:loss,absorbed,executed:!!execute,overkill:Math.max(0,remaining-loss),type,crit,kind:opts.kind||"damage"};
+ if(!opts.noHooks){hook(s,u,"damage",payload);hook(s,v,"damaged",payload)}if(v.hp<=0&&!v.deathNotified){v.deathNotified=true;hook(s,u,"kill",payload);hook(s,v,"death",payload)}
  return total;
 }
 function spell(s,u,v,amount,type="magic",options={}){return hit(s,u,v,amount,type,false,{...options,kind:"spell",canCrit:options.canCrit??!!u.precision})}
@@ -65,7 +65,7 @@ function step(s,dt){
  const foes=living(s).filter(v=>v.side!==u.side&&!has(v,"untargetable")).sort((a,b)=>distance(u,a)-distance(u,b)||a.id-b.id);if(!foes.length)continue;
  const skill=s.skills[u.champ],canCast=typeof skill==="function"&&ordinaryMana(u)&&u.mana>=u.maxMana&&s.time>=u.manaLockedUntil;
  if(canCast){u.mana=0;u.casts++;u.manaLockedUntil=s.time+u.castLock;emit(s,"cast",u,{amount:"CAST"});const context={manaSpent:u.maxMana,state:s,unit:u,enemies:foes,allies:living(s).filter(v=>v.side===u.side),api,hit:(v,n,t,o)=>spell(s,u,v,n,t,o)};hook(s,u,"cast",context);for(const v of living(s).filter(v=>v.side!==u.side))hook(s,v,"enemyCast",context);if(u.hp>0)skill(context);continue}
- let v=foes.find(v=>v.id===u.target)||foes[0];if(distance(u,v)>u.range){v=foes.find(v=>distance(u,v)<=u.range)||foes[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(living(s).filter(x=>x!==u).map(key));let next=null;for(const enemy of foes){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){u.r=next.r;u.c=next.c;u.moveAt=s.time+.32/(u.moveSpeed||1)}}continue}}
+ let v=foes.find(v=>v.id===u.target)||foes[0];if(u.pullTarget&&distance(u,v)>1){const occupied=new Set(living(s).map(key));const p=neighbors(u).filter(n=>!occupied.has(key(n))).sort((a,b)=>distance(a,v)-distance(b,v))[0];if(p){v.r=p.r;v.c=p.c}}if(distance(u,v)>u.range){v=foes.find(v=>distance(u,v)<=u.range)||foes[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(living(s).filter(x=>x!==u).map(key));let next=null;for(const enemy of foes){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){u.r=next.r;u.c=next.c;u.moveAt=s.time+.32/(u.moveSpeed||1)}}continue}}
  if(u.champ==="DA_Sona19"||s.time<u.attackAt)continue;
  if(u.randomTarget){const targets=foes.filter(x=>distance(u,x)<=u.range);if(targets.length)v=targets[Math.floor(s.random()*targets.length)]}u.attackAt=s.time+1/Math.max(.1,stat(u,"as"));u.target=v.id;u.attacks++;
  const crit=s.random()<clamp(stat(u,"crit"),0,1),amount=stat(u,"ad")*(crit?stat(u,"critMultiplier"):1);
