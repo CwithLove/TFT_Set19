@@ -1,0 +1,1137 @@
+{
+  "source": "Suy luận cơ chế từ TFTKit/LoLChess snapshot 01/12/2026; chưa kiểm chứng BiS thống kê",
+  "champions": {
+    "DA_Elise19": {
+      "items": [
+        "spirit",
+        "garg",
+        "crown"
+      ],
+      "analysis": "Hồi máu ở các lần cast sau, biến hình tăng HP theo AP; cần sống qua cast đầu.",
+      "traits": [
+        "Frontman",
+        "IonicSpark"
+      ]
+    },
+    "DA_Gnar19": {
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "analysis": "Mỗi 3 đòn ném đá theo AD và tự tăng AS theo AP; tăng nhịp đánh để snowball.",
+      "traits": [
+        "Pentakill",
+        "Trickshot"
+      ]
+    },
+    "DA_Katarina19": {
+      "items": [
+        "bt",
+        "jg",
+        "blue"
+      ],
+      "analysis": "Mana 40, xoay gây phép diện rộng rồi kết liễu mục tiêu; hút máu giữ vị trí cận chiến.",
+      "traits": [
+        "Classical",
+        "Slayer"
+      ]
+    },
+    "DA_Kayn19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Mana 30, lướt chém theo AD/AP; Heartsteel nâng cấp cho sát thương phép bổ sung khi xuống máu.",
+      "traits": [
+        "Heartsteel",
+        "Slayer"
+      ]
+    },
+    "DA_Kennen19": {
+      "items": [
+        "hp",
+        "garg",
+        "crown"
+      ],
+      "analysis": "Không dùng mana; giảm sát thương nhận theo AP và gây phép mỗi giây, cần HP/kháng và AP.",
+      "traits": [
+        "Bodyguard",
+        "TrueDamage"
+      ]
+    },
+    "DA_Kobuko19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Hyperpop cho HP, hồi mỗi giây theo HP/AP; tăng máu và khuếch đại hồi phục.",
+      "traits": [
+        "Frontman",
+        "Hyperpop"
+      ]
+    },
+    "DA_Lillia19": {
+      "items": [
+        "spirit",
+        "garg",
+        "helm"
+      ],
+      "analysis": "Hồi máu và Weaken khi cast; tăng sống sót và nhịp cast để duy trì giảm sát thương.",
+      "traits": [
+        "Bodyguard",
+        "KDA"
+      ]
+    },
+    "DA_Neeko19": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Ba luồng sát thương phép, kết liễu tăng AP vĩnh viễn; cần cast nhanh và đủ sát thương kết liễu.",
+      "traits": [
+        "Encore",
+        "KDA",
+        "Prodigy"
+      ]
+    },
+    "DA_Olaf19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Hồi theo HP trên đòn đánh, hồi sinh rồi mất 22% HP mỗi giây; ưu tiên sống lâu trước hồi sinh.",
+      "traits": [
+        "Juggernaut",
+        "Pentakill",
+        "Rock"
+      ]
+    },
+    "DA_Sett19": {
+      "items": [
+        "hp",
+        "garg",
+        "spirit"
+      ],
+      "analysis": "Tăng 30% mọi nguồn HP; cả hồi máu và sát thương hưởng lợi HP, Heartsteel thêm hồi máu.",
+      "traits": [
+        "Frontman",
+        "Heartsteel"
+      ]
+    },
+    "DA_Taric19": {
+      "items": [
+        "crown",
+        "garg",
+        "helm"
+      ],
+      "analysis": "Khiên AP cho bản thân và đồng minh bị thương; cần cast đều và sống tuyến đầu.",
+      "traits": [
+        "BeachPop",
+        "Juggernaut"
+      ]
+    },
+    "DA_Varus19": {
+      "items": [
+        "shojin",
+        "ie",
+        "db"
+      ],
+      "analysis": "Mưa tên vật lý lan và giảm AS; mana 70, ưu tiên cast và AD.",
+      "traits": [
+        "Encore",
+        "Rock"
+      ]
+    },
+    "DA_Yunara19": {
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "analysis": "Sau cast, mọi đòn đánh có cầu vật lý bổ sung; AS tăng số lần kích hoạt.",
+      "traits": [
+        "IonicSpark",
+        "Swiftstriker"
+      ]
+    },
+    "DA_Ziggs19": {
+      "items": [
+        "guinsoo",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Đòn đánh thêm sát thương phép theo AP, bom gây phép diện rộng; AS và AP cùng có giá trị.",
+      "traits": [
+        "Arcanist",
+        "Hyperpop",
+        "Swiftstriker"
+      ]
+    },
+    "DA_Zoe19": {
+      "items": [
+        "shojin",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Bóng gây phép lớn, sát thương dư nảy tiếp khi kết liễu; ưu tiên ngưỡng burst và mana.",
+      "traits": [
+        "Arcanist",
+        "BeachPop"
+      ]
+    },
+    "DA_Annie19": {
+      "items": [
+        "crown",
+        "garg",
+        "helm"
+      ],
+      "analysis": "Khiên AP và Burn/Wound sẵn; không cần Áo Lửa chỉ để chống hồi máu.",
+      "traits": [
+        "Arcanist",
+        "IonicSpark",
+        "Juggernaut"
+      ]
+    },
+    "DA_Ashe19": {
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "analysis": "Cast cường hóa sáu đòn thành ba mũi tên, AD tăng sát thương từng mũi; AS giúp hoàn thành chuỗi.",
+      "traits": [
+        "BeachPop",
+        "Swiftstriker"
+      ]
+    },
+    "DA_Camille19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Móc sang mục tiêu mới khi hạ gục, đá nón theo AD/AP; cần sát thương và sống sót khi áp sát.",
+      "traits": [
+        "Rock",
+        "Slayer"
+      ]
+    },
+    "DA_Ezreal19": {
+      "items": [
+        "blue",
+        "ie",
+        "db"
+      ],
+      "analysis": "Mana 35, nổ dấu ấn vật lý lan; Heartsteel nâng sát thương và diện tích mỗi ba cast.",
+      "traits": [
+        "Encore",
+        "Heartsteel"
+      ]
+    },
+    "DA_Gragas19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Hồi và sát thương đòn đánh theo HP/AP suốt 5 giây; K/DA 3 sao khuếch đại cả hai.",
+      "traits": [
+        "Juggernaut",
+        "KDA"
+      ]
+    },
+    "DA_Illaoi19": {
+      "items": [
+        "helm",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Cast hồi máu, tích Fame trong PvP; ưu tiên nhịp cast và sống lâu để hoàn thành nhiệm vụ.",
+      "traits": [
+        "Frontman",
+        "Illbeats"
+      ]
+    },
+    "DA_Jax19": {
+      "items": [
+        "bt",
+        "guinsoo",
+        "dc"
+      ],
+      "analysis": "Bash phép hồi theo sát thương, mỗi cast tăng AS vĩnh viễn; AP và AS hỗ trợ tăng tiến.",
+      "traits": [
+        "Bodyguard",
+        "EDM",
+        "Swiftstriker"
+      ]
+    },
+    "DA_Karthus19": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Mana 50, kết liễu kích hoạt cast tiếp 70%; ưu tiên sát thương vượt ngưỡng và nhịp cast.",
+      "traits": [
+        "Arcanist",
+        "Pentakill"
+      ]
+    },
+    "DA_Lucian19": {
+      "items": [
+        "blue",
+        "ie",
+        "db"
+      ],
+      "analysis": "Mana 20, lướt và bắn hai phát vật lý; ưu tiên spam cast và AD.",
+      "traits": [
+        "Encore",
+        "Hitmaker",
+        "Jazz"
+      ]
+    },
+    "DA_Lulu19": {
+      "items": [
+        "blue",
+        "shojin",
+        "dc"
+      ],
+      "analysis": "Hai kỹ năng luân phiên tăng AS/on-hit hoặc HP đồng minh theo AP; ưu tiên hỗ trợ thay vì chí mạng.",
+      "traits": [
+        "Choreographer",
+        "Hyperpop"
+      ]
+    },
+    "DA_Lux19": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Mana 40, tia phân nhánh và hồi 8 mana mỗi mục tiêu chết; burst và cast nhanh bổ trợ nhau.",
+      "traits": [
+        "IonicSpark",
+        "Prodigy"
+      ]
+    },
+    "DA_Nasus19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Vùng hồi máu cho mình và đồng minh; Captivate địch có HP thấp hơn, nên HP còn giúp điều kiện tộc.",
+      "traits": [
+        "Bodyguard",
+        "Classical"
+      ]
+    },
+    "DA_Qiyana19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Lướt gây vật lý, vòng màu cho hồi máu/mana/sát thương; AD và chống chịu giúp tận dụng chu kỳ.",
+      "traits": [
+        "Renegade",
+        "TrueDamage"
+      ]
+    },
+    "DA_RenataGlasc19": {
+      "items": [
+        "blue",
+        "dc",
+        "arch"
+      ],
+      "analysis": "Độc kéo dài 15 giây và lan mục tiêu; AP tăng độc, mana tăng số stack, giao tranh dài hợp AP tăng tiến.",
+      "traits": [
+        "Choreographer",
+        "Classical"
+      ]
+    },
+    "DA_Renekton19": {
+      "items": [
+        "hp",
+        "garg",
+        "crown"
+      ],
+      "analysis": "Cast tăng HP vĩnh viễn trong trận rồi xoay theo HP/AD; HP trực tiếp tăng chống chịu lẫn damage.",
+      "traits": [
+        "BeachPop",
+        "Frontman"
+      ]
+    },
+    "DA_Samira19": {
+      "items": [
+        "ie",
+        "shojin",
+        "db"
+      ],
+      "analysis": "Chí mạng gây Captivate, kỹ năng 10 viên đạn; Vô Cực giúp cả sát thương lẫn kích hoạt Classical.",
+      "traits": [
+        "Classical",
+        "Renegade",
+        "Trickshot"
+      ]
+    },
+    "DA_Seraphine19_Indie": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Mana 50, chuỗi nốt nhạc phép, nâng cấp Indie mở rộng số mục tiêu; AP và cast nhanh.",
+      "traits": [
+        "Indie"
+      ]
+    },
+    "DA_Tristana19": {
+      "items": [
+        "shojin",
+        "ie",
+        "db"
+      ],
+      "analysis": "Bom vật lý nhiều địch, vụ nổ cuối mạnh gấp đôi; AD và mana khuếch đại đợt nổ.",
+      "traits": [
+        "Hitmaker",
+        "Hyperpop"
+      ]
+    },
+    "DA_Amumu19": {
+      "items": [
+        "helm",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Hồi máu và choáng bốn địch; cần sống đủ lâu và cast nhiều lần để kiểm soát.",
+      "traits": [
+        "Emo"
+      ]
+    },
+    "DA_Bard19": {
+      "items": [
+        "guinsoo",
+        "shojin",
+        "dc"
+      ],
+      "analysis": "Horn cho mana qua đánh và XP qua cast; AS/mana giúp vừa gây phép vừa tăng XP.",
+      "traits": [
+        "Jazz",
+        "Swiftstriker"
+      ]
+    },
+    "DA_Braum19": {
+      "items": [
+        "hp",
+        "garg",
+        "crown"
+      ],
+      "analysis": "Khiên theo HP/AP và choáng quanh mình; HP và AP tăng giá trị khiên.",
+      "traits": [
+        "Illbeats",
+        "Juggernaut"
+      ]
+    },
+    "DA_Briar19": {
+      "items": [
+        "bt",
+        "ie",
+        "eon"
+      ],
+      "analysis": "Lướt tới địch xa rồi ba đòn AS rất cao; cần AD, hút máu và bảo hiểm khi lao vào.",
+      "traits": [
+        "IonicSpark",
+        "Slayer"
+      ]
+    },
+    "DA_Draven19": {
+      "items": [
+        "shojin",
+        "ie",
+        "db"
+      ],
+      "analysis": "Ném đĩa vật lý, vortex gây damage mỗi giây; ưu tiên AD và tần suất đặt vortex.",
+      "traits": [
+        "Illbeats",
+        "Trickshot"
+      ]
+    },
+    "DA_Ekko19": {
+      "items": [
+        "spirit",
+        "garg",
+        "hp"
+      ],
+      "analysis": "Tua lại 30% damage nhận trong 4 giây rồi hồi ngay khi cast; chống chịu giúp sống đến lần hồi.",
+      "traits": [
+        "Juggernaut",
+        "Prodigy",
+        "TrueDamage"
+      ]
+    },
+    "DA_Evelynn19": {
+      "items": [
+        "jg",
+        "dc",
+        "hoj"
+      ],
+      "analysis": "Ẩn mình 15 giây, bỏ qua 40% MR, gây phép nón; tận dụng cửa sổ an toàn để burst, không ưu tiên shred riêng.",
+      "traits": [
+        "KDA",
+        "Renegade"
+      ]
+    },
+    "DA_Galio19": {
+      "items": [
+        "hp",
+        "garg",
+        "crown"
+      ],
+      "analysis": "Khiên HP/AP và choáng địch gây nhiều damage nhất; tank sống lâu để lặp khiên và khống chế.",
+      "traits": [
+        "Frontman",
+        "Jazz"
+      ]
+    },
+    "DA_KSante19": {
+      "items": [
+        "garg",
+        "crown",
+        "helm"
+      ],
+      "analysis": "Khiên AP, đẩy và taunt; Heartsteel nâng cấp cho damage theo giáp/MR, nên kháng có giá trị kép.",
+      "traits": [
+        "Bodyguard",
+        "Heartsteel"
+      ]
+    },
+    "DA_Kaisa19": {
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "analysis": "Ba đòn kích hoạt tên lửa vật lý, cast tăng AS vĩnh viễn; đẩy tốc độ kích hoạt.",
+      "traits": [
+        "KDA",
+        "Trickshot"
+      ]
+    },
+    "DA_Malzahar19": {
+      "items": [
+        "shojin",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Tia 2 giây và bốn vụ nổ có Shred 30%; không cần thêm shred chỉ cho bản thân.",
+      "traits": [
+        "Composer",
+        "Prodigy"
+      ]
+    },
+    "DA_Senna19": {
+      "items": [
+        "blue",
+        "ie",
+        "db"
+      ],
+      "analysis": "Mana 20, đặt dấu rồi nổ, mỗi nổ/kết liễu tăng 8% Damage Amp; ưu tiên cast liên tục.",
+      "traits": [
+        "Hitmaker",
+        "TrueDamage"
+      ]
+    },
+    "DA_Swain19": {
+      "items": [
+        "crown",
+        "garg",
+        "spirit"
+      ],
+      "analysis": "Biến hình tăng HP theo AP, cast sau hồi máu và tăng aura; chống chịu để tích tiến.",
+      "traits": [
+        "Arcanist",
+        "Frontman",
+        "Rock"
+      ]
+    },
+    "DA_Syndra19": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Mana 30, bóng chuyền nảy ra sau mục tiêu; ưu tiên cast và sát thương phép.",
+      "traits": [
+        "BeachPop",
+        "Choreographer"
+      ]
+    },
+    "DA_Tibbers19": {
+      "items": [
+        "hp",
+        "garg",
+        "crown"
+      ],
+      "analysis": "Cuồng nộ tăng HP/AD/AS, cast tạo khiên và làm mới AS; ưu tiên sống để tận dụng cuồng nộ.",
+      "traits": [
+        "Bodyguard",
+        "IonicSpark"
+      ]
+    },
+    "DA_Viego19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Mười kiếm theo AD/AP, hạ gục tích kiếm vĩnh viễn; cần damage để kết liễu và sustain cận chiến.",
+      "traits": [
+        "Choreographer",
+        "Pentakill",
+        "Slayer"
+      ]
+    },
+    "DA_19_Ahri": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Mana 30, mỗi cast tích hồ hỏa để vào Flow; ưu tiên cast nhanh hơn rồi khuếch đại sát thương phép.",
+      "traits": [
+        "Choreographer",
+        "KDA"
+      ]
+    },
+    "DA_Alistar19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Hồi tăng theo máu đã mất, Country cần trên 450 HP cộng thêm để nhận Durability; HP và hồi phục là trọng tâm.",
+      "traits": [
+        "Country"
+      ]
+    },
+    "DA_Alune19": {
+      "items": [
+        "shojin",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Spotlight phép diện rộng, damage dư chia sang mục tiêu khác; AP và cast để kết liễu.",
+      "traits": [
+        "Heartsteel",
+        "Manager",
+        "Prodigy"
+      ]
+    },
+    "DA_Aurora19": {
+      "items": [
+        "shojin",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Tia ưu tiên hai địch nhiều HP nhất; AP và cast, có thể thay một món bằng Diệt Khổng Lồ khi gặp tank.",
+      "traits": [
+        "IonicSpark",
+        "Renegade"
+      ]
+    },
+    "DA_Garen19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Hồi theo HP/AP và Weaken 10%; HP cùng hồi phục giúp giữ tuyến đầu, không phải tank lá chắn.",
+      "traits": [
+        "Choreographer",
+        "Synthwave"
+      ]
+    },
+    "DA_Graves19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Hai đòn cường hóa bắn năm viên, giết địch thêm lượt; cần AD/burst và sống khi lao vào.",
+      "traits": [
+        "BeachPop",
+        "Renegade"
+      ]
+    },
+    "DA_Jhin19": {
+      "items": [
+        "ie",
+        "db",
+        "lw"
+      ],
+      "analysis": "Chuyển 1% AS thành 0,8% AD; mỗi đòn thứ tư mạnh hơn, chuỗi thứ tư mở xuyên mục tiêu; AD/crit và giảm giáp.",
+      "traits": [
+        "Classical",
+        "Encore"
+      ]
+    },
+    "DA_Jinx19": {
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "analysis": "Số tên lửa phụ thuộc AS, sát thương mỗi tên theo AD/AP; AS và AD tăng tổng damage.",
+      "traits": [
+        "Hitmaker",
+        "IonicSpark"
+      ]
+    },
+    "DA_Kayle19": {
+      "items": [
+        "guinsoo",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Đòn đánh phép và mỗi đòn trong 4 giây cast tạo kiếm; AS tăng số kiếm, AP tăng damage từng kiếm.",
+      "traits": [
+        "Pentakill",
+        "Swiftstriker"
+      ]
+    },
+    "DA_Leona19": {
+      "items": [
+        "crown",
+        "garg",
+        "helm"
+      ],
+      "analysis": "Khiên AP lớn, tia sáng giảm MR; ưu tiên khiên, chống chịu và cast hơn shred trùng lặp.",
+      "traits": [
+        "Bodyguard",
+        "KDA",
+        "Manager"
+      ]
+    },
+    "DA_Locke19": {
+      "items": [
+        "bt",
+        "guinsoo",
+        "jg"
+      ],
+      "analysis": "Đòn đánh thêm phép, dấu ấn tăng damage 15% mỗi dấu, mana 25 và lướt vào địch; AS/AP cùng sustain.",
+      "traits": [
+        "Rock",
+        "Swiftstriker"
+      ]
+    },
+    "DA_Mel19": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Mana 40, tên lửa tích Blues để tăng damage lần sau; ưu tiên cast nhanh và AP.",
+      "traits": [
+        "Arcanist",
+        "RB"
+      ]
+    },
+    "DA_Shyvana19": {
+      "items": [
+        "hp",
+        "garg",
+        "crown"
+      ],
+      "analysis": "Biến hình tăng HP/AS, mỗi ba đòn thêm phép, khiên theo HP/AP; build tank tận dụng cả hai hệ số.",
+      "traits": [
+        "Frontman",
+        "IonicSpark"
+      ]
+    },
+    "DA_Thresh19": {
+      "items": [
+        "spirit",
+        "garg",
+        "helm"
+      ],
+      "analysis": "Hồi và rút máu tối đa địch, thêm Durability khi hút; sống lâu và cast nhiều để tích lợi thế.",
+      "traits": [
+        "Classical",
+        "Frontman"
+      ]
+    },
+    "DA_Vayne19": {
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "analysis": "Ba đòn cường hóa có true damage theo HP địch, AS tăng nhịp đánh; không mặc định cần Cung Xanh vì phần true damage.",
+      "traits": [
+        "Rock",
+        "Trickshot"
+      ]
+    },
+    "DA_Wukong19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Hồi theo HP/AP và phân thân cướp kháng; HP tận dụng kháng tích được.",
+      "traits": [
+        "GuFeng"
+      ]
+    },
+    "DA_Xayah19": {
+      "items": [
+        "shojin",
+        "ie",
+        "db"
+      ],
+      "analysis": "Lông vũ vật lý giảm giáp từng chiếc; cast nhiều để tích giảm giáp và gây damage.",
+      "traits": [
+        "GuFeng",
+        "Hitmaker"
+      ]
+    },
+    "DA_Yasuo19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Mana 30, mỗi cast thứ ba gây khống chế và damage lớn; AD và sustain hỗ trợ chuỗi cast cận chiến.",
+      "traits": [
+        "Slayer",
+        "TrueDamage"
+      ]
+    },
+    "DA_Yone19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Kỹ năng dùng AD hoặc AP cao hơn, không cộng cả hai thành một hệ số; ưu tiên hướng AD nhất quán.",
+      "traits": [
+        "Heartsteel",
+        "Slayer"
+      ]
+    },
+    "DA_Yorick19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Hồi HP/AP và vùng phép kéo dài; tăng HP và sống để duy trì vùng.",
+      "traits": [
+        "Juggernaut",
+        "Pentakill"
+      ]
+    },
+    "DA_Yuumi19": {
+      "items": [
+        "blue",
+        "dc",
+        "jg"
+      ],
+      "analysis": "Mana 20, bốn đĩa kích nổ và giảm MR dần; tần suất cast là cốt lõi.",
+      "traits": [
+        "Encore",
+        "Illbeats"
+      ]
+    },
+    "DA_Zac19": {
+      "items": [
+        "hp",
+        "spirit",
+        "garg"
+      ],
+      "analysis": "Trong lúc charge nhận Durability và hồi HP/AP rồi hất tung; HP và hồi phục tăng giá trị charge.",
+      "traits": [
+        "BeachPop",
+        "Juggernaut"
+      ]
+    },
+    "DA_AkaliKDA19": {
+      "items": [
+        "bt",
+        "ie",
+        "eon"
+      ],
+      "analysis": "Lướt sơn địch, Vulnerable 10%, mỗi ba cast kích nổ vật lý; cần sống khi xuyên đội hình để nổ sơn.",
+      "traits": [
+        "KDA"
+      ]
+    },
+    "DA_Akali_TrueDamage19": {
+      "items": [
+        "bt",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Mana 50, chém phép tăng 50% lên tank, nhận Durability và né đòn khi cast rồi ném bom; AP/crit và hút máu ngoài cửa sổ bảo vệ.",
+      "traits": [
+        "Freestyle",
+        "TrueDamage"
+      ]
+    },
+    "DA_Aphelios19": {
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "analysis": "Mỗi bốn đòn tích Chakram, 15 stack tăng AD và tầm; AS là ưu tiên để đạt ngưỡng.",
+      "traits": [
+        "Heartsteel"
+      ]
+    },
+    "DA_DrMundo19": {
+      "items": [
+        "hp",
+        "hp",
+        "spirit"
+      ],
+      "analysis": "Ngưỡng 3000 HP kích Pumped Up, hồi và damage theo HP; hai Giáp Máu là hướng đạt ngưỡng, cân nhắc Thú Tượng nếu đã đủ HP.",
+      "traits": [
+        "Manager",
+        "RecordMogul"
+      ]
+    },
+    "DA_Gwen19": {
+      "items": [
+        "bt",
+        "guinsoo",
+        "jg"
+      ],
+      "analysis": "Đòn đánh thêm phép, cast kéo cắt diện rộng và hoàn mana nếu ít mục tiêu; AS/AP và sustain.",
+      "traits": [
+        "IonicSpark",
+        "MelodicHeart"
+      ]
+    },
+    "DA_Janna19": {
+      "items": [
+        "blue",
+        "shojin",
+        "dc"
+      ],
+      "analysis": "Mana 45, sau nhiều cast mở gió toàn bàn 45 giây; ưu tiên tốc độ đạt mốc hơn burst đơn lẻ.",
+      "traits": [
+        "GuFeng",
+        "Prodigy",
+        "Windblessed"
+      ]
+    },
+    "DA_LeeSin19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Combo dài thêm mỗi cast, damage vật lý AD/AP và khống chế; sống và cast nhiều để mở đủ combo.",
+      "traits": [
+        "GuFeng"
+      ]
+    },
+    "DA_MissFortune19": {
+      "items": [
+        "shojin",
+        "ie",
+        "db"
+      ],
+      "analysis": "Pinball nảy 12 lần, damage giảm dần; AD/crit tăng damage ban đầu và mana tăng số bóng.",
+      "traits": [
+        "8Bit",
+        "Hitmaker"
+      ]
+    },
+    "DA_Mordekaiser19": {
+      "items": [
+        "guinsoo",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Cast kéo địch, nhận 20% hút máu rồi đòn đánh phép lan; AS/AP tận dụng nội tại hút máu sẵn.",
+      "traits": [
+        "Pentakill"
+      ]
+    },
+    "DA_Nidalee19": {
+      "items": [
+        "bt",
+        "jg",
+        "blue"
+      ],
+      "analysis": "Đổi dạng, pounce tăng damage theo lần nhảy và dạng người hồi máu; mana thấp hỗ trợ đổi dạng, AP tăng cả hồi lẫn damage.",
+      "traits": [
+        "Choreographer",
+        "Mariachi"
+      ]
+    },
+    "DA_Nunu19": {
+      "items": [
+        "helm",
+        "arch",
+        "dc"
+      ],
+      "analysis": "Tự hồi 10 mana, lăn gây phép liên tục, mỗi cast tăng kích thước/damage 30%; mana thụ động và AP tăng tiến.",
+      "traits": [
+        "Disco",
+        "Frontman"
+      ]
+    },
+    "DA_Pyke19": {
+      "items": [
+        "bt",
+        "ie",
+        "hoj"
+      ],
+      "analysis": "Tự cast khi địch dưới ngưỡng execute theo AP, đòn X theo AD; AD gây damage, Công Lý hỗ trợ cả AP và hồi phục.",
+      "traits": [
+        "Renegade",
+        "Rock"
+      ]
+    },
+    "DA_Rell19": {
+      "items": [
+        "garg",
+        "crown",
+        "dragon"
+      ],
+      "analysis": "Damage theo giáp/MR, khiên theo AP; kháng tăng damage và sống sót, thay Vuốt Rồng bằng Giáp Gai gặp AD.",
+      "traits": [
+        "BeatMaster",
+        "RB"
+      ]
+    },
+    "DA_Taliyah19": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Mana 40, mỗi ba cast lướt gây phép theo cả HP địch và hất tung; cast nhanh để đạt mốc.",
+      "traits": [
+        "BeachPop",
+        "Encore"
+      ]
+    },
+    "DA_Teemo19": {
+      "items": [
+        "shojin",
+        "dc",
+        "red"
+      ],
+      "analysis": "Viral từ đánh thường và nấm lan qua zombie, mana 100; mana/AP để tung nấm, AS hỗ trợ gieo độc.",
+      "traits": [
+        "HypeMan",
+        "Hyperpop"
+      ]
+    },
+    "DA_TwistedFate19": {
+      "items": [
+        "guinsoo",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Năm đòn cường hóa gây phép lan, AS giúp hoàn thành chuỗi; AP tăng sát thương mỗi lá.",
+      "traits": [
+        "Tango",
+        "Trickshot"
+      ]
+    },
+    "DA_Vi19": {
+      "items": [
+        "bt",
+        "ie",
+        "titan"
+      ],
+      "analysis": "Năm cú đấm theo AD, khiên AP cho mình/đồng minh; EDM nâng cấp thêm đấm và hồi máu, ưu tiên AD và sống.",
+      "traits": [
+        "EDM",
+        "Juggernaut"
+      ]
+    },
+    "DA_Vladimir19": {
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "analysis": "Có sẵn 30% hút máu, mỗi năm cast thả đèn chùm toàn bàn; mana 40 nên ưu tiên cast hơn thêm hút máu.",
+      "traits": [
+        "Arcanist",
+        "Classical"
+      ]
+    },
+    "DA_Zeri19": {
+      "items": [
+        "shojin",
+        "ie",
+        "db"
+      ],
+      "analysis": "Mana 150, sáu laser bỏ qua 40% giáp; cần mana và AD, không ưu tiên thêm giảm giáp riêng.",
+      "traits": [
+        "Goth",
+        "Swiftstriker"
+      ]
+    },
+    "DA_BaronNashor19": {
+      "items": [
+        "bt",
+        "titan",
+        "ie"
+      ],
+      "analysis": "Triệu hồi dàn nhạc gây damage hỗn hợp, lính đánh theo AD; ưu tiên AD và sống để cast.",
+      "traits": [
+        "OneMonsterBand"
+      ]
+    },
+    "DA_Rakan19": {
+      "items": [
+        "jg",
+        "hoj",
+        "eon"
+      ],
+      "analysis": "Lướt vào cụm địch, lông vũ phép và hất tung; AP/crit cùng hồi phục và bảo hiểm cận chiến.",
+      "traits": [
+        "BoyBand",
+        "Choreographer"
+      ]
+    },
+    "DA_Smeech19": {
+      "items": [
+        "bt",
+        "guinsoo",
+        "titan"
+      ],
+      "analysis": "Cast theo nhịp 4 giây, đòn đánh tích Beats tăng damage và tạo ấn; AS thay cho đồ mana.",
+      "traits": [
+        "Jazz",
+        "Slayer"
+      ]
+    },
+    "DA_Sona19": {
+      "items": [
+        "blue",
+        "helm",
+        "dc"
+      ],
+      "analysis": "Không đánh thường, mỗi 3 giây hồi 30 mana, gây phép và khiên; ưu tiên mana thụ động và AP, tránh hiệu ứng cần đánh thường.",
+      "traits": [
+        "Collab",
+        "Producer"
+      ]
+    }
+  }
+}
