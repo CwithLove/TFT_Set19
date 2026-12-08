@@ -25,7 +25,7 @@ def main():
     manifest = {}
     for kind, folder in SOURCES.items():
         doc = json.loads(get(BASE+"data/en_US/"+kind+".json"))
-        if doc.get("version") != "19.1.0":
+        if doc.get("version") not in {"16.23.1", "19.1.0"}:
             raise ValueError(f"Unexpected {kind} version: {doc.get('version')}")
         manifest[kind] = {}
         for key, entry in doc["data"].items():
