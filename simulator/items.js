@@ -185,6 +185,6 @@ if(d.randuin)after.push(()=>{for(const v of allies().filter(v=>E.distance(u,v)<=
 if(d.zeke)after.push(()=>{for(const v of allies().filter(v=>v.r===u.r&&E.distance(u,v)<=2))v.as+=v.baseAs*.33});
 if(d.chalice)after.push(()=>{for(const v of allies().filter(v=>v.r===u.r&&E.distance(u,v)<=2)){v.ap+=25;v.manaRegen++}});
 if(d.zhonya)onceBelow(.4,()=>{for(const k of ["invulnerable","untargetable","unstoppable"])E.effect(s,u,{kind:k,duration:3});u.stunUntil=s.time});
-}u.maxHp=(u.baseHp+hp)*(1+hpPct);u.ad+=u.baseAd*ad;u.as+=u.baseAs*as;for(const fn of start)fn();}for(const fn of after)fn();}
+}u.maxHp=(u.baseHp+hp)*(1+hpPct);u.bonusADPct=(u.bonusADPct||0)+ad;u.ad+=u.baseAd*ad;u.as+=u.baseAs*as;for(const fn of start)fn();}for(const fn of after)fn();}
 root.TFTItems={definitions,apply,gloves,unique,normalPool,radiantPool,provisional:true,source:'https://mobalytics.gg/tft/items/combined',hasStacks:id=>{const d=definitions[id];return !!(d&&(d.titan||d.kraken||d.mogul||d.timeStack||d.apStack||d.flicker||d.seeker||d.rangeKill||d.flail||d.hat||d.dawncore||d.voidGauntlet))}};
 })(globalThis);
