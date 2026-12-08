@@ -1,6 +1,7 @@
 import json,re
 from pathlib import Path
 from urllib.request import urlopen
+from urllib.error import HTTPError
 root=Path(__file__).resolve().parents[1]
 manifest=json.loads((root/"assets/manifest.json").read_text())["data"]
 def norm(x): return re.sub(r"[^a-z0-9]","",str(x).lower())
@@ -16,7 +17,7 @@ def match(entries, rows):
         if len(candidates)==1: result[id]=candidates[0]
     return result
 for locale in ("en_us","vi_vn"):
-    url=f"https://raw.communitydragon.org/16.23/cdragon/tft/{locale}.json"
+    url=f"https://raw.communitydragon.org/latest/cdragon/tft/{locale}.json"
     doc=load(url)
     sets=[s for s in doc.get("setData",[]) if str(s.get("number"))=="19"]
     if not sets:
