@@ -1,0 +1,18 @@
+(function(root){
+"use strict";
+const W=7,H=8;
+const cube=(r,c)=>{const x=c-(r-(r&1))/2,z=r;return [x,-x-z,z]};
+const distance=(a,b)=>{const x=cube(a.r,a.c),y=cube(b.r,b.c);return Math.max(...x.map((v,i)=>Math.abs(v-y[i])))};
+const neighbors=p=>[[0,-1],[0,1],[-1,(p.r&1)-1],[-1,p.r&1],[1,(p.r&1)-1],[1,p.r&1]].map(([dr,dc])=>({r:p.r+dr,c:p.c+dc})).filter(x=>x.r>=0&&x.r<H&&x.c>=0&&x.c<W);
+const key=p=>p.r*W+p.c;
+function path(u,target,occupied){const queue=[{p:{r:u.r,c:u.c},first:null}],seen=new Set([key(u)]);for(let i=0;i<queue.length;i++){const {p,first}=queue[i];if(distance(p,target)<=u.range)return first;for(const n of neighbors(p)){const k=key(n);if(seen.has(k)||occupied.has(k))continue;seen.add(k);queue.push({p:n,first:first||n})}}return null}
+function mitigation(value){return value>=0?100/(100+value):2-100/(100-value)}
+function create(placements,champions,seed=12345){let rng=seed>>>0;const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};const units=placements.map((p,i)=>{const c=champions[p.champ],s=c.stats,m=c.mana||{};return {...p,items:[...p.items],id:i,hp:s.hpStars?.[p.star-1]??s.hp,maxHp:s.hpStars?.[p.star-1]??s.hp,ad:s.adStars?.[p.star-1]??s.ad,as:s.as||0.65,armor:s.armor??0,mr:s.mr??0,range:s.hexRange??s.range??1,mana:m.start??0,maxMana:m.max??0,ap:100,crit:.25,attackAt:0,moveAt:0,damage:0,taken:0,shield:0,heal:0,stunUntil:0,casts:0,target:null,name:c.name}});return {units,random,time:0,shots:[],events:[],winner:null,skills:root.TFTSkills||{}}}
+function hit(state,u,v,amount,type="physical",crit=false){if(v.hp<=0)return;const dmg=Math.max(0,amount*(type==="true"?1:mitigation(type==="magic"?v.mr:v.armor)));const blocked=Math.min(v.shield,dmg);v.shield-=blocked;const loss=Math.min(v.hp,dmg-blocked);v.hp-=loss;u.damage+=loss+blocked;v.taken+=loss+blocked;state.events.push({kind:"hit",id:v.id,amount:Math.round(loss+blocked),crit,type,t:state.time});if(loss>0&&v.maxMana>4)v.mana=Math.min(v.maxMana,v.mana+Math.min(10,loss*.03))}
+function step(s,dt){if(s.winner!==null)return;s.time+=dt;const alive=()=>s.units.filter(u=>u.hp>0);for(const shot of s.shots){if(shot.done||shot.at>s.time)continue;shot.done=true;const u=s.units[shot.from],v=s.units[shot.to];if(v.hp>0)hit(s,u,v,shot.amount,"physical",shot.crit)}s.shots=s.shots.filter(x=>!x.done);
+for(const u of alive()){if(u.hp<=0||u.stunUntil>s.time)continue;const foes=alive().filter(v=>v.side!==u.side).sort((a,b)=>distance(u,a)-distance(u,b)||a.id-b.id);if(!foes.length)continue;const skill=s.skills[u.champ];if(skill&&u.maxMana>0&&u.mana>=u.maxMana){u.mana=0;u.casts++;skill({state:s,unit:u,enemies:foes,hit:(v,n,t)=>hit(s,u,v,n,t)});continue}
+let v=foes.find(v=>v.id===u.target)||foes[0];if(distance(u,v)>u.range){v=foes.find(v=>distance(u,v)<=u.range)||foes[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(alive().filter(x=>x!==u).map(key));let next=null;for(const enemy of foes){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){u.r=next.r;u.c=next.c;u.moveAt=s.time+.32}}continue}}
+if(u.champ==="DA_Sona19"||s.time<u.attackAt)continue;u.attackAt=s.time+1/Math.max(.1,u.as);u.target=v.id;const crit=s.random()<u.crit;const amount=u.ad*(crit?1.4:1);if(u.maxMana>4)u.mana=Math.min(u.maxMana,u.mana+10);s.shots.push({from:u.id,to:v.id,r:u.r,c:u.c,tr:v.r,tc:v.c,start:s.time,at:s.time+.12+distance(u,v)*.065,amount,crit})}
+const sides=[0,1].map(side=>alive().some(u=>u.side===side));if(!sides[0]||!sides[1]||s.time>=60)s.winner=sides[0]&&!sides[1]?0:sides[1]&&!sides[0]?1:-1;s.events=s.events.filter(e=>s.time-e.t<.8)}
+root.TFTCombat={W,H,distance,neighbors,path,create,step,hit,mitigation};
+})(typeof globalThis!=="undefined"?globalThis:window);
