@@ -13,13 +13,21 @@ function plan(u,targets,occupied){
  for(const v of targets){
  const dest=xy(v),dx=dest.x-origin.x,dy=dest.y-origin.y,len=Math.hypot(dx,dy)||1;
  const deviation=p=>{const q=xy(p);return Math.abs((q.x-origin.x)*dy-(q.y-origin.y)*dx)/len};
- const queue=[{p:{r:u.r,c:u.c},first:null,steps:0,cost:0}],seen=new Map([[key(u),[0,0]]]);let local=null;
- for(let i=0;i<queue.length;i++){const node=queue[i];if(local&&node.steps>local.steps)break;const known=seen.get(key(node.p));if(compare([node.steps,node.cost],known)>0)continue;
- const d=distance(node.p,v);
- if(d<=u.range){const rank=[node.steps,v.id===u.target?0:1,distance(u,v),node.cost,deviation(node.p),u.range-d,v.id,key(node.p)];if(!local||compare(rank,local.rank)<0)local={...node,target:v,rank};continue}
- if(local)continue;
- for(const n of neighbors(node.p)){const k=key(n);if(occupied.has(k))continue;const cost=node.cost+deviation(n)**2,score=[node.steps+1,cost],prev=seen.get(k);if(prev&&compare(score,prev)>=0)continue;seen.set(k,score);queue.push({p:n,first:node.first||n,steps:node.steps+1,cost})}
- }if(local&&(!best||compare(local.rank,best.rank)<0))best=local;
+ const heading=p=>{const q=xy(p),x=q.x-origin.x,y=q.y-origin.y;return 1-(x*dx+y*dy)/(len*(Math.hypot(x,y)||1))};
+ // Compute minimum remaining steps from every reachable attack cell.
+ const dist=new Map(),queue=[];
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){const p={r,c},k=key(p);if(!occupied.has(k)&&distance(p,v)<=u.range){dist.set(k,0);queue.push(p)}}
+ for(let i=0;i<queue.length;i++){const p=queue[i];for(const n of neighbors(p)){const k=key(n);if(occupied.has(k)||dist.has(k))continue;dist.set(k,dist.get(key(p))+1);queue.push(n)}}
+ const shortest=dist.get(key(u));if(shortest===undefined)continue;
+ let first=null;
+ if(shortest>0){
+ const candidates=neighbors(u).filter(n=>!occupied.has(key(n))&&dist.get(key(n))===shortest-1);
+ candidates.sort((a,b)=>compare([heading(a),deviation(a),distance(a,v),key(a)],[heading(b),deviation(b),distance(b,v),key(b)]));
+ first=candidates[0];if(!first)continue;
+ }
+ // Preserve target selection by reachability; the first step follows the direct heading.
+ const rank=[shortest,v.id===u.target?0:1,distance(u,v),first?heading(first):0,v.id];
+ if(!best||compare(rank,best.rank)<0)best={p:first||{r:u.r,c:u.c},first,steps:shortest,target:v,rank};
  }return best;
 }
 function path(u,target,occupied){return plan(u,[target],occupied)?.first||null}
