@@ -27,7 +27,7 @@ function create(placements,champions,seed=12345,options={}){
  for(const u of units){u.hp=u.maxHp;u.mana=clamp(u.mana,0,u.maxMana)}
  return s;
 }
-function stat(u,k){const value=(Number(u[k])||0)+u.effects.reduce((n,e)=>n+(e.kind==="stat"&&e.stat===k?e.value:0),0);if(k==="as"&&Number.isFinite(u.asLock))return u.asLock;if(k==="ad"||k==="ap")return value*(1+(u[k+"Amp"]||0));return value}
+function stat(u,k){const mods=u.effects.filter(e=>e.kind==="stat"&&e.stat===k).map(e=>e.value);const value=(Number(u[k])||0)+(["shred","sunder","wound"].includes(k)?Math.max(0,...mods):mods.reduce((a,b)=>a+b,0));if(k==="as"&&Number.isFinite(u.asLock))return u.asLock;if(k==="ad"||k==="ap")return value*(1+(u[k+"Amp"]||0));return value}
 function has(u,kind){return u.effects.some(e=>e.kind===kind)}
 function mana(s,u,n,{ignoreLock=false}={}){if(u.hp<=0||!ordinaryMana(u)||(!ignoreLock&&s.time<u.manaLockedUntil))return 0;const before=u.mana;u.mana=clamp(u.mana+n*(1+(u.manaGainAmp||0)),0,u.maxMana);return u.mana-before}
 function heal(s,source,u,amount){if(u.hp<=0)return 0;const reduction=clamp(stat(u,"wound"),0,1);const n=Math.min(u.maxHp-u.hp,Math.max(0,amount*(1+stat(u,"healAmp"))*(1-reduction)));u.hp+=n;if(source)source.heal+=n;if(n>0)emit(s,"heal",u,{amount:Math.round(n)});return n}
@@ -51,11 +51,11 @@ function hit(s,u,v,amount,type="physical",critical=false,opts={}){
  if(loss>0)mana(s,v,Math.min(s.rules.damageManaCap,loss*s.rules.damageManaRate));
  if(total>0&&u.hp>0&&stat(u,"omnivamp")>0)heal(s,u,u,total*stat(u,"omnivamp"));
  const payload={source:u,target:v,amount:total,hpDamage:loss,absorbed,overkill:Math.max(0,remaining-loss),type,crit,kind:opts.kind||"damage"};
- if(!opts.noHooks){hook(s,u,"damage",payload);hook(s,v,"damaged",payload);if(v.hp<=0){hook(s,u,"kill",payload);hook(s,v,"death",payload)}}
+ if(!opts.noHooks){hook(s,u,"damage",payload);hook(s,v,"damaged",payload);if(v.hp<=0&&!v.deathNotified){v.deathNotified=true;hook(s,u,"kill",payload);hook(s,v,"death",payload)}}
  return total;
 }
 function spell(s,u,v,amount,type="magic",options={}){return hit(s,u,v,amount,type,false,{...options,kind:"spell",canCrit:options.canCrit??!!u.precision})}
-function tick(s,u,dt){for(const x of u.deferred||[]){const elapsed=Math.min(dt,x.remaining),n=x.amount*elapsed/Math.max(x.remaining,1e-8);x.remaining-=elapsed;x.amount-=n;hit(s,x.source,u,n,"true",false,{kind:"delayed",delayed:true,nonlethal:true,noHooks:true});}u.deferred=(u.deferred||[]).filter(x=>x.remaining>1e-8);u.effects=u.effects.filter(e=>e.expires>s.time);u.shields=u.shields.filter(x=>x.expires>s.time);syncShield(u);if(stat(u,"manaRegen"))mana(s,u,stat(u,"manaRegen")*dt);for(const b of u.effects.filter(e=>e.kind==="burn")){if(s.time+1e-8>=b.next){b.next+=1;hit(s,b.source,u,u.maxHp*b.value,"true",false,{kind:"burn",noHooks:true})}}hook(s,u,"tick",{unit:u,dt})}
+function tick(s,u,dt){for(const x of u.deferred||[]){const elapsed=Math.min(dt,x.remaining),n=x.amount*elapsed/Math.max(x.remaining,1e-8);x.remaining-=elapsed;x.amount-=n;hit(s,x.source,u,n,"true",false,{kind:"delayed",delayed:true,nonlethal:true,noHooks:true});}u.deferred=(u.deferred||[]).filter(x=>x.remaining>1e-8);u.effects=u.effects.filter(e=>e.expires>s.time||e.kind==="burn"&&e.next<=e.expires+1e-8&&e.next<=s.time);for(const sh of u.shields)if(sh.decay)sh.amount=Math.max(0,sh.amount-sh.decay*dt);u.shields=u.shields.filter(x=>x.expires>s.time&&x.amount>1e-8);syncShield(u);if(stat(u,"manaRegen"))mana(s,u,stat(u,"manaRegen")*dt);for(const b of u.effects.filter(e=>e.kind==="burn")){if(s.time+1e-8>=b.next&&b.next<=b.expires+1e-8){b.next+=1;hit(s,b.source,u,u.maxHp*b.value,"true",false,{kind:"burn",noHooks:true})}}hook(s,u,"tick",{unit:u,dt})}
 function launch(s,u,v,amount,crit){s.shots.push({from:u.id,to:v.id,r:u.r,c:u.c,tr:v.r,tc:v.c,start:s.time,at:s.time+.12+distance(u,v)*.065,amount,crit})}
 function step(s,dt){
  if(s.winner!==null||!Number.isFinite(dt)||dt<=0)return;s.time+=dt;
