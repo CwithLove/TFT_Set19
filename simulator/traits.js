@@ -1,0 +1,25 @@
+(function(root){"use strict";
+const supported=new Set(["Arcanist","Bodyguard","Frontman","Swiftstriker","Slayer","Renegade","Juggernaut","Prodigy","Hitmaker","Hyperpop","Choreographer","Jazz"]);
+const partial=new Set(["Frontman","Prodigy","Hyperpop"]);
+const emblems={DA_Arcanist19_Emblem:"Arcanist",DA_Bodyguard19_Emblem:"Bodyguard",DA_Choreographer19_Emblem:"Choreographer",DA_DemonVision19_Emblem:"Rock",DA_Frontman19_Emblem:"Frontman",DA_Heartsteel19_Emblem:"Heartsteel",DA_Hitmaker19_Emblem:"Hitmaker",DA_IllBeats19_Emblem:"Illbeats",DA_IonicSpark19_Emblem:"IonicSpark",DA_Jazz19_Emblem:"Jazz",DA_Juggernaut19_Emblem:"Juggernaut",DA_KDA19_Emblem:"KDA",DA_Manager19_Emblem:"Manager",DA_Mosher19_Emblem:"Slayer",DA_Oceansong19_Emblem:"BeachPop",DA_Pentakill19_Emblem:"Pentakill",DA_Renegade19_Emblem:"Renegade",DA_Swiftstriker19_Emblem:"Swiftstriker",DA_TrueDamage19_Emblem:"TrueDamage",DA_Virtuosos19_Emblem:"Classical",TFT_Emblem_CHANGEME:"Prodigy"};
+function keys(u,champions){return [...new Set([...(u.traits||champions?.[u.champ]?.traits||[]),...u.items.map(i=>emblems[i]).filter(Boolean)])]}
+function count(units,champions,traits){const counts={};for(const u of units){for(const k of keys(u,champions)){const m=counts[k]??=new Map();m.set(u.champ,Math.max(m.get(u.champ)||0,k==="KDA"?u.star:1))}}return Object.entries(counts).map(([k,m])=>{const t=Object.values(traits).find(v=>v.key===k),n=[...m.values()].reduce((a,b)=>a+b,0),bp=t?.bp||[],active=bp.filter(x=>x<=n).at(-1)||0;return {k,n,active,next:bp.find(x=>x>n),tier:bp.indexOf(active),category:t?.category,supported:supported.has(k),partial:partial.has(k)}})}
+function apply(s,E,traits){for(const u of s.units){u.traits=keys(u);u.traitStacks={}}
+s.traitState=[0,1].map(side=>count(s.units.filter(u=>u.side===side),null,traits));
+for(const side of [0,1]){const team=s.units.filter(u=>u.side===side),active=s.traitState[side].filter(t=>t.active),member=(u,k)=>u.traits.includes(k),hpAdd=(u,n)=>{u.maxHp+=n;u.hp+=n},bonus=(u,k,v)=>{u[k]=(u[k]||0)+v},dynamic=(u,k,fn)=>{const update=()=>E.effect(s,u,{kind:"stat",stat:k,value:fn(),duration:.15,key:"trait:"+k+":"+current});const current=traitKey;update();E.on(u,"tick",update)},asAdd=(u,n)=>bonus(u,"as",u.baseAs*n),adAdd=(u,n)=>bonus(u,"ad",u.baseAd*n);let traitKey="";
+for(const t of active){const k=t.k,i=t.tier;traitKey=k;const members=team.filter(u=>member(u,k));switch(k){
+case "Arcanist":for(const u of team)bonus(u,"ap",member(u,k)?[25,50,75][i]:[12,18,30][i]);break;
+case "Bodyguard":for(const u of team){for(const stat of ["armor","mr"])dynamic(u,stat,()=>members.some(v=>v.hp>0)?15+(member(u,k)?[22,55,105][i]:0):0)}break;
+case "Frontman":for(const u of team)hpAdd(u,100);for(const u of members){const original=u.maxHp;hpAdd(u,original*[.15,.22,.35][i]);let used=false;E.on(u,"cast",()=>{if(!used){used=true;hpAdd(u,original*([.25,.4,.6][i]-[.15,.22,.35][i]))}})}break;
+case "Swiftstriker":for(const u of team)asAdd(u,.1);for(const u of members){u.traitStacks[k]=0;E.on(u,"tick",()=>{const n=Math.min(5,Math.floor((s.time+1e-8)/2)),delta=n-u.traitStacks[k];if(delta>0){asAdd(u,delta*[.05,.08,.15,.22][i]);u.traitStacks[k]=n}})}break;
+case "Slayer":for(const u of members){const scale=()=>2-Math.max(0,Math.min(1,u.hp/u.maxHp));dynamic(u,"as",()=>u.baseAs*[.2,.35,.55][i]*scale());dynamic(u,"omnivamp",()=>[.08,.1,.12][i]*scale())}break;
+case "Renegade":for(const u of members){if(u.precision)bonus(u,"critMultiplier",.1);u.precision=true;bonus(u,"crit",[.15,.2,.25,.35][i]);bonus(u,"critMultiplier",[.12,.16,.2,.22][i]);if(i===3)bonus(u,"durability",.1)}break;
+case "Juggernaut":for(const u of members){const low=[.18,.28,.35][i],high=[.25,.35,.48][i];dynamic(u,"durability",()=>low+(high-low)*(1-Math.max(0,Math.min(1,u.hp/u.maxHp))))}break;
+case "Prodigy":for(const u of team)bonus(u,"manaRegen",member(u,k)?[2,3,5,6][i]:1);if(i===3)for(const u of members)E.on(u,"damage",({amount,kind})=>{if(kind!=="spell")return;const v=team.filter(v=>v.hp>0).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.id-b.id)[0];if(v)E.heal(s,u,v,amount*.1)});break;
+case "Hitmaker":for(const u of members)adAdd(u,.12);for(const u of [...members].sort((a,b)=>b.items.length-a.items.length||b.star-a.star||a.id-b.id).slice(0,i+1)){adAdd(u,[.2,.4][i]);u.bigShot=true}break;
+case "Hyperpop":for(const u of members){hpAdd(u,[100,150,200,350][i]);asAdd(u,[.1,.15,.2,.33][i])}break;
+case "Choreographer":for(const u of team){const mult=member(u,k)?2:1,front=side===0?u.r<=5:u.r>=2;if(front)E.shield(s,u,u,[150,225,375,550][i]*mult,60);else bonus(u,"damageAmp",[.06,.09,.13,.18][i]*mult)}break;
+case "Jazz":{const n=active.filter(v=>v.category==="class"||v.category==="origin").length;for(const u of team){hpAdd(u,u.maxHp*[.01,.015,.02][i]*n);bonus(u,"damageAmp",[.01,.015,.0175][i]*n)}break;}
+}}}}
+root.TFTTraits={supported,partial,emblems,keys,count,apply};
+})(globalThis);
