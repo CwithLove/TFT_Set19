@@ -1,0 +1,24 @@
+name: Import TFT Set 19 combat data
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-combat.yml'
+      - 'scripts/import_combat.py'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/import_combat.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/combat.*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Import validated Set 19 combat snapshot"
+            git pull --rebase origin main
+            git push
+          fi
