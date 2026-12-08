@@ -7,15 +7,19 @@ const neighbors=p=>[[0,-1],[0,1],[-1,(p.r&1)-1],[-1,p.r&1],[1,(p.r&1)-1],[1,p.r&
 const key=p=>p.r*W+p.c;
 // Search reachable attack positions once, rather than choosing an enemy by straight-line distance.
 function plan(u,targets,occupied){
- const queue=[{p:{r:u.r,c:u.c},first:null,steps:0}],seen=new Set([key(u)]);let best=null;
- for(let i=0;i<queue.length;i++){const node=queue[i];if(best&&node.steps>best.steps)break;
- for(const v of targets){const d=distance(node.p,v);if(d>u.range)continue;
- const rank=[node.steps,v.id===u.target?0:1,distance(u,v),u.range-d,node.first?distance(node.first,v):0,v.id,key(node.p)];
- if(!best||rank.some((x,j)=>x<best.rank[j]&&rank.slice(0,j).every((y,k)=>y===best.rank[k])))best={...node,target:v,rank};
- }
- if(best)continue;
- const ns=neighbors(node.p).sort((a,b)=>Math.min(...targets.map(v=>distance(a,v)))-Math.min(...targets.map(v=>distance(b,v)))||key(a)-key(b));
- for(const n of ns){const k=key(n);if(seen.has(k)||occupied.has(k))continue;seen.add(k);queue.push({p:n,first:node.first||n,steps:node.steps+1})}
+ const xy=p=>({x:p.c+(p.r&1)*.5,y:p.r*Math.sqrt(3)/2}),origin=xy(u);
+ const compare=(a,b)=>{for(let i=0;i<a.length;i++){if(Math.abs(a[i]-b[i])>1e-9)return a[i]-b[i]}return 0};
+ let best=null;
+ for(const v of targets){
+ const dest=xy(v),dx=dest.x-origin.x,dy=dest.y-origin.y,len=Math.hypot(dx,dy)||1;
+ const deviation=p=>{const q=xy(p);return Math.abs((q.x-origin.x)*dy-(q.y-origin.y)*dx)/len};
+ const queue=[{p:{r:u.r,c:u.c},first:null,steps:0,cost:0}],seen=new Map([[key(u),[0,0]]]);let local=null;
+ for(let i=0;i<queue.length;i++){const node=queue[i];if(local&&node.steps>local.steps)break;const known=seen.get(key(node.p));if(compare([node.steps,node.cost],known)>0)continue;
+ const d=distance(node.p,v);
+ if(d<=u.range){const rank=[node.steps,v.id===u.target?0:1,distance(u,v),node.cost,deviation(node.p),u.range-d,v.id,key(node.p)];if(!local||compare(rank,local.rank)<0)local={...node,target:v,rank};continue}
+ if(local)continue;
+ for(const n of neighbors(node.p)){const k=key(n);if(occupied.has(k))continue;const cost=node.cost+deviation(n)**2,score=[node.steps+1,cost],prev=seen.get(k);if(prev&&compare(score,prev)>=0)continue;seen.set(k,score);queue.push({p:n,first:node.first||n,steps:node.steps+1,cost})}
+ }if(local&&(!best||compare(local.rank,best.rank)<0))best=local;
  }return best;
 }
 function path(u,target,occupied){return plan(u,[target],occupied)?.first||null}
