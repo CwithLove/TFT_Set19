@@ -1,0 +1,681 @@
+{
+  "DA_Akali_TrueDamage19_UniqueTrait": {
+    "description": "Akali có nội tại khác nhau tùy mặt đĩa True Damage: mặt A tạo vàng, mặt B hồi máu người chơi.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Áp dụng nội tại theo mặt đĩa."
+      }
+    ]
+  },
+  "DA_Alistar19_UniqueTrait": {
+    "description": "Đầu giao tranh, nếu Alistar mạnh nhất có hơn 450 Máu cộng thêm, nhận 15% Chống chịu.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Hơn 450 Máu cộng thêm: 15% Chống chịu."
+      }
+    ]
+  },
+  "DA_Amumu19_UniqueTrait": {
+    "description": "Amumu nhận 25/40/55 Giáp và Kháng phép theo cấp sao nếu không có đồng minh đứng cạnh khi bắt đầu giao tranh.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "25/40/55 Giáp và Kháng phép ở 1/2/3 sao."
+      }
+    ]
+  },
+  "DA_Arcanist19": {
+    "description": "Toàn đội nhận SMPT; tướng thuộc hệ nhận nhiều hơn.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "Toàn đội +12% SMPT; tướng hệ +25% SMPT."
+      },
+      {
+        "level": 4,
+        "text": "Toàn đội +18% SMPT; tướng hệ +50% SMPT."
+      },
+      {
+        "level": 6,
+        "text": "Toàn đội +30% SMPT; tướng hệ +75% SMPT."
+      }
+    ]
+  },
+  "DA_BaronNashor19_UniqueTrait": {
+    "description": "Baron chiếm 2 ô đội hình và miễn khống chế. Sau lần tung chiêu đầu tiên, cướp 5% SMCK, SMPT, tốc đánh và tỷ lệ chí mạng của mọi kẻ địch.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế riêng của Baron."
+      }
+    ]
+  },
+  "DA_Bodyguard19": {
+    "description": "Khi còn ít nhất một tướng hệ sống, toàn đội nhận 15 Giáp và Kháng phép. Tướng hệ nhận nhiều hơn.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "22 Giáp và Kháng phép cho tướng hệ."
+      },
+      {
+        "level": 4,
+        "text": "55 Giáp và Kháng phép cho tướng hệ."
+      },
+      {
+        "level": 6,
+        "text": "105 Giáp và Kháng phép cho tướng hệ."
+      }
+    ]
+  },
+  "DA_Choreographer19": {
+    "description": "Đồng minh ở hai hàng đầu nhận lá chắn; các hàng sau nhận khuếch đại sát thương. Tướng hệ nhận gấp đôi.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "150 lá chắn / 6% khuếch đại sát thương."
+      },
+      {
+        "level": 3,
+        "text": "225 lá chắn / 9% khuếch đại sát thương."
+      },
+      {
+        "level": 4,
+        "text": "375 lá chắn / 13% khuếch đại sát thương."
+      },
+      {
+        "level": 5,
+        "text": "550 lá chắn / 18% khuếch đại sát thương."
+      }
+    ]
+  },
+  "DA_Collab19": {
+    "description": "Tướng Collab được truyền cảm hứng sau 8 lần gây hoặc nhận sát thương, tăng SMCK và SMPT. Mỗi 7 lần truyền cảm hứng trong giao tranh người chơi nhận bản sao tướng Collab. Thành viên thay đổi mỗi trận.",
+    "tiers": [
+      {
+        "level": 3,
+        "text": "12% SMCK và SMPT."
+      },
+      {
+        "level": 5,
+        "text": "22% SMCK và SMPT."
+      }
+    ]
+  },
+  "DA_DemonVision19": {
+    "description": "Sức mạnh của Thần Tượng Địa Ngục tăng theo cấp sao tướng Rock.",
+    "tiers": [
+      {
+        "level": 3,
+        "text": "Triệu hồi Thần Tượng Địa Ngục."
+      },
+      {
+        "level": 4,
+        "text": "Thần Tượng hồi máu bằng 10% sát thương tướng Rock gây ra."
+      },
+      {
+        "level": 5,
+        "text": "Khi tung chiêu, Thần Tượng bắn luồng năng lượng xuyên qua nhiều địch nhất."
+      },
+      {
+        "level": 7,
+        "text": "Mỗi 3 giây Thần Tượng còn sống, bắn 2 tia vào địch gần, tái tạo 18% sát thương tướng Rock dưới dạng sát thương phép."
+      }
+    ]
+  },
+  "DA_DrMundo19_UniqueTrait": {
+    "description": "Nhận hợp đồng thu âm ngay và mỗi 4 vòng. Tướng ký hợp đồng nhận 5% khuếch đại sát thương; mỗi mạng hạ gục của họ cho Mundo 25 Máu vĩnh viễn. Hợp đồng được trả lại khi tướng bị bán hoặc đưa xuống hàng chờ.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế hợp đồng."
+      }
+    ]
+  },
+  "DA_EDM19": {
+    "description": "Kỹ năng tướng EDM được nâng cấp.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "Kích hoạt bản nâng cấp riêng trong kỹ năng từng tướng EDM."
+      }
+    ]
+  },
+  "DA_Encore19": {
+    "description": "Khi tung kỹ năng dạng đạn, tướng Encore bắn thêm một đạn với hiệu suất giảm.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "Đạn bổ sung có 25% hiệu suất."
+      },
+      {
+        "level": 4,
+        "text": "Đạn bổ sung có 50% hiệu suất."
+      }
+    ]
+  },
+  "DA_Frontman19": {
+    "description": "Toàn đội nhận 100 Máu. Tướng hệ nhận thêm Máu theo tỷ lệ, tăng sau lần tung chiêu đầu.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "15% Máu, tăng lên 25% sau lần tung chiêu đầu."
+      },
+      {
+        "level": 4,
+        "text": "22% Máu, tăng lên 40%."
+      },
+      {
+        "level": 6,
+        "text": "35% Máu, tăng lên 60%."
+      }
+    ]
+  },
+  "DA_Garen19_UniqueTrait": {
+    "description": "Khi còn 35% Máu, Garen nhận lá chắn trong 6 giây bằng 50% tổng hồi máu và lá chắn đã nhận trong giao tranh.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt lá chắn theo điều kiện trên."
+      }
+    ]
+  },
+  "DA_GlitterBomb19": {
+    "description": "Tướng Hyperpop nhận Máu và tốc đánh. Sau giao tranh người chơi, tạo 3/6/12/40 Hype theo cấp sao và thêm 1 Hype mỗi mạng hạ gục. Đạt cấp Hype mới nhận phần thưởng.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "100 Máu, 10% tốc đánh."
+      },
+      {
+        "level": 3,
+        "text": "150 Máu, 15% tốc đánh, Hype ×1,5."
+      },
+      {
+        "level": 4,
+        "text": "200 Máu, 20% tốc đánh, Hype ×2,5."
+      },
+      {
+        "level": 5,
+        "text": "350 Máu, 33% tốc đánh, Hype ×3."
+      }
+    ]
+  },
+  "DA_Gwen19_UniqueTrait": {
+    "description": "Trong 12 giây đầu, Gwen mạnh nhất được sương mù bao quanh, không thể bị chọn làm mục tiêu đánh thường. Đồng minh trong sương nhận 10% Chống chịu.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt sương mù."
+      }
+    ]
+  },
+  "DA_Heartsteel19": {
+    "description": "Thành viên cấp hiệu ứng cho đội. Nguồn ghi giá trị: Sett 75; Kayn 7%; Ezreal 10%; K’Sante 8; Alune 7%; Yone 5%; Aphelios 6%; Ấn 3%; Sona tăng 5% hồi máu/lá chắn. Nguồn thiếu nhãn chỉ số của các giá trị còn lại.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Nhận hiệu ứng từ thành viên Heartsteel."
+      },
+      {
+        "level": 3,
+        "text": "Chọn một Bias để cường hóa kỹ năng."
+      },
+      {
+        "level": 5,
+        "text": "Chọn Bias thứ hai."
+      },
+      {
+        "level": 7,
+        "text": "Tướng Heartsteel nhận thêm 120% hiệu ứng Heartsteel đang kích hoạt. Mốc Kim Cương: Heartsteel trở lại (nguồn không nêu thêm số liệu)."
+      }
+    ]
+  },
+  "DA_Heavenscale19": {
+    "description": "Tướng Gu Feng nhận chỉ số theo cấp người chơi.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "Mỗi cấp: 2% SMCK và SMPT, 2 Giáp và Kháng phép."
+      },
+      {
+        "level": 3,
+        "text": "Thêm 2% Máu mỗi cấp."
+      },
+      {
+        "level": 4,
+        "text": "Chọn một trong hai cuộn thư trang bị cho tướng Gu Feng; một cuộn mở đường lên cấp 11."
+      }
+    ]
+  },
+  "DA_Hitmaker19": {
+    "description": "Tướng Hitmaker nhận 12% SMCK. Những tướng mang nhiều đồ nhất trở thành Big Shot và nhận thêm SMCK.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "1 Big Shot, 20% SMCK."
+      },
+      {
+        "level": 4,
+        "text": "2 Big Shot, 40% SMCK."
+      }
+    ]
+  },
+  "DA_Illbeats19": {
+    "description": "Phân bổ Decibel trong bộ trộn Illbeats để nhận Máu, SMCK, SMPT hoặc tỷ lệ vàng khi hạ gục. Toàn đội nhận 50% hiệu ứng bộ trộn.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "10 Decibel."
+      },
+      {
+        "level": 3,
+        "text": "15 Decibel."
+      },
+      {
+        "level": 4,
+        "text": "18 Decibel, hiệu ứng bộ trộn mạnh hơn 65%."
+      }
+    ]
+  },
+  "DA_IonicSpark19": {
+    "description": "Người hâm mộ tặng quà mỗi 4 giây. Tướng Ionic Spark nhận Máu.",
+    "tiers": [
+      {
+        "level": 3,
+        "text": "100 Máu; thư hồi 2% Máu và cho 7% tốc đánh."
+      },
+      {
+        "level": 5,
+        "text": "225 Máu; quà cá nhân hóa cho 22% SMCK hoặc 22% SMPT."
+      },
+      {
+        "level": 7,
+        "text": "400 Máu; mỗi 2 giao tranh người chơi nhận vàng và vật phẩm tiêu hao."
+      },
+      {
+        "level": 10,
+        "text": "Người hâm mộ tràn lên sân khấu; nguồn không nêu thêm số liệu."
+      }
+    ]
+  },
+  "DA_Janna19_UniqueTrait": {
+    "description": "Đầu giao tranh, Janna mạnh nhất tạo lốc hất tung địch trên đường đi trong 1,25/1,75/99 giây theo cấp sao.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt lốc đầu trận."
+      }
+    ]
+  },
+  "DA_Jazz19": {
+    "description": "Toàn đội nhận Máu và khuếch đại sát thương theo mỗi tộc hệ đang kích hoạt, không tính hệ riêng.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "Mỗi hệ: 1% Máu và 1% khuếch đại sát thương."
+      },
+      {
+        "level": 3,
+        "text": "Mỗi hệ: 1,5% Máu và 1,5% khuếch đại sát thương."
+      },
+      {
+        "level": 4,
+        "text": "Mỗi hệ: 2% Máu và 1,75% khuếch đại sát thương."
+      }
+    ]
+  },
+  "DA_Juggernaut19": {
+    "description": "Tướng hệ nhận Chống chịu, tăng theo lượng Máu đã mất.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "18–25% Chống chịu."
+      },
+      {
+        "level": 4,
+        "text": "28–35% Chống chịu."
+      },
+      {
+        "level": 6,
+        "text": "35–48% Chống chịu."
+      }
+    ]
+  },
+  "DA_KDA19": {
+    "description": "Mở bài hát theo tổng cấp sao tướng K/DA. Nhận sức mạnh của các bài hát đầu giao tranh và sau 8 giây.",
+    "tiers": [
+      {
+        "level": 3,
+        "text": "POP/STARS: giảm 10% chi phí mana kỹ năng."
+      },
+      {
+        "level": 5,
+        "text": "DRUM GO DUM: lá chắn bằng 12% Máu trong 8 giây."
+      },
+      {
+        "level": 7,
+        "text": "VILLAIN: 45% tốc đánh giảm dần trong 8 giây."
+      },
+      {
+        "level": 10,
+        "text": "I’LL SHOW YOU: nhân 1,25 các hiệu ứng trước."
+      },
+      {
+        "level": 13,
+        "text": "WATCH ME: làm choáng toàn bộ địch 0,8 giây."
+      },
+      {
+        "level": 15,
+        "text": "FIRESTARTER: địch chịu sát thương phép bằng 8% Máu tối đa trong 8 giây."
+      },
+      {
+        "level": 21,
+        "text": "GIRLS: thành viên K/DA thăng lên 4 sao."
+      }
+    ]
+  },
+  "DA_Malzahar19_UniqueTrait": {
+    "description": "Nhạc cụ thần bí xuất hiện trong cửa hàng, mỗi bậc hiếm một loại. Mỗi nhạc cụ cho toàn đội 3% SMPT, Malzahar nhận gấp đôi. Đủ 5 nhạc cụ và Malzahar gây 60.000 sát thương sẽ mở Baron.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế nhạc cụ."
+      }
+    ]
+  },
+  "DA_Manager19": {
+    "description": "Nhận ô spotlight. Đồng minh trên ô nhận hiệu ứng đầu giao tranh và mỗi 5 giây.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "6% SMCK và SMPT."
+      },
+      {
+        "level": 3,
+        "text": "Thêm 8 mana."
+      },
+      {
+        "level": 4,
+        "text": "Thêm 1 vàng."
+      }
+    ]
+  },
+  "DA_MissFortune19_UniqueTrait": {
+    "description": "Tích điểm theo sát thương toàn đội; sát thương Miss Fortune tính gấp ba. Vượt kỷ lục nhận thưởng.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Mốc điểm: 50.000 / 80.000 / 125.000 / 175.000 / 275.000 / 500.000 / 700.000 / 1.000.000."
+      }
+    ]
+  },
+  "DA_Mosher19": {
+    "description": "Tướng Slayer nhận tốc đánh và hút máu toàn phần; hiệu ứng tăng tối đa 100% dựa trên Máu đã mất.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "20% tốc đánh, 8% hút máu toàn phần."
+      },
+      {
+        "level": 4,
+        "text": "35% tốc đánh, 10% hút máu toàn phần."
+      },
+      {
+        "level": 6,
+        "text": "55% tốc đánh, 12% hút máu toàn phần."
+      }
+    ]
+  },
+  "DA_MysticInstrument19": {
+    "description": "Thu thập đủ 5 nhạc cụ thần bí để Malzahar hoàn thành kiệt tác và mở Baron. Không thể đưa nhạc cụ vào giao tranh.",
+    "tiers": []
+  },
+  "DA_Nidalee19_UniqueTrait": {
+    "description": "Nidalee tung chiêu khi trên 75% Máu sẽ hóa báo và dùng Pounce Party; nếu không, dùng Dance of Life. Dưới 50% Máu, nhảy ra xa và trở lại dạng người.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế đổi dạng."
+      }
+    ]
+  },
+  "DA_Nunu19_UniqueTrait": {
+    "description": "Toàn đội hồi 0,8% Máu tối đa mỗi giây. Sau 6 lần tung chiêu, kích hoạt Disco Fever và toàn đội nhận 125% tốc đánh.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt Disco."
+      }
+    ]
+  },
+  "DA_OceanSong19": {
+    "description": "Nhận nhạc cụ có thể đặt trên bàn, cường hóa đồng minh đứng cạnh. Đồng minh được cường hóa hồi 2% Máu mỗi 3 giây. Tướng Beach Pop được cường hóa còn nhận tốc đánh và hồi mana mỗi 3 giây.",
+    "tiers": [
+      {
+        "level": 3,
+        "text": "1 nhạc cụ; 25% tốc đánh, 5 mana mỗi 3 giây."
+      },
+      {
+        "level": 5,
+        "text": "2 nhạc cụ; 45% tốc đánh, 9 mana mỗi 3 giây."
+      },
+      {
+        "level": 7,
+        "text": "Thêm gió biển mỗi 10 giây: hồi 20% Máu và 30 mana cho tướng Beach Pop."
+      }
+    ]
+  },
+  "DA_Pentakill19": {
+    "description": "Tướng Pentakill nhận SMCK và SMPT. Những địch đầu tiên xuống dưới 10% Máu bị kết liễu và triệu hồi ghoul đồng minh.",
+    "tiers": [
+      {
+        "level": 3,
+        "text": "15% SMCK và SMPT; kết liễu 2 địch."
+      },
+      {
+        "level": 5,
+        "text": "30% SMCK và SMPT; kết liễu 3 địch."
+      },
+      {
+        "level": 7,
+        "text": "35% SMCK và SMPT; MOSH PIT (nguồn không nêu thêm số liệu)."
+      }
+    ]
+  },
+  "DA_Prodigy19": {
+    "description": "Toàn đội nhận 1 hồi mana. Tướng Prodigy nhận nhiều hơn.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "2 hồi mana."
+      },
+      {
+        "level": 3,
+        "text": "3 hồi mana."
+      },
+      {
+        "level": 4,
+        "text": "5 hồi mana."
+      },
+      {
+        "level": 5,
+        "text": "6 hồi mana; đồng minh ít Máu nhất hồi bằng 10% sát thương kỹ năng của Prodigy."
+      }
+    ]
+  },
+  "DA_Rakan19_UniqueTrait": {
+    "description": "Rakan có 2 phân thân có thể đặt vị trí. Mỗi phân thân có 50% Máu tối đa của Rakan, gây 30% sát thương và sao chép đồ ghép, đồ Ánh Sáng và Ấn.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Triệu hồi 2 phân thân."
+      }
+    ]
+  },
+  "DA_Rell19_UniqueTrait": {
+    "description": "Khi còn 50% Máu, Rell lên ngựa và hồi đầy Máu trong 1,5 giây. Khi cưỡi ngựa, giảm 45 mana tối đa; mỗi đòn đánh thứ ba gây sát thương phép theo 70/105/500% tổng Giáp và Kháng phép trên đường thẳng.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế lên ngựa."
+      }
+    ]
+  },
+  "DA_Renegade19": {
+    "description": "Tướng Renegade nhận Precision (kỹ năng có thể chí mạng), tỷ lệ chí mạng và sát thương chí mạng.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "15% tỷ lệ chí mạng, 12% sát thương chí mạng."
+      },
+      {
+        "level": 3,
+        "text": "20% tỷ lệ chí mạng, 16% sát thương chí mạng."
+      },
+      {
+        "level": 4,
+        "text": "25% tỷ lệ chí mạng, 20% sát thương chí mạng."
+      },
+      {
+        "level": 5,
+        "text": "35% tỷ lệ chí mạng, 22% sát thương chí mạng; thêm 10% Chống chịu."
+      }
+    ]
+  },
+  "DA_RnB19": {
+    "description": "Liên kết Mel và Rell ở mốc cao.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Toàn đội nhận ít hơn 6% sát thương từ kỹ năng."
+      },
+      {
+        "level": 2,
+        "text": "70% sát thương Mel nhận chuyển sang Rell; Rell hồi máu bằng 25% sát thương Mel gây ra."
+      }
+    ]
+  },
+  "DA_Seraphine19_IndieTrait": {
+    "description": "Sau giao tranh, Seraphine thu hút người hâm mộ và cho một tướng ngẫu nhiên. Khi có một tướng 3 sao, trở thành Rising Star, nâng kỹ năng và nhận phần thưởng. Khi có 4 tướng 3 sao, trở thành Superstar.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế người hâm mộ."
+      }
+    ]
+  },
+  "DA_Seraphine19_RisingStarTrait": {
+    "description": "Giai đoạn nâng cấp Indie khi có một tướng 3 sao: kỹ năng Seraphine mạnh hơn và nhận phần thưởng người đăng ký.",
+    "tiers": []
+  },
+  "DA_Seraphine19_SuperstarTrait": {
+    "description": "Giai đoạn nâng cấp Indie khi có bốn tướng 3 sao.",
+    "tiers": []
+  },
+  "DA_Sona19_UniqueTrait": {
+    "description": "Khi đưa Sona lên sân, chọn một ban nhạc để nhận tộc tương ứng. Sona chuyển toàn bộ SMCK và tốc đánh cộng thêm thành SMPT.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế chọn ban nhạc và chuyển đổi chỉ số."
+      }
+    ]
+  },
+  "DA_Swiftstriker19": {
+    "description": "Toàn đội nhận 10% tốc đánh. Tướng Swiftstriker nhận thêm tốc đánh mỗi 2 giây, tối đa 5 cộng dồn.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "5% tốc đánh mỗi cộng dồn."
+      },
+      {
+        "level": 3,
+        "text": "8% tốc đánh mỗi cộng dồn."
+      },
+      {
+        "level": 4,
+        "text": "15% tốc đánh mỗi cộng dồn."
+      },
+      {
+        "level": 5,
+        "text": "22% tốc đánh mỗi cộng dồn."
+      }
+    ]
+  },
+  "DA_Teemo19_UniqueTrait": {
+    "description": "Mỗi khi một tướng Hyperpop gây hoặc nhận 2.500 sát thương, tích thêm một Hype.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế tích Hype."
+      }
+    ]
+  },
+  "DA_Trickshot19": {
+    "description": "Đòn đánh và kỹ năng tướng Trickshot nảy sang mục tiêu khác; mỗi lần nảy gây một phần sát thương lần trước.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "1 lần nảy, 22% sát thương lần trước."
+      },
+      {
+        "level": 3,
+        "text": "1 lần nảy, 30% sát thương lần trước."
+      },
+      {
+        "level": 4,
+        "text": "2 lần nảy, 30% sát thương lần trước."
+      }
+    ]
+  },
+  "DA_TrueDamage19": {
+    "description": "Mặt A nhận Bling khi thắng giao tranh người chơi, mặt B nhận khi thua. Mỗi 4 vòng chọn đổi Bling lấy thưởng hoặc tiếp tục tích. Mặt A: nguồn còn ghi 67% sát thương chuẩn, 10 Bling mỗi mạng và 30 khi thắng ở một mốc bị lặp nhãn 5; chưa xác định mốc chính xác. Kim Cương mặt A: 99% sát thương chuẩn, gấp đôi Bling. Kim Cương mặt B: 99% sát thương chuẩn và rơi vàng khi hạ gục.",
+    "tiers": [
+      {
+        "level": 3,
+        "text": "A: 18% sát thương chuẩn cộng thêm, 2 Bling mỗi mạng +15 khi thắng. B: 20 Bling khi thua +4 mỗi trận thua liên tiếp; thắng mất 20% Bling."
+      },
+      {
+        "level": 5,
+        "text": "A: 30% sát thương chuẩn, 4 Bling mỗi mạng +20 khi thắng. B: hồi 2 Máu người chơi và nhận 2 XP sau mỗi giao tranh."
+      }
+    ]
+  },
+  "DA_TwistedFate19_UniqueTrait": {
+    "description": "Twisted Fate đánh dấu đồng minh gần nhất làm bạn nhảy. Cả hai nhận 15% tốc đánh; sát thương gây Thiêu Đốt 1% và Vết Thương Sâu 33% trong 3 giây.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt hiệu ứng bạn nhảy."
+      }
+    ]
+  },
+  "DA_Virtuosos19": {
+    "description": "Tướng Classical mê hoặc địch bằng cơ chế riêng. Nhận khuếch đại sát thương, tăng 1% mỗi 6 giây một địch bị mê hoặc.",
+    "tiers": [
+      {
+        "level": 2,
+        "text": "8% khuếch đại sát thương; địch bị mê hoặc gây ít hơn 10% sát thương."
+      },
+      {
+        "level": 4,
+        "text": "20% khuếch đại sát thương; địch bị mê hoặc khi chết ném hoa hồng hồi 10% Máu cho tướng Classical."
+      },
+      {
+        "level": 6,
+        "text": "35% khuếch đại sát thương; địch bị mê hoặc có 15% cơ hội gia nhập hàng chờ khi chết."
+      }
+    ]
+  },
+  "DA_Zeri19_UniqueTrait": {
+    "description": "Lần đầu Zeri mạnh nhất gây sát thương lên mỗi địch trong giao tranh, dơi cướp 8% SMCK của địch cho Zeri.",
+    "tiers": [
+      {
+        "level": 1,
+        "text": "Kích hoạt cơ chế cướp SMCK."
+      }
+    ]
+  }
+}
