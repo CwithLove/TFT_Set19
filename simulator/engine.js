@@ -46,7 +46,8 @@ function hit(s,u,v,amount,type="physical",critical=false,opts={}){
  const dmg=Math.max(0,raw*(1+stat(u,"damageAmp"))*(1-clamp(stat(u,"weaken"),0,1))*(1+stat(v,"vulnerable"))*mult*(type==="true"?1:1-clamp(stat(v,"durability"),0,.95)));
  let remaining=dmg;v.shields.sort((a,b)=>a.expires-b.expires);for(const sh of v.shields){const blocked=Math.min(sh.amount,remaining);sh.amount-=blocked;remaining-=blocked;v.shieldAbsorbed+=blocked;if(remaining<=0)break}v.shields=v.shields.filter(x=>x.amount>1e-8);syncShield(v);
  const loss=Math.min(v.hp,remaining),absorbed=dmg-remaining,total=loss+absorbed;v.hp=Math.max(0,v.hp-loss);u.damage+=total;v.taken+=total;
- emit(s,"hit",v,{amount:Math.round(total),crit,type});
+ if(absorbed>0)emit(s,"shieldHit",v,{amount:Math.round(absorbed),crit,type,split:loss>0});
+ if(loss>0)emit(s,"hit",v,{amount:Math.round(loss),crit,type});
  if(loss>0)mana(s,v,Math.min(s.rules.damageManaCap,loss*s.rules.damageManaRate));
  if(total>0&&u.hp>0&&stat(u,"omnivamp")>0)heal(s,u,u,total*stat(u,"omnivamp"));
  const payload={source:u,target:v,amount:total,hpDamage:loss,absorbed,type,crit,kind:opts.kind||"damage"};
