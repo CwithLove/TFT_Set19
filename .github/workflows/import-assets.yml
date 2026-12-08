@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/import-assets.yml'
+      - 'scripts/download_assets.py'
 permissions:
   contents: write
 jobs:
