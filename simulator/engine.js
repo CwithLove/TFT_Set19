@@ -15,15 +15,15 @@ const ordinaryMana=u=>u.maxMana>4;
 function emit(s,kind,u,extra={}){s.events.push({kind,id:u.id,t:s.time,...extra})}
 function create(placements,champions,seed=12345,options={}){
  let rng=seed>>>0;const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
- const units=placements.map((p,i)=>{const c=champions[p.champ],st=c.stats,m=c.mana||{},hp=st.hpStars?.[p.star-1]??st.hp,ad=st.adStars?.[p.star-1]??st.ad;
+ const makeUnit=(p,i)=>{const c=champions[p.champ],st=c.stats,m=c.mana||{},hp=st.hpStars?.[p.star-1]??st.hp,ad=st.adStars?.[p.star-1]??st.ad;
  return {...p,items:[...p.items],traits:[...(c.traits||[])],role:c.role,id:i,name:c.name,
  hp,maxHp:hp,baseHp:hp,ad,baseAd:ad,as:st.as||.65,baseAs:st.as||.65,armor:st.armor??0,mr:st.mr??0,range:st.hexRange??st.range??1,
  mana:m.start??0,maxMana:m.max??0,manaRegen:0,attackMana:DEFAULTS.attackMana,manaLockedUntil:0,castLock:DEFAULTS.castLock,
  ap:100,crit:DEFAULTS.critChance,critMultiplier:DEFAULTS.critMultiplier,precision:false,damageAmp:0,durability:0,omnivamp:0,healAmp:0,shieldAmp:0,
  attackAt:0,moveAt:0,damage:0,taken:0,shield:0,shields:[],heal:0,shieldGranted:0,shieldAbsorbed:0,stunUntil:0,casts:0,attacks:0,target:null,
- effects:[],counters:{},hooks:{}}});
- const s={units,random,stage:Math.max(2,Math.min(7,Number(options.stage)||4)),gold:[...(options.gold||[0,0])],goldEarned:[0,0],levels:options.levels||[8,8],traitConfig:options.traitConfig||[{},{}],time:0,shots:[],events:[],winner:null,skills:{...(root.TFTSkills||{}),...(options.skills||{})},rules:{...DEFAULTS,...(options.rules||{})},modifiers:options.modifiers||[]};
- for(const fn of s.modifiers)fn(s,api);
+ effects:[],counters:{},hooks:{}}};const units=placements.map(makeUnit);
+ const s={units,random,champions,stage:Math.max(2,Math.min(7,Number(options.stage)||4)),gold:[...(options.gold||[0,0])],goldEarned:[0,0],levels:options.levels||[8,8],traitConfig:options.traitConfig||[{},{}],time:0,shots:[],events:[],winner:null,skills:{...(root.TFTSkills||{}),...(options.skills||{})},rules:{...DEFAULTS,...(options.rules||{})},modifiers:options.modifiers||[]};
+ if(options.prepare)options.prepare(s,api,makeUnit);for(const fn of s.modifiers)fn(s,api);
  for(const u of units){u.hp=u.maxHp;u.mana=clamp(u.mana,0,u.maxMana)}
  return s;
 }
@@ -40,7 +40,7 @@ function on(u,name,fn){if(!u.hooks[name])u.hooks[name]=[];u.hooks[name].push(fn)
 function hit(s,u,v,amount,type="physical",critical=false,opts={}){
  if(v.hp<=0||has(v,'invulnerable')||!Number.isFinite(amount)||amount<=0)return 0;
  const crit=opts.canCrit? s.random()<clamp(stat(u,"crit"),0,1):critical;
- const raw=amount*(opts.canCrit&&crit?stat(u,"critMultiplier"):1);
+ const raw=amount*(opts.canCrit&&crit?stat(u,"critMultiplier"):1)*(u.damageScale??1);
  const resist=type==="magic"?stat(v,"mr")*(1-clamp(stat(v,"shred"),0,1)):stat(v,"armor")*(1-clamp(stat(v,"sunder"),0,1));
  const mult=type==="true"?1:mitigation(resist*(1-clamp(opts.penetration||0,0,1)));
  let dmg=Math.max(0,raw*(1+stat(u,"damageAmp")+(String(v.role).endsWith("Tank")?(u.tankAmp||0):0))*(1-clamp(stat(u,"weaken"),0,1))*(1+stat(v,"vulnerable"))*mult*(type==="true"?1:1-clamp(stat(v,"durability"),0,.95)));
@@ -73,6 +73,7 @@ function step(s,dt){
  }
  const sides=[0,1].map(side=>living(s).some(u=>u.side===side));if(!sides[0]||!sides[1]||s.time>=60)s.winner=sides[0]&&!sides[1]?0:sides[1]&&!sides[0]?1:-1;s.events=s.events.filter(e=>s.time-e.t<.8);
 }
-const api={has,W,H,distance,neighbors,path,create,step,hit,spell,mitigation,stat,mana,heal,shield,effect,stun,on,living,DEFAULTS};
+function spawn(s,source,p,stats){const occupied=new Set(living(s).map(key));const candidates=[];for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(!occupied.has(key({r,c})))candidates.push({r,c});const pos=candidates.sort((a,b)=>distance(a,p)-distance(b,p)||key(a)-key(b))[0];if(!pos)return null;const u={...source,...stats,...pos,id:s.units.length,uid:'summon-'+s.units.length,side:source.side,summon:true,traits:[],items:[],effects:[],hooks:{},counters:{},traitStacks:{},itemStacks:[],shields:[],shield:0,shieldGranted:0,shieldAbsorbed:0,shieldReceived:0,healReceived:0,heal:0,damage:0,taken:0,casts:0,attacks:0,target:null,deathNotified:false,motion:null,stunUntil:0,attackAt:s.time,moveAt:s.time,manaLockedUntil:0,redirectTo:null,redirectPct:0,delayDamage:0,deferred:[],executeThreshold:0,omnivamp:0,healAmp:0,shieldAmp:0,precision:false,damageAmp:0,durability:0,crit:.25,critMultiplier:1.4,attackMana:10,manaRegen:0,ap:100,mana:0,maxMana:0,role:'ADTank',range:1,baseAs:stats.as,baseAd:stats.ad,baseHp:stats.maxHp,hp:stats.maxHp};for(const k of ['asLock','convertBonusToAP','pullTarget','randomTarget','statusImmune','adAmp','apAmp','tankAmp','attackReduction','shieldConversion','abilityReduction','moveSpeed','manaGainAmp','mounted','encoreFactor'])delete u[k];s.units.push(u);return u}
+const api={spawn,has,W,H,distance,neighbors,path,create,step,hit,spell,mitigation,stat,mana,heal,shield,effect,stun,on,living,DEFAULTS};
 root.TFTCombat=api;
 })(typeof globalThis!=="undefined"?globalThis:window);
