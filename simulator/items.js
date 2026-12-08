@@ -101,9 +101,15 @@ DA_Artifact_ZhonyasParadox:{"zhonya":true},
 DA_HandOfJustice:{justice:[.18,.12]},
 DA_Artifact_AegisOfDawn:{aegis:"armor"},
 DA_Artifact_AegisOfDusk:{aegis:"mr"},
-DA_Artifact_WitsEnd:{wits:true}
+DA_Artifact_WitsEnd:{wits:true},
+DA_Artifact_EternalPact:{pact:true},
+DA_Artifact_GamblersBlade:{gamble:true,asPct:.55},
+DA_Artifact_InfinityForce:{hp:300,adPct:.30,ap:30,armor:30,mr:30,asPct:.30},
+DA_Artifact_LichBane:{lich:true},
+DA_Artifact_TheIndomitable:{hp:500,armor:20,mr:20,hpPct:.15,unstoppable:60,indomitable:true},
+DA_ChaliceOfPower:{hp:150,chalice:true}
 };
-function apply(s,E){for(const u of s.units){u.itemStacks=u.items.map(id=>{const d=definitions[id];return d?.titan?{count:0,max:25}:d?.kraken?{count:0,max:15}:d?.mogul?{count:0,max:35}:d?.flail?{count:0,max:4}:(d?.timeStack||d?.apStack||d?.flicker||d?.seeker||d?.rangeKill||d?.hat||d?.dawncore||d?.voidGauntlet)?{count:0,max:null}:null});let hp=0,hpPct=0,ad=0,as=0;const start=[];for(const [i,id] of u.items.entries()){const d=definitions[id];if(!d)continue;hp+=d.hp||0;hpPct+=d.hpPct||0;ad+=d.adPct||0;as+=d.asPct||0;for(const k of ["ap","armor","mr","mana","crit","damageAmp","omnivamp","healAmp","shieldAmp","attackMana","manaRegen","range","adAmp","apAmp","tankAmp","manaGainAmp"])u[k]=(u[k]||0)+(d[k]||0);if(d.precision){if(u.precision)u.critMultiplier+=.10;u.precision=true}
+function apply(s,E){const after=[];const gainGold=u=>{s.gold[u.side]++;s.goldEarned[u.side]++};for(const u of s.units){u.itemStacks=u.items.map(id=>{const d=definitions[id];return d?.titan?{count:0,max:25}:d?.kraken?{count:0,max:15}:d?.mogul?{count:0,max:35}:d?.flail?{count:0,max:4}:(d?.timeStack||d?.apStack||d?.flicker||d?.seeker||d?.rangeKill||d?.hat||d?.dawncore||d?.voidGauntlet)?{count:0,max:null}:null});let hp=0,hpPct=0,ad=0,as=0;const start=[];for(const [i,id] of u.items.entries()){const d=definitions[id];if(!d)continue;hp+=d.hp||0;hpPct+=d.hpPct||0;ad+=d.adPct||0;as+=d.asPct||0;for(const k of ["ap","armor","mr","mana","crit","damageAmp","omnivamp","healAmp","shieldAmp","attackMana","manaRegen","range","adAmp","apAmp","tankAmp","manaGainAmp"])u[k]=(u[k]||0)+(d[k]||0);if(d.precision){if(u.precision)u.critMultiplier+=.10;u.precision=true}
 if(d.timeStack)E.on(u,"tick",()=>{const n=Math.floor(s.time+1e-8),stack=u.itemStacks[i],delta=n-stack.count;if(delta>0){stack.count=n;u.as+=u.baseAs*d.timeStack*delta}});
 if(d.gargoyle)E.on(u,"tick",()=>{const n=E.living(s).filter(v=>v.side!==u.side&&v.target===u.id).length;for(const k of ["armor","mr"])E.effect(s,u,{kind:"stat",stat:k,value:n*d.gargoyle,duration:.15,key:id+i+k})});
 if(d.lowShield){let used=false;E.on(u,"damaged",()=>{if(!used&&u.hp>0&&u.hp/u.maxHp<=(d.threshold??.4)){used=true;E.shield(s,u,u,u.maxHp*d.lowShield,5);u.omnivamp+=d.triggerVamp||0}})}
@@ -123,7 +129,8 @@ if(d.heart)E.on(u,"tick",()=>E.effect(s,u,{kind:"stat",stat:"durability",value:u
 if(d.sunder||d.shred)E.on(u,"damage",({target,kind})=>{if(kind!=="attack"&&kind!=="spell")return;const stat=d.sunder?"sunder":"shred";E.effect(s,target,{kind:"stat",stat,value:.3,duration:d[stat],key:"item-"+stat})});
 if(d.allyHeal)E.on(u,"damage",({amount})=>{const target=allies().sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];if(target)E.heal(s,u,target,amount*d.allyHeal)});
 if(d.flicker)E.on(u,"attack",()=>{stack.count++;u.as+=u.baseAs*.04;if(stack.count%3===0){u.ad+=u.baseAd*.02;u.ap+=2}});
-if(d.mogul)E.on(u,"damaged",()=>{if(stack.count<35&&u.hp>0){stack.count++;u.armor++;u.mr++;u.maxHp+=3;u.hp+=3}});
+if(d.mogul)E.on(u,"damaged",()=>{if(stack.count<35&&u.hp>0){stack.count++;u.armor++;u.mr++;u.maxHp+=3;u.hp+=3;if(stack.count===35){gainGold(u);u.counters["mogul"+i]=s.time+11}}});
+if(d.mogul)E.on(u,"tick",()=>{const k="mogul"+i;if(u.counters[k]&&s.time>=u.counters[k]){gainGold(u);u.counters[k]+=11}});
 if(d.rangeKill)E.on(u,"kill",()=>{stack.count++;u.range+=d.rangeKill});
 if(d.seeker)E.on(u,"kill",()=>{stack.count++;u.armor+=d.seeker;u.mr+=d.seeker;u.ap+=d.seeker});
 if(d.stunAttack)E.on(u,"attackHit",({target})=>E.stun(s,target,d.stunAttack,u));
@@ -157,8 +164,14 @@ if(d.manazane){let until=0,used=false;E.on(u,"cast",()=>{if(!used){used=true;unt
 if(d.mittens){u.statusImmune=true;u.moveSpeed=1.5}
 if(d.voidGauntlet){periodic(1,()=>stack.count++);E.on(u,"death",()=>{const targets=foes().filter(v=>E.distance(u,v)<=4);for(const v of targets)E.hit(s,u,v,u.maxHp*(.3+.025*stack.count)/targets.length,"magic",false,{kind:"item"})})}
 if(d.aegis)periodic(u.items.includes("DA_Artifact_AegisOfDawn")&&u.items.includes("DA_Artifact_AegisOfDusk")?1.25:2.5,()=>{for(const v of foes().filter(v=>E.distance(u,v)<=1)){v[d.aegis]-=3;u[d.aegis]+=3;if(d.aegis==="mr")E.hit(s,u,v,E.stat(u,"mr")*.18,"magic",false,{kind:"item"})}});
-if(d.wits)E.on(u,"damage",({amount,type})=>{if(type==="magic")E.heal(s,u,u,amount*.25)});
+if(d.wits){E.on(u,"damage",({amount,type})=>{if(type==="magic")E.heal(s,u,u,amount*.25)});E.on(u,"attackHit",({target})=>E.hit(s,u,target,[25,45,65,85,100,100][s.stage-2],"magic",false,{kind:"item"}))}
+if(d.lich){let ready=false;E.on(u,"cast",()=>ready=true);E.on(u,"attackHit",({target})=>{if(ready){ready=false;E.hit(s,u,target,[200,300,400,500,600,600][s.stage-2],"magic",false,{kind:"item"})}})}
+if(d.gamble){E.on(u,"tick",()=>E.effect(s,u,{kind:"stat",stat:"as",value:u.baseAs*.01*Math.min(30,s.gold[u.side]),duration:.1,key:id+i}));E.on(u,"attack",()=>{if(s.random()<.06)gainGold(u)})}
+if(d.executeThreshold)E.on(u,"kill",({executed})=>{if(executed&&s.random()<.33)gainGold(u)});
+if(d.indomitable){u.pullTarget=true;u.moveSpeed=.25}
+if(d.pact)after.push(()=>{const v=allies().filter(x=>x!==u).sort((a,b)=>b.maxHp-a.maxHp||a.id-b.id)[0];if(!v)return;E.on(v,"cast",()=>E.mana(s,u,10));E.on(v,"death",()=>{u.manaRegen+=10;u.ap+=40});periodic(6,()=>E.shield(s,u,v,2*E.stat(u,"ap"),4))});
+if(d.chalice)after.push(()=>{for(const v of allies().filter(v=>v.r===u.r&&E.distance(u,v)<=2)){v.ap+=25;v.manaRegen++}});
 if(d.zhonya)onceBelow(.4,()=>{for(const k of ["invulnerable","untargetable","unstoppable"])E.effect(s,u,{kind:k,duration:3});u.stunUntil=s.time});
-}u.maxHp=(u.baseHp+hp)*(1+hpPct);u.ad+=u.baseAd*ad;u.as+=u.baseAs*as;for(const fn of start)fn();}}
+}u.maxHp=(u.baseHp+hp)*(1+hpPct);u.ad+=u.baseAd*ad;u.as+=u.baseAs*as;for(const fn of start)fn();}for(const fn of after)fn();}
 root.TFTItems={definitions,apply,provisional:true,source:'https://mobalytics.gg/tft/items/combined',hasStacks:id=>{const d=definitions[id];return !!(d&&(d.titan||d.kraken||d.mogul||d.timeStack||d.apStack||d.flicker||d.seeker||d.rangeKill||d.flail||d.hat||d.dawncore||d.voidGauntlet))}};
 })(globalThis);
