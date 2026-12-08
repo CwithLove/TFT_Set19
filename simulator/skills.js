@@ -1,0 +1,21 @@
+(function(root){"use strict";
+const timings={
+DA_Draven19:{cast:1.66,manaLock:1.66,attackMana:7,regen:2,source:"https://tftflow.com/champions/set19/draven"},
+DA_Locke19:{cast:.8,manaLock:1.04,effect:.32,attackMana:10,source:"https://tftflow.com/champions/set19/locke",lockMode:"until ability ends"},
+DA_Nidalee19:{cast:1.49,manaLock:1.48,effect:.76,attackMana:10,source:"https://tftflow.com/champions/set19/nidalee"}
+};
+const tier=(u,a)=>a[Math.min(a.length-1,Math.max(0,u.star-1))],ap=(E,u,a)=>tier(u,a)*E.stat(u,"ap")/100,ad=(E,u,a)=>tier(u,a)*E.stat(u,"ad")/100;
+const enemies=(s,u,E)=>E.living(s).filter(v=>v.side!==u.side&&!E.has(v,"untargetable")),target=(s,u,E)=>enemies(s,u,E).sort((a,b)=>(b.id===u.target)-(a.id===u.target)||E.distance(u,a)-E.distance(u,b)||a.id-b.id)[0];
+const area=(s,u,E,p,r)=>enemies(s,u,E).filter(v=>E.distance(p,v)<=r);
+function jump(s,u,E,v,duration){const occupied=new Set(E.living(s).filter(x=>x!==u).map(x=>x.r*E.W+x.c));const p=E.neighbors(v).filter(p=>!occupied.has(p.r*E.W+p.c)).sort((a,b)=>E.distance(u,a)-E.distance(u,b)||a.r-b.r||a.c-b.c)[0];if(!p)return false;u.motion={r:u.r,c:u.c,start:s.time,end:s.time+duration,jump:true};u.r=p.r;u.c=p.c;return true}
+function line(s,u,E,start,end){const xy=p=>({x:p.c+(p.r&1)*.5,y:p.r*.8660254}),a=xy(start),b=xy(end),dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;return enemies(s,u,E).filter(v=>{const p=xy(v),t=len?((p.x-a.x)*dx+(p.y-a.y)*dy)/len:0;return t>=0&&t<=1&&Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)<=.48})}
+function zone(s,u,E,p,r,seconds,interval,fn){s.zones.push({r:p.r,c:p.c,radius:r,start:s.time,end:s.time+seconds,side:u.side});for(let t=interval;t<=seconds+1e-8;t+=interval)E.schedule(s,u,t,()=>fn(area(s,u,E,p,r)),{persist:true})}
+const skills={
+DA_Draven19:({state:s,unit:u,api:E})=>{const v=target(s,u,E);if(!v)return;E.schedule(s,u,1.15,()=>{E.projectile(s,u,v,.12+E.distance(u,v)*.065,()=>{const p={r:v.r,c:v.c};E.spell(s,u,v,ad(E,u,[155,235,370]),"physical");zone(s,u,E,p,1,3,1,vs=>{const n=ad(E,u,[125,190,300])+ap(E,u,[15,25,35]);for(const x of vs)E.spell(s,u,x,n/vs.length,"physical")})},"record")})},
+DA_Locke19:({state:s,unit:u,api:E})=>{const vs=enemies(s,u,E).filter(v=>E.distance(u,v)<=4).sort((a,b)=>E.distance(u,b)-E.distance(u,a)||a.id-b.id),v=vs[0]||target(s,u,E);if(!v)return;const start={r:u.r,c:u.c};u.marks??={};for(let j=0;j<3;j++)E.schedule(s,u,.32+j*.12,()=>{E.projectile(s,u,v,.16,()=>{const hits=line(s,u,E,start,v);if(v.hp>0&&!hits.includes(v))hits.push(v);for(const x of hits){E.spell(s,u,x,ap(E,u,[15,22,400]),"magic");u.marks[x.id]=(u.marks[x.id]||0)+1}},"nail")});E.schedule(s,u,.8,()=>{if(v.hp<=0)return;jump(s,u,E,v,.12);E.schedule(s,u,.12,()=>E.spell(s,u,v,ap(E,u,[125,185,2500]),"magic"))});u.actionLockedUntil=s.time+1.04;u.manaLockedUntil=s.time+1.04},
+DA_Nidalee19:({state:s,unit:u,api:E})=>{if(u.form==="cougar"){const count=tier(u,[4,4,99]),gap=.18;u.actionLockedUntil=s.time+.76+count*gap;for(let j=0;j<count;j++)E.schedule(s,u,.76+j*gap,()=>{if(u.form!=="cougar")return;const vs=enemies(s,u,E).sort((a,b)=>(a.id===u.lastPounce)-(b.id===u.lastPounce)||E.distance(u,a)-E.distance(u,b)||a.id-b.id),v=vs[0];if(!v)return;u.lastPounce=v.id;jump(s,u,E,v,.14);E.schedule(s,u,.14,()=>E.spell(s,u,v,ap(E,u,[150,225,2000])*(1+tier(u,[.4,.4,.75])*j),"magic"))})}else{const v=target(s,u,E);if(!v)return;E.schedule(s,u,.76,()=>{E.heal(s,u,u,ap(E,u,[350,525,2000]));E.projectile(s,u,v,.12+E.distance(u,v)*.065,()=>{E.spell(s,u,v,ap(E,u,[360,540,3000]),"magic");const cells=E.neighbors(v).sort((a,b)=>a.r-b.r||a.c-b.c).slice(0,3);for(const p of cells)zone(s,u,E,p,1,.45,.45,vs=>vs.forEach(x=>E.spell(s,u,x,ap(E,u,[80,120,500]),"magic")))},"spear")})}}
+};
+function base(s,E){for(const u of s.units){const t=timings[u.champ];if(!t)continue;u.attackMana=t.attackMana;u.manaRegen+=t.regen||0}}
+function setup(s,E){for(const u of s.units)if(u.champ==="DA_Locke19"){u.marks={};E.on(u,"attackHit",({target})=>E.spell(s,u,target,ap(E,u,[50,75,500]),"magic",{canCrit:false}))}}
+root.TFTSkills=skills;root.TFTSkillKit={timings,base,setup,zone,jump,line,area,target};
+})(globalThis);
