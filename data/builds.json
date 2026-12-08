@@ -1,0 +1,1283 @@
+{
+  "source": "V5.0 Flex — lý thuyết, không phải BiS thống kê",
+  "builds": [
+    {
+      "category": "Tank",
+      "group": "Scaling HP",
+      "items": [
+        "hp",
+        "garg",
+        "spirit"
+      ],
+      "stages": [
+        [
+          [
+            "Sett",
+            1
+          ],
+          [
+            "Kobuko",
+            1
+          ]
+        ],
+        [
+          [
+            "Gragas",
+            2
+          ]
+        ],
+        [
+          [
+            "Zac",
+            4
+          ],
+          [
+            "Yorick",
+            4
+          ],
+          [
+            "Shyvana",
+            4
+          ],
+          [
+            "Mundo",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Tank",
+      "group": "Hồi máu",
+      "items": [
+        "spirit",
+        "garg",
+        "crown"
+      ],
+      "stages": [
+        [
+          [
+            "Elise",
+            1
+          ],
+          [
+            "Lillia",
+            1
+          ],
+          [
+            "Olaf",
+            1
+          ]
+        ],
+        [
+          [
+            "Ekko",
+            3
+          ],
+          [
+            "Swain",
+            3
+          ]
+        ],
+        [
+          [
+            "Alistar",
+            4
+          ],
+          [
+            "Thresh",
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Tank",
+      "group": "Lá chắn",
+      "items": [
+        "hp",
+        "garg",
+        "crown"
+      ],
+      "stages": [
+        [
+          [
+            "Taric",
+            1
+          ],
+          [
+            "Annie",
+            2
+          ]
+        ],
+        [
+          [
+            "Braum",
+            3
+          ],
+          [
+            "Galio",
+            3
+          ],
+          [
+            "Tibbers",
+            3
+          ]
+        ],
+        [
+          [
+            "Leona",
+            4
+          ],
+          [
+            "Garen",
+            4
+          ],
+          [
+            "Shyvana",
+            4
+          ],
+          [
+            "Rell",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Tank",
+      "group": "Mana",
+      "items": [
+        "helm",
+        "garg",
+        "vow"
+      ],
+      "stages": [
+        [
+          [
+            "Lillia",
+            1
+          ]
+        ],
+        [
+          [
+            "Illaoi",
+            2
+          ],
+          [
+            "Renekton",
+            2
+          ],
+          [
+            "Amumu",
+            3
+          ]
+        ],
+        [
+          [
+            "Wukong",
+            4
+          ],
+          [
+            "Alistar",
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Tank",
+      "group": "Nhiều kháng",
+      "items": [
+        "hp",
+        "spirit",
+        "crown"
+      ],
+      "stages": [
+        [
+          [
+            "Kennen",
+            1
+          ],
+          [
+            "Lillia",
+            1
+          ]
+        ],
+        [
+          [
+            "Nasus",
+            2
+          ],
+          [
+            "K'Sante",
+            3
+          ]
+        ],
+        [
+          [
+            "Leona",
+            4
+          ],
+          [
+            "Wukong",
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "AD Carry",
+      "group": "AD Caster",
+      "items": [
+        "shojin",
+        "ie",
+        "db"
+      ],
+      "stages": [
+        [
+          [
+            "Varus",
+            1
+          ],
+          [
+            "Ezreal",
+            2
+          ],
+          [
+            "Lucian",
+            2
+          ],
+          [
+            "Samira",
+            2
+          ],
+          [
+            "Tristana",
+            2
+          ]
+        ],
+        [
+          [
+            "Draven",
+            3
+          ],
+          [
+            "Senna",
+            3
+          ]
+        ],
+        [
+          [
+            "Xayah",
+            4
+          ],
+          [
+            "Miss Fortune",
+            5
+          ],
+          [
+            "Zeri",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "AD Carry",
+      "group": "AD AS",
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "stages": [
+        [
+          [
+            "Gnar",
+            1
+          ],
+          [
+            "Yunara",
+            1
+          ],
+          [
+            "Ashe",
+            2
+          ]
+        ],
+        [
+          [
+            "Kai'Sa",
+            3
+          ]
+        ],
+        [
+          [
+            "Aphelios",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "AD Carry",
+      "group": "AD Hybrid",
+      "items": [
+        "ie",
+        "kraken",
+        "lw"
+      ],
+      "stages": [
+        [
+          [
+            "Yunara",
+            1
+          ],
+          [
+            "Ashe",
+            2
+          ]
+        ],
+        [
+          [
+            "Kai'Sa",
+            3
+          ],
+          [
+            "Draven",
+            3
+          ]
+        ],
+        [
+          [
+            "Jhin",
+            4
+          ],
+          [
+            "Jinx",
+            4
+          ],
+          [
+            "Vayne",
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "AP Carry",
+      "group": "AP Caster",
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "stages": [
+        [
+          [
+            "Neeko",
+            1
+          ],
+          [
+            "Lulu",
+            2
+          ],
+          [
+            "Lux",
+            2
+          ]
+        ],
+        [
+          [
+            "Malzahar",
+            3
+          ],
+          [
+            "Syndra",
+            3
+          ]
+        ],
+        [
+          [
+            "Ahri",
+            4
+          ],
+          [
+            "Alune",
+            4
+          ],
+          [
+            "Yuumi",
+            4
+          ],
+          [
+            "Taliyah",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "AP Carry",
+      "group": "AP Burst",
+      "items": [
+        "shojin",
+        "jg",
+        "dc"
+      ],
+      "stages": [
+        [
+          [
+            "Zoe",
+            1
+          ],
+          [
+            "Karthus",
+            2
+          ],
+          [
+            "Renata Glasc",
+            2
+          ],
+          [
+            "Seraphine",
+            2
+          ]
+        ],
+        [
+          [
+            "Malzahar",
+            3
+          ],
+          [
+            "Syndra",
+            3
+          ]
+        ],
+        [
+          [
+            "Aurora",
+            4
+          ],
+          [
+            "Mel",
+            4
+          ],
+          [
+            "Janna",
+            5
+          ],
+          [
+            "Teemo",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "AP Carry",
+      "group": "AP AS",
+      "items": [
+        "guinsoo",
+        "jg",
+        "dc"
+      ],
+      "stages": [
+        [
+          [
+            "Ziggs",
+            1
+          ]
+        ],
+        [
+          [
+            "Bard",
+            3
+          ]
+        ],
+        [
+          [
+            "Kayle",
+            4
+          ],
+          [
+            "Twisted Fate",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Fighter & Assassin",
+      "group": "AD Fighter",
+      "items": [
+        "bt",
+        "sterak",
+        "titan"
+      ],
+      "stages": [
+        [
+          [
+            "Kayn",
+            1
+          ],
+          [
+            "Camille",
+            2
+          ],
+          [
+            "Qiyana",
+            2
+          ]
+        ],
+        [
+          [
+            "Viego",
+            3
+          ]
+        ],
+        [
+          [
+            "Graves",
+            4
+          ],
+          [
+            "Yasuo",
+            4
+          ],
+          [
+            "Yone",
+            4
+          ],
+          [
+            "Lee Sin",
+            5
+          ],
+          [
+            "Vi",
+            5
+          ],
+          [
+            "Pyke",
+            5
+          ],
+          [
+            "Baron Nashor",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Fighter & Assassin",
+      "group": "AP Fighter",
+      "items": [
+        "bt",
+        "jg",
+        "titan"
+      ],
+      "stages": [
+        [
+          [
+            "Katarina",
+            1
+          ]
+        ],
+        [
+          [
+            "Evelynn",
+            3
+          ]
+        ],
+        [
+          [
+            "Akali True Damage",
+            5
+          ],
+          [
+            "Nidalee",
+            5
+          ],
+          [
+            "Vladimir",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Fighter & Assassin",
+      "group": "AP AS Fighter",
+      "items": [
+        "bt",
+        "guinsoo",
+        "titan"
+      ],
+      "stages": [
+        [
+          [
+            "Jax",
+            2
+          ]
+        ],
+        [],
+        [
+          [
+            "Gwen",
+            5
+          ],
+          [
+            "Mordekaiser",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Fighter & Assassin",
+      "group": "AD Assassin",
+      "items": [
+        "ie",
+        "hoj",
+        "eon"
+      ],
+      "stages": [
+        [],
+        [
+          [
+            "Briar",
+            3
+          ]
+        ],
+        [
+          [
+            "Akali K/DA",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Fighter & Assassin",
+      "group": "AP Assassin",
+      "items": [
+        "jg",
+        "hoj",
+        "eon"
+      ],
+      "stages": [
+        [],
+        [],
+        [
+          [
+            "Locke",
+            4
+          ],
+          [
+            "Rakan",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Gnar — AS",
+      "items": [
+        "guinsoo",
+        "kraken",
+        "db"
+      ],
+      "stages": [
+        [],
+        [],
+        [
+          [
+            "Gnar",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Jhin — AD/Crit",
+      "items": [
+        "ie",
+        "db",
+        "gs"
+      ],
+      "stages": [
+        [
+          [
+            "Varus",
+            1
+          ]
+        ],
+        [
+          [
+            "Draven",
+            3
+          ]
+        ],
+        [
+          [
+            "Jhin",
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Nunu — AP chống chịu",
+      "items": [
+        "bt",
+        "jg",
+        "titan"
+      ],
+      "stages": [
+        [
+          [
+            "Katarina",
+            1
+          ]
+        ],
+        [
+          [
+            "Evelynn",
+            3
+          ]
+        ],
+        [
+          [
+            "Nunu & Willump",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Nunu — Tank kéo dài",
+      "items": [
+        "hp",
+        "garg",
+        "spirit"
+      ],
+      "stages": [
+        [
+          [
+            "Sett",
+            1
+          ]
+        ],
+        [
+          [
+            "Gragas",
+            2
+          ]
+        ],
+        [
+          [
+            "Nunu & Willump",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Smeech — Fighter",
+      "items": [
+        "bt",
+        "sterak",
+        "titan"
+      ],
+      "stages": [
+        [
+          [
+            "Kayn",
+            1
+          ]
+        ],
+        [
+          [
+            "Viego",
+            3
+          ]
+        ],
+        [
+          [
+            "Smeech",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Smeech — AS/CC",
+      "items": [
+        "bt",
+        "titan",
+        "qss"
+      ],
+      "stages": [
+        [
+          [
+            "Camille",
+            2
+          ]
+        ],
+        [
+          [
+            "Viego",
+            3
+          ]
+        ],
+        [
+          [
+            "Smeech",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Sona — Mana/Crit",
+      "items": [
+        "blue",
+        "helm",
+        "jg"
+      ],
+      "stages": [
+        [
+          [
+            "Neeko",
+            1
+          ]
+        ],
+        [
+          [
+            "Syndra",
+            3
+          ]
+        ],
+        [
+          [
+            "Sona",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Sona — Mana/AP",
+      "items": [
+        "blue",
+        "helm",
+        "dc"
+      ],
+      "stages": [
+        [
+          [
+            "Neeko",
+            1
+          ]
+        ],
+        [
+          [
+            "Malzahar",
+            3
+          ]
+        ],
+        [
+          [
+            "Sona",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Sona — Burst",
+      "items": [
+        "blue",
+        "jg",
+        "dc"
+      ],
+      "stages": [
+        [
+          [
+            "Neeko",
+            1
+          ]
+        ],
+        [
+          [
+            "Syndra",
+            3
+          ]
+        ],
+        [
+          [
+            "Sona",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Sona — AP tăng tiến",
+      "items": [
+        "blue",
+        "helm",
+        "arch"
+      ],
+      "stages": [
+        [
+          [
+            "Lux",
+            2
+          ]
+        ],
+        [
+          [
+            "Malzahar",
+            3
+          ]
+        ],
+        [
+          [
+            "Sona",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Sona — Hỗ trợ",
+      "items": [
+        "blue",
+        "helm",
+        "void"
+      ],
+      "stages": [
+        [
+          [
+            "Lux",
+            2
+          ]
+        ],
+        [
+          [
+            "Syndra",
+            3
+          ]
+        ],
+        [
+          [
+            "Sona",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "category": "Specialist",
+      "group": "Sona — Tận dụng AD",
+      "items": [
+        "blue",
+        "db",
+        "jg"
+      ],
+      "stages": [
+        [
+          [
+            "Varus",
+            1
+          ]
+        ],
+        [
+          [
+            "Draven",
+            3
+          ]
+        ],
+        [
+          [
+            "Sona",
+            7
+          ]
+        ]
+      ]
+    }
+  ],
+  "items": {
+    "hp": {
+      "name": "Giáp Máu",
+      "path": "assets/items/DA_WarmogsArmor.png",
+      "reason": "Tăng máu tối đa, hữu ích cho chống chịu và cơ chế tính theo HP."
+    },
+    "garg": {
+      "name": "Thú Tượng",
+      "path": "assets/items/DA_GargoyleStoneplate.png",
+      "reason": "Tăng kháng khi bị nhiều mục tiêu nhắm vào; thích hợp đứng tuyến đầu."
+    },
+    "spirit": {
+      "name": "Tâm Linh",
+      "path": "assets/items/DA_SpiritVisage.png",
+      "reason": "Hỗ trợ hồi phục và chống chịu trong giao tranh dài."
+    },
+    "crown": {
+      "name": "Crownguard",
+      "path": "assets/items/DA_Crownguard.png",
+      "reason": "Tạo lá chắn đầu giao tranh, đồng thời bổ sung AP."
+    },
+    "helm": {
+      "name": "Thích Nghi",
+      "path": "assets/items/DA_AdaptiveHelm.png",
+      "reason": "Hỗ trợ mana thụ động; hiệu quả phụ thuộc vị trí."
+    },
+    "vow": {
+      "name": "Lời Thề",
+      "path": "assets/items/DA_ProtectorsVow.png",
+      "reason": "Hỗ trợ mana đầu trận và khả năng sống sót."
+    },
+    "heart": {
+      "name": "Kiên Định",
+      "path": "assets/items/DA_SteadfastHeart.png",
+      "reason": "Giảm sát thương nhận vào."
+    },
+    "bramble": {
+      "name": "Giáp Gai",
+      "path": "assets/items/DA_BrambleVest.png",
+      "reason": "Ưu tiên chống sát thương vật lý."
+    },
+    "dragon": {
+      "name": "Vuốt Rồng",
+      "path": "assets/items/DA_DragonsClaw.png",
+      "reason": "Ưu tiên chống sát thương phép."
+    },
+    "sun": {
+      "name": "Áo Lửa",
+      "path": "assets/items/DA_SunfireCape.png",
+      "reason": "Giảm hồi máu địch và hỗ trợ tuyến đầu."
+    },
+    "ionic": {
+      "name": "Nỏ Sét",
+      "path": "assets/items/DA_IonicSpark.png",
+      "reason": "Giảm kháng phép địch ở gần."
+    },
+    "even": {
+      "name": "Evenshroud",
+      "path": "assets/items/DA_Evenshroud.png",
+      "reason": "Giảm giáp địch ở gần."
+    },
+    "shojin": {
+      "name": "Shojin",
+      "path": "assets/items/DA_SpearOfShojin.png",
+      "reason": "Hỗ trợ hồi mana qua đánh thường; cần tướng có thể đánh thường."
+    },
+    "ie": {
+      "name": "Vô Cực",
+      "path": "assets/items/DA_InfinityEdge.png",
+      "reason": "Tăng sát thương vật lý và cho phép kỹ năng chí mạng."
+    },
+    "db": {
+      "name": "Tử Thần",
+      "path": "assets/items/DA_Deathblade.png",
+      "reason": "Tăng AD và sức mạnh sát thương vật lý; với Sona là nguồn chỉ số chuyển đổi."
+    },
+    "guinsoo": {
+      "name": "Guinsoo",
+      "path": "assets/items/DA_GuinsoosRageblade.png",
+      "reason": "Tích tốc đánh theo thời gian; cần đánh thường để phát huy nội tại."
+    },
+    "kraken": {
+      "name": "Kraken",
+      "path": "assets/items/DA_KrakensFury.png",
+      "reason": "Phù hợp lối đánh liên tục và giao tranh kéo dài."
+    },
+    "lw": {
+      "name": "Cung Xanh",
+      "path": "assets/items/DA_LastWhisper.png",
+      "reason": "Giảm giáp mục tiêu, hỗ trợ sát thương vật lý."
+    },
+    "blue": {
+      "name": "Bùa Xanh",
+      "path": "assets/items/DA_BlueBuff.png",
+      "reason": "Hỗ trợ chu kỳ tung chiêu, đặc biệt khi ngưỡng mana thấp."
+    },
+    "gs": {
+      "name": "Diệt Khổng Lồ",
+      "path": "assets/items/DA_GiantSlayer.png",
+      "reason": "Tăng hiệu quả gây sát thương lên mục tiêu nhiều máu."
+    },
+    "red": {
+      "name": "Bùa Đỏ",
+      "path": "assets/items/DA_RedBuff.png",
+      "reason": "Hỗ trợ tốc đánh và giảm hồi máu."
+    },
+    "nashor": {
+      "name": "Nashor",
+      "path": "assets/items/DA_NashorsTooth.png",
+      "reason": "Hỗ trợ mana qua đánh thường; không phù hợp nếu không đánh thường."
+    },
+    "jg": {
+      "name": "Găng Bảo Thạch",
+      "path": "assets/items/DA_JeweledGauntlet.png",
+      "reason": "Cho phép sát thương kỹ năng chí mạng."
+    },
+    "dc": {
+      "name": "Mũ Phù Thủy",
+      "path": "assets/items/DA_RabadonsDeathcap.png",
+      "reason": "Tăng AP, phù hợp kỹ năng scaling phép."
+    },
+    "void": {
+      "name": "Trượng Hư Vô",
+      "path": "assets/items/DA_VoidStaff.png",
+      "reason": "Hỗ trợ giảm kháng phép mục tiêu."
+    },
+    "bt": {
+      "name": "Huyết Kiếm",
+      "path": "assets/items/DA_Bloodthirster.png",
+      "reason": "Hút máu toàn phần và lá chắn giúp tướng cận chiến sống lâu hơn."
+    },
+    "sterak": {
+      "name": "Sterak",
+      "path": "assets/items/DA_SteraksGage.png",
+      "reason": "Tăng khả năng sống sót và sức mạnh vật lý."
+    },
+    "titan": {
+      "name": "Quyền Năng",
+      "path": "assets/items/DA_TitansResolve.png",
+      "reason": "Tích sức mạnh khi giao tranh kéo dài, phù hợp fighter."
+    },
+    "hoj": {
+      "name": "Công Lý",
+      "path": "assets/items/DA_HandOfJustice.png",
+      "reason": "Kết hợp chỉ số tấn công và hồi phục."
+    },
+    "eon": {
+      "name": "Bóng Đêm",
+      "path": "assets/items/DA_EdgeOfNight.png",
+      "reason": "Hỗ trợ sống sót khi bị tập trung sát thương."
+    },
+    "qss": {
+      "name": "Thủy Ngân",
+      "path": "assets/items/DA_Quicksilver.png",
+      "reason": "Kháng khống chế giúp duy trì nhịp đánh."
+    },
+    "arch": {
+      "name": "Quyền Trượng Thiên Thần",
+      "path": "assets/items/DA_ArchangelsStaff.png",
+      "reason": "AP tăng dần theo thời gian, phù hợp giao tranh kéo dài."
+    }
+  },
+  "championIcons": {
+    "Ahri": "assets/champions/DA_19_Ahri.png",
+    "Alistar": "assets/champions/DA_Alistar19.png",
+    "Alune": "assets/champions/DA_Alune19.png",
+    "Amumu": "assets/champions/DA_Amumu19.png",
+    "Annie": "assets/champions/DA_Annie19.png",
+    "Aphelios": "assets/champions/DA_Aphelios19.png",
+    "Ashe": "assets/champions/DA_Ashe19.png",
+    "Aurora": "assets/champions/DA_Aurora19.png",
+    "Bard": "assets/champions/DA_Bard19.png",
+    "Baron Nashor": "assets/champions/DA_BaronNashor19.png",
+    "Braum": "assets/champions/DA_Braum19.png",
+    "Briar": "assets/champions/DA_Briar19.png",
+    "Camille": "assets/champions/DA_Camille19.png",
+    "Draven": "assets/champions/DA_Draven19.png",
+    "Dr. Mundo": "assets/champions/DA_DrMundo19.png",
+    "Ekko": "assets/champions/DA_Ekko19.png",
+    "Elise": "assets/champions/DA_Elise19.png",
+    "Evelynn": "assets/champions/DA_Evelynn19.png",
+    "Ezreal": "assets/champions/DA_Ezreal19.png",
+    "Galio": "assets/champions/DA_Galio19.png",
+    "Garen": "assets/champions/DA_Garen19.png",
+    "Gnar": "assets/champions/DA_Gnar19.png",
+    "Gragas": "assets/champions/DA_Gragas19.png",
+    "Graves": "assets/champions/DA_Graves19.png",
+    "Gwen": "assets/champions/DA_Gwen19.png",
+    "Illaoi": "assets/champions/DA_Illaoi19.png",
+    "Janna": "assets/champions/DA_Janna19.png",
+    "Jax": "assets/champions/DA_Jax19.png",
+    "Jhin": "assets/champions/DA_Jhin19.png",
+    "Jinx": "assets/champions/DA_Jinx19.png",
+    "Kai'Sa": "assets/champions/DA_Kaisa19.png",
+    "Karthus": "assets/champions/DA_Karthus19.png",
+    "Katarina": "assets/champions/DA_Katarina19.png",
+    "Kayle": "assets/champions/DA_Kayle19.png",
+    "Kayn": "assets/champions/DA_Kayn19.png",
+    "Kennen": "assets/champions/DA_Kennen19.png",
+    "Kobuko": "assets/champions/DA_Kobuko19.png",
+    "K'Sante": "assets/champions/DA_KSante19.png",
+    "Lee Sin": "assets/champions/DA_LeeSin19.png",
+    "Leona": "assets/champions/DA_Leona19.png",
+    "Lillia": "assets/champions/DA_Lillia19.png",
+    "Locke": "assets/champions/DA_Locke19.png",
+    "Lucian": "assets/champions/DA_Lucian19.png",
+    "Lulu": "assets/champions/DA_Lulu19.png",
+    "Lux": "assets/champions/DA_Lux19.png",
+    "Malzahar": "assets/champions/DA_Malzahar19.png",
+    "Mel": "assets/champions/DA_Mel19.png",
+    "Miss Fortune": "assets/champions/DA_MissFortune19.png",
+    "Mordekaiser": "assets/champions/DA_Mordekaiser19.png",
+    "Nasus": "assets/champions/DA_Nasus19.png",
+    "Neeko": "assets/champions/DA_Neeko19.png",
+    "Nidalee": "assets/champions/DA_Nidalee19.png",
+    "Nunu & Willump": "assets/champions/DA_Nunu19.png",
+    "Olaf": "assets/champions/DA_Olaf19.png",
+    "Pyke": "assets/champions/DA_Pyke19.png",
+    "Qiyana": "assets/champions/DA_Qiyana19.png",
+    "Rakan": "assets/champions/DA_Rakan19.png",
+    "Rell": "assets/champions/DA_Rell19.png",
+    "Renata Glasc": "assets/champions/DA_RenataGlasc19.png",
+    "Renekton": "assets/champions/DA_Renekton19.png",
+    "Samira": "assets/champions/DA_Samira19.png",
+    "Senna": "assets/champions/DA_Senna19.png",
+    "Seraphine": "assets/champions/DA_Seraphine19_Indie.png",
+    "Sett": "assets/champions/DA_Sett19.png",
+    "Shyvana": "assets/champions/DA_Shyvana19.png",
+    "Smeech": "assets/champions/DA_Smeech19.png",
+    "Sona": "assets/champions/DA_Sona19.png",
+    "Swain": "assets/champions/DA_Swain19.png",
+    "Syndra": "assets/champions/DA_Syndra19.png",
+    "Taliyah": "assets/champions/DA_Taliyah19.png",
+    "Taric": "assets/champions/DA_Taric19.png",
+    "Teemo": "assets/champions/DA_Teemo19.png",
+    "Thresh": "assets/champions/DA_Thresh19.png",
+    "Tibbers": "assets/champions/DA_Tibbers19.png",
+    "Tristana": "assets/champions/DA_Tristana19.png",
+    "Twisted Fate": "assets/champions/DA_TwistedFate19.png",
+    "Varus": "assets/champions/DA_Varus19.png",
+    "Vayne": "assets/champions/DA_Vayne19.png",
+    "Vi": "assets/champions/DA_Vi19.png",
+    "Viego": "assets/champions/DA_Viego19.png",
+    "Vladimir": "assets/champions/DA_Vladimir19.png",
+    "Wukong": "assets/champions/DA_Wukong19.png",
+    "Xayah": "assets/champions/DA_Xayah19.png",
+    "Yasuo": "assets/champions/DA_Yasuo19.png",
+    "Yone": "assets/champions/DA_Yone19.png",
+    "Yorick": "assets/champions/DA_Yorick19.png",
+    "Yunara": "assets/champions/DA_Yunara19.png",
+    "Yuumi": "assets/champions/DA_Yuumi19.png",
+    "Zac": "assets/champions/DA_Zac19.png",
+    "Zeri": "assets/champions/DA_Zeri19.png",
+    "Ziggs": "assets/champions/DA_Ziggs19.png",
+    "Zoe": "assets/champions/DA_Zoe19.png",
+    "Mundo": "assets/champions/DA_DrMundo19.png",
+    "Akali K/DA": "assets/champions/DA_AkaliKDA19.png",
+    "Akali True Damage": "assets/champions/DA_Akali_TrueDamage19.png",
+    "Seraphine / Indie": "assets/champions/DA_Seraphine19_Indie.png"
+  }
+}
