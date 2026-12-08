@@ -27,9 +27,9 @@ function create(placements,champions,seed=12345,options={}){
  for(const u of units){u.hp=u.maxHp;u.mana=clamp(u.mana,0,u.maxMana)}
  return s;
 }
-function stat(u,k){return (Number(u[k])||0)+u.effects.reduce((n,e)=>n+(e.kind==="stat"&&e.stat===k?e.value:0),0)}
+function stat(u,k){const value=(Number(u[k])||0)+u.effects.reduce((n,e)=>n+(e.kind==="stat"&&e.stat===k?e.value:0),0);if(k==="as"&&Number.isFinite(u.asLock))return u.asLock;if(k==="ad"||k==="ap")return value*(1+(u[k+"Amp"]||0));return value}
 function has(u,kind){return u.effects.some(e=>e.kind===kind)}
-function mana(s,u,n,{ignoreLock=false}={}){if(u.hp<=0||!ordinaryMana(u)||(!ignoreLock&&s.time<u.manaLockedUntil))return 0;const before=u.mana;u.mana=clamp(u.mana+n,0,u.maxMana);return u.mana-before}
+function mana(s,u,n,{ignoreLock=false}={}){if(u.hp<=0||!ordinaryMana(u)||(!ignoreLock&&s.time<u.manaLockedUntil))return 0;const before=u.mana;u.mana=clamp(u.mana+n*(1+(u.manaGainAmp||0)),0,u.maxMana);return u.mana-before}
 function heal(s,source,u,amount){if(u.hp<=0)return 0;const reduction=clamp(stat(u,"wound"),0,1);const n=Math.min(u.maxHp-u.hp,Math.max(0,amount*(1+stat(u,"healAmp"))*(1-reduction)));u.hp+=n;if(source)source.heal+=n;if(n>0)emit(s,"heal",u,{amount:Math.round(n)});return n}
 function syncShield(u){u.shield=u.shields.reduce((n,x)=>n+x.amount,0)}
 function shield(s,source,u,amount,duration=4){if(u.hp<=0)return 0;const n=Math.max(0,amount*(1+stat(u,"shieldAmp")));if(n<=0)return 0;u.shields.push({amount:n,expires:s.time+Math.max(0,duration)});syncShield(u);if(source)source.shieldGranted+=n;emit(s,"shield",u,{amount:Math.round(n)});return n}
@@ -43,7 +43,7 @@ function hit(s,u,v,amount,type="physical",critical=false,opts={}){
  const raw=amount*(opts.canCrit&&crit?stat(u,"critMultiplier"):1);
  const resist=type==="magic"?stat(v,"mr")*(1-clamp(stat(v,"shred"),0,1)):stat(v,"armor")*(1-clamp(stat(v,"sunder"),0,1));
  const mult=type==="true"?1:mitigation(resist*(1-clamp(opts.penetration||0,0,1)));
- const dmg=Math.max(0,raw*(1+stat(u,"damageAmp"))*(1-clamp(stat(u,"weaken"),0,1))*(1+stat(v,"vulnerable"))*mult*(type==="true"?1:1-clamp(stat(v,"durability"),0,.95)));
+ const dmg=Math.max(0,raw*(1+stat(u,"damageAmp")+(String(v.role).endsWith("Tank")?(u.tankAmp||0):0))*(1-clamp(stat(u,"weaken"),0,1))*(1+stat(v,"vulnerable"))*mult*(type==="true"?1:1-clamp(stat(v,"durability"),0,.95)));
  let remaining=dmg;v.shields.sort((a,b)=>a.expires-b.expires);for(const sh of v.shields){const blocked=Math.min(sh.amount,remaining);sh.amount-=blocked;remaining-=blocked;v.shieldAbsorbed+=blocked;if(remaining<=0)break}v.shields=v.shields.filter(x=>x.amount>1e-8);syncShield(v);
  const loss=Math.min(v.hp,remaining),absorbed=dmg-remaining,total=loss+absorbed;v.hp=Math.max(0,v.hp-loss);u.damage+=total;v.taken+=total;
  if(absorbed>0)emit(s,"shieldHit",v,{amount:Math.round(absorbed),crit,type,split:loss>0});
@@ -64,7 +64,7 @@ function step(s,dt){
  for(const u of living(s)){if(u.hp<=0||u.stunUntil>s.time)continue;
  const foes=living(s).filter(v=>v.side!==u.side).sort((a,b)=>distance(u,a)-distance(u,b)||a.id-b.id);if(!foes.length)continue;
  const skill=s.skills[u.champ],canCast=typeof skill==="function"&&ordinaryMana(u)&&u.mana>=u.maxMana&&s.time>=u.manaLockedUntil;
- if(canCast){u.mana=0;u.casts++;u.manaLockedUntil=s.time+u.castLock;emit(s,"cast",u,{amount:"CAST"});const context={state:s,unit:u,enemies:foes,allies:living(s).filter(v=>v.side===u.side),api,hit:(v,n,t,o)=>spell(s,u,v,n,t,o)};hook(s,u,"cast",context);skill(context);continue}
+ if(canCast){u.mana=0;u.casts++;u.manaLockedUntil=s.time+u.castLock;emit(s,"cast",u,{amount:"CAST"});const context={manaSpent:u.maxMana,state:s,unit:u,enemies:foes,allies:living(s).filter(v=>v.side===u.side),api,hit:(v,n,t,o)=>spell(s,u,v,n,t,o)};hook(s,u,"cast",context);skill(context);continue}
  let v=foes.find(v=>v.id===u.target)||foes[0];if(distance(u,v)>u.range){v=foes.find(v=>distance(u,v)<=u.range)||foes[0];u.target=v.id;if(distance(u,v)>u.range){if(s.time>=u.moveAt){const occupied=new Set(living(s).filter(x=>x!==u).map(key));let next=null;for(const enemy of foes){next=path(u,enemy,occupied);if(next){u.target=enemy.id;break}}if(next){u.r=next.r;u.c=next.c;u.moveAt=s.time+.32}}continue}}
  if(u.champ==="DA_Sona19"||s.time<u.attackAt)continue;
  u.attackAt=s.time+1/Math.max(.1,stat(u,"as"));u.target=v.id;u.attacks++;
