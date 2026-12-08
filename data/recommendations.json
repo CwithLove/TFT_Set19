@@ -1,5 +1,5 @@
 {
-  "source": "Suy luận cơ chế từ TFTKit/LoLChess snapshot 01/12/2026; chưa kiểm chứng BiS thống kê",
+  "source": "Suy luận kỹ năng và tộc hệ; giả định kích các hệ liên quan, chưa xác minh BiS thống kê.",
   "champions": {
     "DA_Elise19": {
       "items": [
@@ -11,6 +11,16 @@
       "traits": [
         "Frontman",
         "IonicSpark"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        },
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        }
       ]
     },
     "DA_Gnar19": {
@@ -23,6 +33,16 @@
       "traits": [
         "Pentakill",
         "Trickshot"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Pentakill",
+          "text": "Pentakill tăng AD/AP và có execute theo mốc."
+        },
+        {
+          "trait": "Trickshot",
+          "text": "Đòn đánh và kỹ năng nảy; tăng giá trị sát thương lan."
+        }
       ]
     },
     "DA_Katarina19": {
@@ -35,6 +55,16 @@
       "traits": [
         "Classical",
         "Slayer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Classical",
+          "text": "Classical tăng Damage Amp theo Captivate; mốc cao còn có hồi phục."
+        },
+        {
+          "trait": "Slayer",
+          "text": "Slayer cho AS và hút máu toàn phần tăng theo máu đã mất; cân nhắc giảm đồ hồi phục hoặc AS nếu đã đủ."
+        }
       ]
     },
     "DA_Kayn19": {
@@ -47,6 +77,16 @@
       "traits": [
         "Heartsteel",
         "Slayer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Heartsteel",
+          "text": "Heartsteel cho chỉ số theo thành viên và nâng cấp kỹ năng khi chọn Bias."
+        },
+        {
+          "trait": "Slayer",
+          "text": "Slayer cho AS và hút máu toàn phần tăng theo máu đã mất; cân nhắc giảm đồ hồi phục hoặc AS nếu đã đủ."
+        }
       ]
     },
     "DA_Kennen19": {
@@ -59,6 +99,16 @@
       "traits": [
         "Bodyguard",
         "TrueDamage"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Bodyguard",
+          "text": "Bodyguard cung cấp giáp/MR; HP bổ trợ lượng kháng có sẵn."
+        },
+        {
+          "trait": "TrueDamage",
+          "text": "A-Side bổ sung sát thương chuẩn; B-Side thiên về kinh tế."
+        }
       ]
     },
     "DA_Kobuko19": {
@@ -71,6 +121,16 @@
       "traits": [
         "Frontman",
         "Hyperpop"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        },
+        {
+          "trait": "Hyperpop",
+          "text": "Hyperpop cho HP/AS; xét lượng AS có sẵn."
+        }
       ]
     },
     "DA_Lillia19": {
@@ -83,6 +143,16 @@
       "traits": [
         "Bodyguard",
         "KDA"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Bodyguard",
+          "text": "Bodyguard cung cấp giáp/MR; HP bổ trợ lượng kháng có sẵn."
+        },
+        {
+          "trait": "KDA",
+          "text": "POP/STARS giảm 10% mana kỹ năng khi mở bài hát tương ứng; bài khác cung cấp khiên và AS."
+        }
       ]
     },
     "DA_Neeko19": {
@@ -96,6 +166,20 @@
         "Encore",
         "KDA",
         "Prodigy"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Encore",
+          "text": "Encore bổ sung đạn kỹ năng; sát thương mỗi đạn và tần suất cast đều có giá trị."
+        },
+        {
+          "trait": "KDA",
+          "text": "POP/STARS giảm 10% mana kỹ năng khi mở bài hát tương ứng; bài khác cung cấp khiên và AS."
+        },
+        {
+          "trait": "Prodigy",
+          "text": "Prodigy tăng hồi mana thụ động; xét mốc hệ trước khi bổ sung đồ mana."
+        }
       ]
     },
     "DA_Olaf19": {
@@ -109,6 +193,20 @@
         "Juggernaut",
         "Pentakill",
         "Rock"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        },
+        {
+          "trait": "Pentakill",
+          "text": "Pentakill tăng AD/AP và có execute theo mốc."
+        },
+        {
+          "trait": "Rock",
+          "text": "Rock tăng sức mạnh Infernal Idol theo tổng sao."
+        }
       ]
     },
     "DA_Sett19": {
@@ -121,6 +219,16 @@
       "traits": [
         "Frontman",
         "Heartsteel"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        },
+        {
+          "trait": "Heartsteel",
+          "text": "Heartsteel cho chỉ số theo thành viên và nâng cấp kỹ năng khi chọn Bias."
+        }
       ]
     },
     "DA_Taric19": {
@@ -133,6 +241,16 @@
       "traits": [
         "BeachPop",
         "Juggernaut"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BeachPop",
+          "text": "Đứng cạnh nhạc cụ để nhận hồi mana và AS; ưu tiên sát thương nếu nhịp cast đã đủ."
+        },
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        }
       ]
     },
     "DA_Varus19": {
@@ -145,6 +263,16 @@
       "traits": [
         "Encore",
         "Rock"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Encore",
+          "text": "Encore bổ sung đạn kỹ năng; sát thương mỗi đạn và tần suất cast đều có giá trị."
+        },
+        {
+          "trait": "Rock",
+          "text": "Rock tăng sức mạnh Infernal Idol theo tổng sao."
+        }
       ]
     },
     "DA_Yunara19": {
@@ -157,6 +285,16 @@
       "traits": [
         "IonicSpark",
         "Swiftstriker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        },
+        {
+          "trait": "Swiftstriker",
+          "text": "Swiftstriker tích AS theo thời gian; cân bằng AS với sát thương mỗi đòn."
+        }
       ]
     },
     "DA_Ziggs19": {
@@ -170,6 +308,20 @@
         "Arcanist",
         "Hyperpop",
         "Swiftstriker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Arcanist",
+          "text": "Arcanist cung cấp AP; cân nhắc Damage Amp hoặc chí mạng thay vì chỉ cộng AP."
+        },
+        {
+          "trait": "Hyperpop",
+          "text": "Hyperpop cho HP/AS; xét lượng AS có sẵn."
+        },
+        {
+          "trait": "Swiftstriker",
+          "text": "Swiftstriker tích AS theo thời gian; cân bằng AS với sát thương mỗi đòn."
+        }
       ]
     },
     "DA_Zoe19": {
@@ -182,6 +334,16 @@
       "traits": [
         "Arcanist",
         "BeachPop"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Arcanist",
+          "text": "Arcanist cung cấp AP; cân nhắc Damage Amp hoặc chí mạng thay vì chỉ cộng AP."
+        },
+        {
+          "trait": "BeachPop",
+          "text": "Đứng cạnh nhạc cụ để nhận hồi mana và AS; ưu tiên sát thương nếu nhịp cast đã đủ."
+        }
       ]
     },
     "DA_Annie19": {
@@ -195,6 +357,20 @@
         "Arcanist",
         "IonicSpark",
         "Juggernaut"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Arcanist",
+          "text": "Arcanist cung cấp AP; cân nhắc Damage Amp hoặc chí mạng thay vì chỉ cộng AP."
+        },
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        },
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        }
       ]
     },
     "DA_Ashe19": {
@@ -207,6 +383,16 @@
       "traits": [
         "BeachPop",
         "Swiftstriker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BeachPop",
+          "text": "Đứng cạnh nhạc cụ để nhận hồi mana và AS; ưu tiên sát thương nếu nhịp cast đã đủ."
+        },
+        {
+          "trait": "Swiftstriker",
+          "text": "Swiftstriker tích AS theo thời gian; cân bằng AS với sát thương mỗi đòn."
+        }
       ]
     },
     "DA_Camille19": {
@@ -219,6 +405,16 @@
       "traits": [
         "Rock",
         "Slayer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Rock",
+          "text": "Rock tăng sức mạnh Infernal Idol theo tổng sao."
+        },
+        {
+          "trait": "Slayer",
+          "text": "Slayer cho AS và hút máu toàn phần tăng theo máu đã mất; cân nhắc giảm đồ hồi phục hoặc AS nếu đã đủ."
+        }
       ]
     },
     "DA_Ezreal19": {
@@ -231,6 +427,16 @@
       "traits": [
         "Encore",
         "Heartsteel"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Encore",
+          "text": "Encore bổ sung đạn kỹ năng; sát thương mỗi đạn và tần suất cast đều có giá trị."
+        },
+        {
+          "trait": "Heartsteel",
+          "text": "Heartsteel cho chỉ số theo thành viên và nâng cấp kỹ năng khi chọn Bias."
+        }
       ]
     },
     "DA_Gragas19": {
@@ -243,6 +449,16 @@
       "traits": [
         "Juggernaut",
         "KDA"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        },
+        {
+          "trait": "KDA",
+          "text": "POP/STARS giảm 10% mana kỹ năng khi mở bài hát tương ứng; bài khác cung cấp khiên và AS."
+        }
       ]
     },
     "DA_Illaoi19": {
@@ -255,6 +471,16 @@
       "traits": [
         "Frontman",
         "Illbeats"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        },
+        {
+          "trait": "Illbeats",
+          "text": "Illbeats phân bổ HP/AD/AP theo Mixer; đồ phụ thuộc lựa chọn Decibels."
+        }
       ]
     },
     "DA_Jax19": {
@@ -268,6 +494,20 @@
         "Bodyguard",
         "EDM",
         "Swiftstriker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Bodyguard",
+          "text": "Bodyguard cung cấp giáp/MR; HP bổ trợ lượng kháng có sẵn."
+        },
+        {
+          "trait": "EDM",
+          "text": "EDM nâng cấp kỹ năng; xét hiệu ứng nâng cấp riêng."
+        },
+        {
+          "trait": "Swiftstriker",
+          "text": "Swiftstriker tích AS theo thời gian; cân bằng AS với sát thương mỗi đòn."
+        }
       ]
     },
     "DA_Karthus19": {
@@ -280,6 +520,16 @@
       "traits": [
         "Arcanist",
         "Pentakill"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Arcanist",
+          "text": "Arcanist cung cấp AP; cân nhắc Damage Amp hoặc chí mạng thay vì chỉ cộng AP."
+        },
+        {
+          "trait": "Pentakill",
+          "text": "Pentakill tăng AD/AP và có execute theo mốc."
+        }
       ]
     },
     "DA_Lucian19": {
@@ -293,6 +543,20 @@
         "Encore",
         "Hitmaker",
         "Jazz"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Encore",
+          "text": "Encore bổ sung đạn kỹ năng; sát thương mỗi đạn và tần suất cast đều có giá trị."
+        },
+        {
+          "trait": "Hitmaker",
+          "text": "Hitmaker cung cấp AD, Big Shot nhận thêm AD; cân bằng với Damage Amp, AS hoặc mana."
+        },
+        {
+          "trait": "Jazz",
+          "text": "Jazz thêm HP và Damage Amp theo số hệ kích hoạt."
+        }
       ]
     },
     "DA_Lulu19": {
@@ -305,6 +569,16 @@
       "traits": [
         "Choreographer",
         "Hyperpop"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Choreographer",
+          "text": "Choreographer có khiên tuyến trước hoặc Damage Amp tuyến sau."
+        },
+        {
+          "trait": "Hyperpop",
+          "text": "Hyperpop cho HP/AS; xét lượng AS có sẵn."
+        }
       ]
     },
     "DA_Lux19": {
@@ -317,6 +591,16 @@
       "traits": [
         "IonicSpark",
         "Prodigy"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        },
+        {
+          "trait": "Prodigy",
+          "text": "Prodigy tăng hồi mana thụ động; xét mốc hệ trước khi bổ sung đồ mana."
+        }
       ]
     },
     "DA_Nasus19": {
@@ -329,18 +613,38 @@
       "traits": [
         "Bodyguard",
         "Classical"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Bodyguard",
+          "text": "Bodyguard cung cấp giáp/MR; HP bổ trợ lượng kháng có sẵn."
+        },
+        {
+          "trait": "Classical",
+          "text": "Classical tăng Damage Amp theo Captivate; mốc cao còn có hồi phục."
+        }
       ]
     },
     "DA_Qiyana19": {
       "items": [
         "bt",
-        "ie",
+        "db",
         "titan"
       ],
       "analysis": "Lướt gây vật lý, vòng màu cho hồi máu/mana/sát thương; AD và chống chịu giúp tận dụng chu kỳ.",
       "traits": [
         "Renegade",
         "TrueDamage"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Renegade",
+          "text": "Khi kích Renegade, Precision cho phép kỹ năng chí mạng sẵn và hệ tăng tỷ lệ, sát thương chí mạng. Không cần IE/JG chỉ để mở chí mạng."
+        },
+        {
+          "trait": "TrueDamage",
+          "text": "A-Side bổ sung sát thương chuẩn; B-Side thiên về kinh tế."
+        }
       ]
     },
     "DA_RenataGlasc19": {
@@ -353,6 +657,16 @@
       "traits": [
         "Choreographer",
         "Classical"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Choreographer",
+          "text": "Choreographer có khiên tuyến trước hoặc Damage Amp tuyến sau."
+        },
+        {
+          "trait": "Classical",
+          "text": "Classical tăng Damage Amp theo Captivate; mốc cao còn có hồi phục."
+        }
       ]
     },
     "DA_Renekton19": {
@@ -365,19 +679,43 @@
       "traits": [
         "BeachPop",
         "Frontman"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BeachPop",
+          "text": "Đứng cạnh nhạc cụ để nhận hồi mana và AS; ưu tiên sát thương nếu nhịp cast đã đủ."
+        },
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        }
       ]
     },
     "DA_Samira19": {
       "items": [
-        "ie",
         "shojin",
-        "db"
+        "db",
+        "gs"
       ],
-      "analysis": "Chí mạng gây Captivate, kỹ năng 10 viên đạn; Vô Cực giúp cả sát thương lẫn kích hoạt Classical.",
+      "analysis": "Chí mạng gây Captivate, kỹ năng 10 viên đạn. Renegade kích Precision sẵn, nên ưu tiên mana, AD và Damage Amp; nếu không kích Renegade, Vô Cực trở lại là lựa chọn.",
       "traits": [
         "Classical",
         "Renegade",
         "Trickshot"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Classical",
+          "text": "Classical tăng Damage Amp theo Captivate; mốc cao còn có hồi phục."
+        },
+        {
+          "trait": "Renegade",
+          "text": "Khi kích Renegade, Precision cho phép kỹ năng chí mạng sẵn và hệ tăng tỷ lệ, sát thương chí mạng. Không cần IE/JG chỉ để mở chí mạng."
+        },
+        {
+          "trait": "Trickshot",
+          "text": "Đòn đánh và kỹ năng nảy; tăng giá trị sát thương lan."
+        }
       ]
     },
     "DA_Seraphine19_Indie": {
@@ -389,6 +727,12 @@
       "analysis": "Mana 50, chuỗi nốt nhạc phép, nâng cấp Indie mở rộng số mục tiêu; AP và cast nhanh.",
       "traits": [
         "Indie"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Indie",
+          "text": "Seraphine nâng cấp kỹ năng theo số tướng 3 sao."
+        }
       ]
     },
     "DA_Tristana19": {
@@ -401,6 +745,16 @@
       "traits": [
         "Hitmaker",
         "Hyperpop"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Hitmaker",
+          "text": "Hitmaker cung cấp AD, Big Shot nhận thêm AD; cân bằng với Damage Amp, AS hoặc mana."
+        },
+        {
+          "trait": "Hyperpop",
+          "text": "Hyperpop cho HP/AS; xét lượng AS có sẵn."
+        }
       ]
     },
     "DA_Amumu19": {
@@ -412,6 +766,12 @@
       "analysis": "Hồi máu và choáng bốn địch; cần sống đủ lâu và cast nhiều lần để kiểm soát.",
       "traits": [
         "Emo"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Emo",
+          "text": "Amumu có thêm kháng khi đứng không kề đồng minh."
+        }
       ]
     },
     "DA_Bard19": {
@@ -424,6 +784,16 @@
       "traits": [
         "Jazz",
         "Swiftstriker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Jazz",
+          "text": "Jazz thêm HP và Damage Amp theo số hệ kích hoạt."
+        },
+        {
+          "trait": "Swiftstriker",
+          "text": "Swiftstriker tích AS theo thời gian; cân bằng AS với sát thương mỗi đòn."
+        }
       ]
     },
     "DA_Braum19": {
@@ -436,6 +806,16 @@
       "traits": [
         "Illbeats",
         "Juggernaut"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Illbeats",
+          "text": "Illbeats phân bổ HP/AD/AP theo Mixer; đồ phụ thuộc lựa chọn Decibels."
+        },
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        }
       ]
     },
     "DA_Briar19": {
@@ -448,6 +828,16 @@
       "traits": [
         "IonicSpark",
         "Slayer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        },
+        {
+          "trait": "Slayer",
+          "text": "Slayer cho AS và hút máu toàn phần tăng theo máu đã mất; cân nhắc giảm đồ hồi phục hoặc AS nếu đã đủ."
+        }
       ]
     },
     "DA_Draven19": {
@@ -460,6 +850,16 @@
       "traits": [
         "Illbeats",
         "Trickshot"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Illbeats",
+          "text": "Illbeats phân bổ HP/AD/AP theo Mixer; đồ phụ thuộc lựa chọn Decibels."
+        },
+        {
+          "trait": "Trickshot",
+          "text": "Đòn đánh và kỹ năng nảy; tăng giá trị sát thương lan."
+        }
       ]
     },
     "DA_Ekko19": {
@@ -473,18 +873,42 @@
         "Juggernaut",
         "Prodigy",
         "TrueDamage"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        },
+        {
+          "trait": "Prodigy",
+          "text": "Prodigy tăng hồi mana thụ động; xét mốc hệ trước khi bổ sung đồ mana."
+        },
+        {
+          "trait": "TrueDamage",
+          "text": "A-Side bổ sung sát thương chuẩn; B-Side thiên về kinh tế."
+        }
       ]
     },
     "DA_Evelynn19": {
       "items": [
-        "jg",
         "dc",
-        "hoj"
+        "hoj",
+        "blue"
       ],
       "analysis": "Ẩn mình 15 giây, bỏ qua 40% MR, gây phép nón; tận dụng cửa sổ an toàn để burst, không ưu tiên shred riêng.",
       "traits": [
         "KDA",
         "Renegade"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "KDA",
+          "text": "POP/STARS giảm 10% mana kỹ năng khi mở bài hát tương ứng; bài khác cung cấp khiên và AS."
+        },
+        {
+          "trait": "Renegade",
+          "text": "Khi kích Renegade, Precision cho phép kỹ năng chí mạng sẵn và hệ tăng tỷ lệ, sát thương chí mạng. Không cần IE/JG chỉ để mở chí mạng."
+        }
       ]
     },
     "DA_Galio19": {
@@ -497,6 +921,16 @@
       "traits": [
         "Frontman",
         "Jazz"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        },
+        {
+          "trait": "Jazz",
+          "text": "Jazz thêm HP và Damage Amp theo số hệ kích hoạt."
+        }
       ]
     },
     "DA_KSante19": {
@@ -509,6 +943,16 @@
       "traits": [
         "Bodyguard",
         "Heartsteel"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Bodyguard",
+          "text": "Bodyguard cung cấp giáp/MR; HP bổ trợ lượng kháng có sẵn."
+        },
+        {
+          "trait": "Heartsteel",
+          "text": "Heartsteel cho chỉ số theo thành viên và nâng cấp kỹ năng khi chọn Bias."
+        }
       ]
     },
     "DA_Kaisa19": {
@@ -521,6 +965,16 @@
       "traits": [
         "KDA",
         "Trickshot"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "KDA",
+          "text": "POP/STARS giảm 10% mana kỹ năng khi mở bài hát tương ứng; bài khác cung cấp khiên và AS."
+        },
+        {
+          "trait": "Trickshot",
+          "text": "Đòn đánh và kỹ năng nảy; tăng giá trị sát thương lan."
+        }
       ]
     },
     "DA_Malzahar19": {
@@ -533,6 +987,16 @@
       "traits": [
         "Composer",
         "Prodigy"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Composer",
+          "text": "Nhạc cụ tăng AP toàn đội, Malzahar nhận gấp đôi."
+        },
+        {
+          "trait": "Prodigy",
+          "text": "Prodigy tăng hồi mana thụ động; xét mốc hệ trước khi bổ sung đồ mana."
+        }
       ]
     },
     "DA_Senna19": {
@@ -545,6 +1009,16 @@
       "traits": [
         "Hitmaker",
         "TrueDamage"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Hitmaker",
+          "text": "Hitmaker cung cấp AD, Big Shot nhận thêm AD; cân bằng với Damage Amp, AS hoặc mana."
+        },
+        {
+          "trait": "TrueDamage",
+          "text": "A-Side bổ sung sát thương chuẩn; B-Side thiên về kinh tế."
+        }
       ]
     },
     "DA_Swain19": {
@@ -558,6 +1032,20 @@
         "Arcanist",
         "Frontman",
         "Rock"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Arcanist",
+          "text": "Arcanist cung cấp AP; cân nhắc Damage Amp hoặc chí mạng thay vì chỉ cộng AP."
+        },
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        },
+        {
+          "trait": "Rock",
+          "text": "Rock tăng sức mạnh Infernal Idol theo tổng sao."
+        }
       ]
     },
     "DA_Syndra19": {
@@ -570,6 +1058,16 @@
       "traits": [
         "BeachPop",
         "Choreographer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BeachPop",
+          "text": "Đứng cạnh nhạc cụ để nhận hồi mana và AS; ưu tiên sát thương nếu nhịp cast đã đủ."
+        },
+        {
+          "trait": "Choreographer",
+          "text": "Choreographer có khiên tuyến trước hoặc Damage Amp tuyến sau."
+        }
       ]
     },
     "DA_Tibbers19": {
@@ -582,6 +1080,16 @@
       "traits": [
         "Bodyguard",
         "IonicSpark"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Bodyguard",
+          "text": "Bodyguard cung cấp giáp/MR; HP bổ trợ lượng kháng có sẵn."
+        },
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        }
       ]
     },
     "DA_Viego19": {
@@ -595,6 +1103,20 @@
         "Choreographer",
         "Pentakill",
         "Slayer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Choreographer",
+          "text": "Choreographer có khiên tuyến trước hoặc Damage Amp tuyến sau."
+        },
+        {
+          "trait": "Pentakill",
+          "text": "Pentakill tăng AD/AP và có execute theo mốc."
+        },
+        {
+          "trait": "Slayer",
+          "text": "Slayer cho AS và hút máu toàn phần tăng theo máu đã mất; cân nhắc giảm đồ hồi phục hoặc AS nếu đã đủ."
+        }
       ]
     },
     "DA_19_Ahri": {
@@ -607,6 +1129,16 @@
       "traits": [
         "Choreographer",
         "KDA"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Choreographer",
+          "text": "Choreographer có khiên tuyến trước hoặc Damage Amp tuyến sau."
+        },
+        {
+          "trait": "KDA",
+          "text": "POP/STARS giảm 10% mana kỹ năng khi mở bài hát tương ứng; bài khác cung cấp khiên và AS."
+        }
       ]
     },
     "DA_Alistar19": {
@@ -618,6 +1150,12 @@
       "analysis": "Hồi tăng theo máu đã mất, Country cần trên 450 HP cộng thêm để nhận Durability; HP và hồi phục là trọng tâm.",
       "traits": [
         "Country"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Country",
+          "text": "Alistar cần trên 450 HP cộng thêm để nhận 15% Durability."
+        }
       ]
     },
     "DA_Alune19": {
@@ -631,18 +1169,42 @@
         "Heartsteel",
         "Manager",
         "Prodigy"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Heartsteel",
+          "text": "Heartsteel cho chỉ số theo thành viên và nâng cấp kỹ năng khi chọn Bias."
+        },
+        {
+          "trait": "Manager",
+          "text": "Spotlight bổ sung AD/AP và ở mốc cao có mana."
+        },
+        {
+          "trait": "Prodigy",
+          "text": "Prodigy tăng hồi mana thụ động; xét mốc hệ trước khi bổ sung đồ mana."
+        }
       ]
     },
     "DA_Aurora19": {
       "items": [
         "shojin",
-        "jg",
-        "dc"
+        "dc",
+        "gs"
       ],
-      "analysis": "Tia ưu tiên hai địch nhiều HP nhất; AP và cast, có thể thay một món bằng Diệt Khổng Lồ khi gặp tank.",
+      "analysis": "Tia ưu tiên hai địch nhiều HP nhất; mana 60, AP và sát thương lên tank. Renegade đã mở chí mạng kỹ năng nên ưu tiên Shojin, Mũ Phù Thủy và Diệt Khổng Lồ thay Găng Bảo Thạch.",
       "traits": [
         "IonicSpark",
         "Renegade"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        },
+        {
+          "trait": "Renegade",
+          "text": "Khi kích Renegade, Precision cho phép kỹ năng chí mạng sẵn và hệ tăng tỷ lệ, sát thương chí mạng. Không cần IE/JG chỉ để mở chí mạng."
+        }
       ]
     },
     "DA_Garen19": {
@@ -655,18 +1217,38 @@
       "traits": [
         "Choreographer",
         "Synthwave"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Choreographer",
+          "text": "Choreographer có khiên tuyến trước hoặc Damage Amp tuyến sau."
+        },
+        {
+          "trait": "Synthwave",
+          "text": "Garen nhận khiên dựa trên hồi máu và khiên đã nhận; tăng giá trị hồi phục."
+        }
       ]
     },
     "DA_Graves19": {
       "items": [
         "bt",
-        "ie",
+        "db",
         "titan"
       ],
       "analysis": "Hai đòn cường hóa bắn năm viên, giết địch thêm lượt; cần AD/burst và sống khi lao vào.",
       "traits": [
         "BeachPop",
         "Renegade"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BeachPop",
+          "text": "Đứng cạnh nhạc cụ để nhận hồi mana và AS; ưu tiên sát thương nếu nhịp cast đã đủ."
+        },
+        {
+          "trait": "Renegade",
+          "text": "Khi kích Renegade, Precision cho phép kỹ năng chí mạng sẵn và hệ tăng tỷ lệ, sát thương chí mạng. Không cần IE/JG chỉ để mở chí mạng."
+        }
       ]
     },
     "DA_Jhin19": {
@@ -679,6 +1261,16 @@
       "traits": [
         "Classical",
         "Encore"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Classical",
+          "text": "Classical tăng Damage Amp theo Captivate; mốc cao còn có hồi phục."
+        },
+        {
+          "trait": "Encore",
+          "text": "Encore bổ sung đạn kỹ năng; sát thương mỗi đạn và tần suất cast đều có giá trị."
+        }
       ]
     },
     "DA_Jinx19": {
@@ -691,6 +1283,16 @@
       "traits": [
         "Hitmaker",
         "IonicSpark"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Hitmaker",
+          "text": "Hitmaker cung cấp AD, Big Shot nhận thêm AD; cân bằng với Damage Amp, AS hoặc mana."
+        },
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        }
       ]
     },
     "DA_Kayle19": {
@@ -703,6 +1305,16 @@
       "traits": [
         "Pentakill",
         "Swiftstriker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Pentakill",
+          "text": "Pentakill tăng AD/AP và có execute theo mốc."
+        },
+        {
+          "trait": "Swiftstriker",
+          "text": "Swiftstriker tích AS theo thời gian; cân bằng AS với sát thương mỗi đòn."
+        }
       ]
     },
     "DA_Leona19": {
@@ -716,6 +1328,20 @@
         "Bodyguard",
         "KDA",
         "Manager"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Bodyguard",
+          "text": "Bodyguard cung cấp giáp/MR; HP bổ trợ lượng kháng có sẵn."
+        },
+        {
+          "trait": "KDA",
+          "text": "POP/STARS giảm 10% mana kỹ năng khi mở bài hát tương ứng; bài khác cung cấp khiên và AS."
+        },
+        {
+          "trait": "Manager",
+          "text": "Spotlight bổ sung AD/AP và ở mốc cao có mana."
+        }
       ]
     },
     "DA_Locke19": {
@@ -728,6 +1354,16 @@
       "traits": [
         "Rock",
         "Swiftstriker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Rock",
+          "text": "Rock tăng sức mạnh Infernal Idol theo tổng sao."
+        },
+        {
+          "trait": "Swiftstriker",
+          "text": "Swiftstriker tích AS theo thời gian; cân bằng AS với sát thương mỗi đòn."
+        }
       ]
     },
     "DA_Mel19": {
@@ -740,6 +1376,16 @@
       "traits": [
         "Arcanist",
         "RB"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Arcanist",
+          "text": "Arcanist cung cấp AP; cân nhắc Damage Amp hoặc chí mạng thay vì chỉ cộng AP."
+        },
+        {
+          "trait": "RB",
+          "text": "RB giảm sát thương kỹ năng và ở mốc liên kết Rell chuyển hướng sát thương Mel."
+        }
       ]
     },
     "DA_Shyvana19": {
@@ -752,6 +1398,16 @@
       "traits": [
         "Frontman",
         "IonicSpark"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        },
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        }
       ]
     },
     "DA_Thresh19": {
@@ -764,6 +1420,16 @@
       "traits": [
         "Classical",
         "Frontman"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Classical",
+          "text": "Classical tăng Damage Amp theo Captivate; mốc cao còn có hồi phục."
+        },
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        }
       ]
     },
     "DA_Vayne19": {
@@ -776,6 +1442,16 @@
       "traits": [
         "Rock",
         "Trickshot"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Rock",
+          "text": "Rock tăng sức mạnh Infernal Idol theo tổng sao."
+        },
+        {
+          "trait": "Trickshot",
+          "text": "Đòn đánh và kỹ năng nảy; tăng giá trị sát thương lan."
+        }
       ]
     },
     "DA_Wukong19": {
@@ -787,6 +1463,12 @@
       "analysis": "Hồi theo HP/AP và phân thân cướp kháng; HP tận dụng kháng tích được.",
       "traits": [
         "GuFeng"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "GuFeng",
+          "text": "Gu Feng tăng AD/AP và kháng theo cấp người chơi, ở mốc cao thêm HP."
+        }
       ]
     },
     "DA_Xayah19": {
@@ -799,6 +1481,16 @@
       "traits": [
         "GuFeng",
         "Hitmaker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "GuFeng",
+          "text": "Gu Feng tăng AD/AP và kháng theo cấp người chơi, ở mốc cao thêm HP."
+        },
+        {
+          "trait": "Hitmaker",
+          "text": "Hitmaker cung cấp AD, Big Shot nhận thêm AD; cân bằng với Damage Amp, AS hoặc mana."
+        }
       ]
     },
     "DA_Yasuo19": {
@@ -811,6 +1503,16 @@
       "traits": [
         "Slayer",
         "TrueDamage"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Slayer",
+          "text": "Slayer cho AS và hút máu toàn phần tăng theo máu đã mất; cân nhắc giảm đồ hồi phục hoặc AS nếu đã đủ."
+        },
+        {
+          "trait": "TrueDamage",
+          "text": "A-Side bổ sung sát thương chuẩn; B-Side thiên về kinh tế."
+        }
       ]
     },
     "DA_Yone19": {
@@ -823,6 +1525,16 @@
       "traits": [
         "Heartsteel",
         "Slayer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Heartsteel",
+          "text": "Heartsteel cho chỉ số theo thành viên và nâng cấp kỹ năng khi chọn Bias."
+        },
+        {
+          "trait": "Slayer",
+          "text": "Slayer cho AS và hút máu toàn phần tăng theo máu đã mất; cân nhắc giảm đồ hồi phục hoặc AS nếu đã đủ."
+        }
       ]
     },
     "DA_Yorick19": {
@@ -835,6 +1547,16 @@
       "traits": [
         "Juggernaut",
         "Pentakill"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        },
+        {
+          "trait": "Pentakill",
+          "text": "Pentakill tăng AD/AP và có execute theo mốc."
+        }
       ]
     },
     "DA_Yuumi19": {
@@ -847,6 +1569,16 @@
       "traits": [
         "Encore",
         "Illbeats"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Encore",
+          "text": "Encore bổ sung đạn kỹ năng; sát thương mỗi đạn và tần suất cast đều có giá trị."
+        },
+        {
+          "trait": "Illbeats",
+          "text": "Illbeats phân bổ HP/AD/AP theo Mixer; đồ phụ thuộc lựa chọn Decibels."
+        }
       ]
     },
     "DA_Zac19": {
@@ -859,6 +1591,16 @@
       "traits": [
         "BeachPop",
         "Juggernaut"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BeachPop",
+          "text": "Đứng cạnh nhạc cụ để nhận hồi mana và AS; ưu tiên sát thương nếu nhịp cast đã đủ."
+        },
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        }
       ]
     },
     "DA_AkaliKDA19": {
@@ -870,6 +1612,12 @@
       "analysis": "Lướt sơn địch, Vulnerable 10%, mỗi ba cast kích nổ vật lý; cần sống khi xuyên đội hình để nổ sơn.",
       "traits": [
         "KDA"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "KDA",
+          "text": "POP/STARS giảm 10% mana kỹ năng khi mở bài hát tương ứng; bài khác cung cấp khiên và AS."
+        }
       ]
     },
     "DA_Akali_TrueDamage19": {
@@ -882,6 +1630,16 @@
       "traits": [
         "Freestyle",
         "TrueDamage"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Freestyle",
+          "text": "Akali có nội tại khác nhau theo mặt đĩa A/B."
+        },
+        {
+          "trait": "TrueDamage",
+          "text": "A-Side bổ sung sát thương chuẩn; B-Side thiên về kinh tế."
+        }
       ]
     },
     "DA_Aphelios19": {
@@ -893,6 +1651,12 @@
       "analysis": "Mỗi bốn đòn tích Chakram, 15 stack tăng AD và tầm; AS là ưu tiên để đạt ngưỡng.",
       "traits": [
         "Heartsteel"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Heartsteel",
+          "text": "Heartsteel cho chỉ số theo thành viên và nâng cấp kỹ năng khi chọn Bias."
+        }
       ]
     },
     "DA_DrMundo19": {
@@ -905,6 +1669,16 @@
       "traits": [
         "Manager",
         "RecordMogul"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Manager",
+          "text": "Spotlight bổ sung AD/AP và ở mốc cao có mana."
+        },
+        {
+          "trait": "RecordMogul",
+          "text": "Hợp đồng tích HP vĩnh viễn cho Mundo; xét ngưỡng 3000 HP."
+        }
       ]
     },
     "DA_Gwen19": {
@@ -917,6 +1691,16 @@
       "traits": [
         "IonicSpark",
         "MelodicHeart"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "IonicSpark",
+          "text": "Ionic Spark cho HP và quà theo chu kỳ, có thể thêm AS hoặc AD/AP tùy mốc."
+        },
+        {
+          "trait": "MelodicHeart",
+          "text": "Gwen có Mist bảo vệ khỏi đòn đánh 12 giây đầu."
+        }
       ]
     },
     "DA_Janna19": {
@@ -930,6 +1714,20 @@
         "GuFeng",
         "Prodigy",
         "Windblessed"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "GuFeng",
+          "text": "Gu Feng tăng AD/AP và kháng theo cấp người chơi, ở mốc cao thêm HP."
+        },
+        {
+          "trait": "Prodigy",
+          "text": "Prodigy tăng hồi mana thụ động; xét mốc hệ trước khi bổ sung đồ mana."
+        },
+        {
+          "trait": "Windblessed",
+          "text": "Janna hất tung đầu trận, hỗ trợ thời gian để cast."
+        }
       ]
     },
     "DA_LeeSin19": {
@@ -941,6 +1739,12 @@
       "analysis": "Combo dài thêm mỗi cast, damage vật lý AD/AP và khống chế; sống và cast nhiều để mở đủ combo.",
       "traits": [
         "GuFeng"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "GuFeng",
+          "text": "Gu Feng tăng AD/AP và kháng theo cấp người chơi, ở mốc cao thêm HP."
+        }
       ]
     },
     "DA_MissFortune19": {
@@ -953,6 +1757,16 @@
       "traits": [
         "8Bit",
         "Hitmaker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "8Bit",
+          "text": "Miss Fortune đóng góp gấp ba sát thương vào điểm thưởng."
+        },
+        {
+          "trait": "Hitmaker",
+          "text": "Hitmaker cung cấp AD, Big Shot nhận thêm AD; cân bằng với Damage Amp, AS hoặc mana."
+        }
       ]
     },
     "DA_Mordekaiser19": {
@@ -964,6 +1778,12 @@
       "analysis": "Cast kéo địch, nhận 20% hút máu rồi đòn đánh phép lan; AS/AP tận dụng nội tại hút máu sẵn.",
       "traits": [
         "Pentakill"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Pentakill",
+          "text": "Pentakill tăng AD/AP và có execute theo mốc."
+        }
       ]
     },
     "DA_Nidalee19": {
@@ -976,6 +1796,16 @@
       "traits": [
         "Choreographer",
         "Mariachi"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Choreographer",
+          "text": "Choreographer có khiên tuyến trước hoặc Damage Amp tuyến sau."
+        },
+        {
+          "trait": "Mariachi",
+          "text": "Nidalee đổi dạng theo ngưỡng HP; hồi phục giúp duy trì dạng báo."
+        }
       ]
     },
     "DA_Nunu19": {
@@ -988,18 +1818,38 @@
       "traits": [
         "Disco",
         "Frontman"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Disco",
+          "text": "Disco hồi HP toàn đội và cho AS sau 6 lần cast."
+        },
+        {
+          "trait": "Frontman",
+          "text": "Frontman tăng HP, mạnh hơn sau cast đầu; kháng và hồi phục bổ trợ lượng HP."
+        }
       ]
     },
     "DA_Pyke19": {
       "items": [
         "bt",
-        "ie",
+        "db",
         "hoj"
       ],
       "analysis": "Tự cast khi địch dưới ngưỡng execute theo AP, đòn X theo AD; AD gây damage, Công Lý hỗ trợ cả AP và hồi phục.",
       "traits": [
         "Renegade",
         "Rock"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Renegade",
+          "text": "Khi kích Renegade, Precision cho phép kỹ năng chí mạng sẵn và hệ tăng tỷ lệ, sát thương chí mạng. Không cần IE/JG chỉ để mở chí mạng."
+        },
+        {
+          "trait": "Rock",
+          "text": "Rock tăng sức mạnh Infernal Idol theo tổng sao."
+        }
       ]
     },
     "DA_Rell19": {
@@ -1012,6 +1862,16 @@
       "traits": [
         "BeatMaster",
         "RB"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BeatMaster",
+          "text": "Rell hồi đầy máu khi cưỡi ngựa, giảm mana tối đa 45 và có damage theo kháng."
+        },
+        {
+          "trait": "RB",
+          "text": "RB giảm sát thương kỹ năng và ở mốc liên kết Rell chuyển hướng sát thương Mel."
+        }
       ]
     },
     "DA_Taliyah19": {
@@ -1024,6 +1884,16 @@
       "traits": [
         "BeachPop",
         "Encore"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BeachPop",
+          "text": "Đứng cạnh nhạc cụ để nhận hồi mana và AS; ưu tiên sát thương nếu nhịp cast đã đủ."
+        },
+        {
+          "trait": "Encore",
+          "text": "Encore bổ sung đạn kỹ năng; sát thương mỗi đạn và tần suất cast đều có giá trị."
+        }
       ]
     },
     "DA_Teemo19": {
@@ -1036,6 +1906,16 @@
       "traits": [
         "HypeMan",
         "Hyperpop"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "HypeMan",
+          "text": "Teemo tích thêm Hype theo ngưỡng sát thương."
+        },
+        {
+          "trait": "Hyperpop",
+          "text": "Hyperpop cho HP/AS; xét lượng AS có sẵn."
+        }
       ]
     },
     "DA_TwistedFate19": {
@@ -1048,6 +1928,16 @@
       "traits": [
         "Tango",
         "Trickshot"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Tango",
+          "text": "Tango cung cấp AS và Burn/Wound; tránh đồ chống hồi máu trùng."
+        },
+        {
+          "trait": "Trickshot",
+          "text": "Đòn đánh và kỹ năng nảy; tăng giá trị sát thương lan."
+        }
       ]
     },
     "DA_Vi19": {
@@ -1060,6 +1950,16 @@
       "traits": [
         "EDM",
         "Juggernaut"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "EDM",
+          "text": "EDM nâng cấp kỹ năng; xét hiệu ứng nâng cấp riêng."
+        },
+        {
+          "trait": "Juggernaut",
+          "text": "Durability tăng theo máu đã mất; HP và hồi phục giúp tận dụng chống chịu."
+        }
       ]
     },
     "DA_Vladimir19": {
@@ -1072,6 +1972,16 @@
       "traits": [
         "Arcanist",
         "Classical"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Arcanist",
+          "text": "Arcanist cung cấp AP; cân nhắc Damage Amp hoặc chí mạng thay vì chỉ cộng AP."
+        },
+        {
+          "trait": "Classical",
+          "text": "Classical tăng Damage Amp theo Captivate; mốc cao còn có hồi phục."
+        }
       ]
     },
     "DA_Zeri19": {
@@ -1084,6 +1994,16 @@
       "traits": [
         "Goth",
         "Swiftstriker"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Goth",
+          "text": "Zeri cướp AD từ địch khi gây sát thương lần đầu."
+        },
+        {
+          "trait": "Swiftstriker",
+          "text": "Swiftstriker tích AS theo thời gian; cân bằng AS với sát thương mỗi đòn."
+        }
       ]
     },
     "DA_BaronNashor19": {
@@ -1095,6 +2015,12 @@
       "analysis": "Triệu hồi dàn nhạc gây damage hỗn hợp, lính đánh theo AD; ưu tiên AD và sống để cast.",
       "traits": [
         "OneMonsterBand"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "OneMonsterBand",
+          "text": "Baron cướp AD/AP/AS/crit sau lần cast đầu."
+        }
       ]
     },
     "DA_Rakan19": {
@@ -1107,6 +2033,16 @@
       "traits": [
         "BoyBand",
         "Choreographer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "BoyBand",
+          "text": "Hai phân thân Rakan sao chép đồ ghép, Radiant và ấn."
+        },
+        {
+          "trait": "Choreographer",
+          "text": "Choreographer có khiên tuyến trước hoặc Damage Amp tuyến sau."
+        }
       ]
     },
     "DA_Smeech19": {
@@ -1119,6 +2055,16 @@
       "traits": [
         "Jazz",
         "Slayer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Jazz",
+          "text": "Jazz thêm HP và Damage Amp theo số hệ kích hoạt."
+        },
+        {
+          "trait": "Slayer",
+          "text": "Slayer cho AS và hút máu toàn phần tăng theo máu đã mất; cân nhắc giảm đồ hồi phục hoặc AS nếu đã đủ."
+        }
       ]
     },
     "DA_Sona19": {
@@ -1131,6 +2077,16 @@
       "traits": [
         "Collab",
         "Producer"
+      ],
+      "traitAnalysis": [
+        {
+          "trait": "Collab",
+          "text": "Collab tích AD/AP sau khi nhận hoặc gây damage đủ số lần."
+        },
+        {
+          "trait": "Producer",
+          "text": "Sona chuyển AD/AS cộng thêm thành AP."
+        }
       ]
     }
   }
