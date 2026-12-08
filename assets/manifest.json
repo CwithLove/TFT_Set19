@@ -1,0 +1,2654 @@
+{
+  "version": "19.1.0",
+  "source": "https://ddragon.leagueoflegends.com/cdn/16.23.1/",
+  "data": {
+    "tft-champion": {
+      "DA_19_Ahri": {
+        "name": "Ahri",
+        "path": "assets/champions/DA_19_Ahri.png"
+      },
+      "DA_Akali_TrueDamage19": {
+        "name": "Akali",
+        "path": "assets/champions/DA_Akali_TrueDamage19.png"
+      },
+      "DA_AkaliKDA19": {
+        "name": "Akali",
+        "path": "assets/champions/DA_AkaliKDA19.png"
+      },
+      "DA_Alistar19": {
+        "name": "Alistar",
+        "path": "assets/champions/DA_Alistar19.png"
+      },
+      "DA_Alune19": {
+        "name": "Alune",
+        "path": "assets/champions/DA_Alune19.png"
+      },
+      "DA_Amumu19": {
+        "name": "Amumu",
+        "path": "assets/champions/DA_Amumu19.png"
+      },
+      "DA_Annie19": {
+        "name": "Annie",
+        "path": "assets/champions/DA_Annie19.png"
+      },
+      "DA_Aphelios19": {
+        "name": "Aphelios",
+        "path": "assets/champions/DA_Aphelios19.png"
+      },
+      "DA_Ashe19": {
+        "name": "Ashe",
+        "path": "assets/champions/DA_Ashe19.png"
+      },
+      "DA_Aurora19": {
+        "name": "Aurora",
+        "path": "assets/champions/DA_Aurora19.png"
+      },
+      "DA_Bard19": {
+        "name": "Bard",
+        "path": "assets/champions/DA_Bard19.png"
+      },
+      "DA_BaronNashor19": {
+        "name": "Baron Nashor",
+        "path": "assets/champions/DA_BaronNashor19.png"
+      },
+      "DA_Braum19": {
+        "name": "Braum",
+        "path": "assets/champions/DA_Braum19.png"
+      },
+      "DA_Briar19": {
+        "name": "Briar",
+        "path": "assets/champions/DA_Briar19.png"
+      },
+      "DA_Camille19": {
+        "name": "Camille",
+        "path": "assets/champions/DA_Camille19.png"
+      },
+      "DA_Draven19": {
+        "name": "Draven",
+        "path": "assets/champions/DA_Draven19.png"
+      },
+      "DA_DrMundo19": {
+        "name": "Dr. Mundo",
+        "path": "assets/champions/DA_DrMundo19.png"
+      },
+      "DA_Ekko19": {
+        "name": "Ekko",
+        "path": "assets/champions/DA_Ekko19.png"
+      },
+      "DA_Elise19": {
+        "name": "Elise",
+        "path": "assets/champions/DA_Elise19.png"
+      },
+      "DA_Evelynn19": {
+        "name": "Evelynn",
+        "path": "assets/champions/DA_Evelynn19.png"
+      },
+      "DA_Ezreal19": {
+        "name": "Ezreal",
+        "path": "assets/champions/DA_Ezreal19.png"
+      },
+      "DA_Galio19": {
+        "name": "Galio",
+        "path": "assets/champions/DA_Galio19.png"
+      },
+      "DA_Garen19": {
+        "name": "Garen",
+        "path": "assets/champions/DA_Garen19.png"
+      },
+      "DA_Gnar19": {
+        "name": "Gnar",
+        "path": "assets/champions/DA_Gnar19.png"
+      },
+      "DA_Gragas19": {
+        "name": "Gragas",
+        "path": "assets/champions/DA_Gragas19.png"
+      },
+      "DA_Graves19": {
+        "name": "Graves",
+        "path": "assets/champions/DA_Graves19.png"
+      },
+      "DA_Gwen19": {
+        "name": "Gwen",
+        "path": "assets/champions/DA_Gwen19.png"
+      },
+      "DA_Illaoi19": {
+        "name": "Illaoi",
+        "path": "assets/champions/DA_Illaoi19.png"
+      },
+      "DA_Janna19": {
+        "name": "Janna",
+        "path": "assets/champions/DA_Janna19.png"
+      },
+      "DA_Jax19": {
+        "name": "Jax",
+        "path": "assets/champions/DA_Jax19.png"
+      },
+      "DA_Jhin19": {
+        "name": "Jhin",
+        "path": "assets/champions/DA_Jhin19.png"
+      },
+      "DA_Jinx19": {
+        "name": "Jinx",
+        "path": "assets/champions/DA_Jinx19.png"
+      },
+      "DA_Kaisa19": {
+        "name": "Kai'Sa",
+        "path": "assets/champions/DA_Kaisa19.png"
+      },
+      "DA_Karthus19": {
+        "name": "Karthus",
+        "path": "assets/champions/DA_Karthus19.png"
+      },
+      "DA_Katarina19": {
+        "name": "Katarina",
+        "path": "assets/champions/DA_Katarina19.png"
+      },
+      "DA_Kayle19": {
+        "name": "Kayle",
+        "path": "assets/champions/DA_Kayle19.png"
+      },
+      "DA_Kayn19": {
+        "name": "Kayn",
+        "path": "assets/champions/DA_Kayn19.png"
+      },
+      "DA_Kennen19": {
+        "name": "Kennen",
+        "path": "assets/champions/DA_Kennen19.png"
+      },
+      "DA_Kobuko19": {
+        "name": "Kobuko",
+        "path": "assets/champions/DA_Kobuko19.png"
+      },
+      "DA_KSante19": {
+        "name": "K'Sante",
+        "path": "assets/champions/DA_KSante19.png"
+      },
+      "DA_LeeSin19": {
+        "name": "Lee Sin",
+        "path": "assets/champions/DA_LeeSin19.png"
+      },
+      "DA_Leona19": {
+        "name": "Leona",
+        "path": "assets/champions/DA_Leona19.png"
+      },
+      "DA_Lillia19": {
+        "name": "Lillia",
+        "path": "assets/champions/DA_Lillia19.png"
+      },
+      "DA_Locke19": {
+        "name": "Locke",
+        "path": "assets/champions/DA_Locke19.png"
+      },
+      "DA_Lucian19": {
+        "name": "Lucian",
+        "path": "assets/champions/DA_Lucian19.png"
+      },
+      "DA_Lulu19": {
+        "name": "Lulu",
+        "path": "assets/champions/DA_Lulu19.png"
+      },
+      "DA_Lux19": {
+        "name": "Lux",
+        "path": "assets/champions/DA_Lux19.png"
+      },
+      "DA_Malzahar19": {
+        "name": "Malzahar",
+        "path": "assets/champions/DA_Malzahar19.png"
+      },
+      "DA_Mel19": {
+        "name": "Mel",
+        "path": "assets/champions/DA_Mel19.png"
+      },
+      "DA_MissFortune19": {
+        "name": "Miss Fortune",
+        "path": "assets/champions/DA_MissFortune19.png"
+      },
+      "DA_Mordekaiser19": {
+        "name": "Mordekaiser",
+        "path": "assets/champions/DA_Mordekaiser19.png"
+      },
+      "DA_Nasus19": {
+        "name": "Nasus",
+        "path": "assets/champions/DA_Nasus19.png"
+      },
+      "DA_Neeko19": {
+        "name": "Neeko",
+        "path": "assets/champions/DA_Neeko19.png"
+      },
+      "DA_Nidalee19": {
+        "name": "Nidalee",
+        "path": "assets/champions/DA_Nidalee19.png"
+      },
+      "DA_Nunu19": {
+        "name": "Nunu & Willump",
+        "path": "assets/champions/DA_Nunu19.png"
+      },
+      "DA_Olaf19": {
+        "name": "Olaf",
+        "path": "assets/champions/DA_Olaf19.png"
+      },
+      "DA_Pyke19": {
+        "name": "Pyke",
+        "path": "assets/champions/DA_Pyke19.png"
+      },
+      "DA_Qiyana19": {
+        "name": "Qiyana",
+        "path": "assets/champions/DA_Qiyana19.png"
+      },
+      "DA_Rakan19": {
+        "name": "Rakan",
+        "path": "assets/champions/DA_Rakan19.png"
+      },
+      "DA_Rell19": {
+        "name": "Rell",
+        "path": "assets/champions/DA_Rell19.png"
+      },
+      "DA_RenataGlasc19": {
+        "name": "Renata Glasc",
+        "path": "assets/champions/DA_RenataGlasc19.png"
+      },
+      "DA_Renekton19": {
+        "name": "Renekton",
+        "path": "assets/champions/DA_Renekton19.png"
+      },
+      "DA_Samira19": {
+        "name": "Samira",
+        "path": "assets/champions/DA_Samira19.png"
+      },
+      "DA_Senna19": {
+        "name": "Senna",
+        "path": "assets/champions/DA_Senna19.png"
+      },
+      "DA_Seraphine19_Indie": {
+        "name": "Seraphine",
+        "path": "assets/champions/DA_Seraphine19_Indie.png"
+      },
+      "DA_Sett19": {
+        "name": "Sett",
+        "path": "assets/champions/DA_Sett19.png"
+      },
+      "DA_Shyvana19": {
+        "name": "Shyvana",
+        "path": "assets/champions/DA_Shyvana19.png"
+      },
+      "DA_Smeech19": {
+        "name": "Smeech",
+        "path": "assets/champions/DA_Smeech19.png"
+      },
+      "DA_Sona19": {
+        "name": "Sona",
+        "path": "assets/champions/DA_Sona19.png"
+      },
+      "DA_Swain19": {
+        "name": "Swain",
+        "path": "assets/champions/DA_Swain19.png"
+      },
+      "DA_Syndra19": {
+        "name": "Syndra",
+        "path": "assets/champions/DA_Syndra19.png"
+      },
+      "DA_Taliyah19": {
+        "name": "Taliyah",
+        "path": "assets/champions/DA_Taliyah19.png"
+      },
+      "DA_Taric19": {
+        "name": "Taric",
+        "path": "assets/champions/DA_Taric19.png"
+      },
+      "DA_Teemo19": {
+        "name": "Teemo",
+        "path": "assets/champions/DA_Teemo19.png"
+      },
+      "DA_Thresh19": {
+        "name": "Thresh",
+        "path": "assets/champions/DA_Thresh19.png"
+      },
+      "DA_Tibbers19": {
+        "name": "Tibbers",
+        "path": "assets/champions/DA_Tibbers19.png"
+      },
+      "DA_Tristana19": {
+        "name": "Tristana",
+        "path": "assets/champions/DA_Tristana19.png"
+      },
+      "DA_TwistedFate19": {
+        "name": "Twisted Fate",
+        "path": "assets/champions/DA_TwistedFate19.png"
+      },
+      "DA_Varus19": {
+        "name": "Varus",
+        "path": "assets/champions/DA_Varus19.png"
+      },
+      "DA_Vayne19": {
+        "name": "Vayne",
+        "path": "assets/champions/DA_Vayne19.png"
+      },
+      "DA_Vi19": {
+        "name": "Vi",
+        "path": "assets/champions/DA_Vi19.png"
+      },
+      "DA_Viego19": {
+        "name": "Viego",
+        "path": "assets/champions/DA_Viego19.png"
+      },
+      "DA_Vladimir19": {
+        "name": "Vladimir",
+        "path": "assets/champions/DA_Vladimir19.png"
+      },
+      "DA_Wukong19": {
+        "name": "Wukong",
+        "path": "assets/champions/DA_Wukong19.png"
+      },
+      "DA_Xayah19": {
+        "name": "Xayah",
+        "path": "assets/champions/DA_Xayah19.png"
+      },
+      "DA_Yasuo19": {
+        "name": "Yasuo",
+        "path": "assets/champions/DA_Yasuo19.png"
+      },
+      "DA_Yone19": {
+        "name": "Yone",
+        "path": "assets/champions/DA_Yone19.png"
+      },
+      "DA_Yorick19": {
+        "name": "Yorick",
+        "path": "assets/champions/DA_Yorick19.png"
+      },
+      "DA_Yunara19": {
+        "name": "Yunara",
+        "path": "assets/champions/DA_Yunara19.png"
+      },
+      "DA_Yuumi19": {
+        "name": "Yuumi",
+        "path": "assets/champions/DA_Yuumi19.png"
+      },
+      "DA_Zac19": {
+        "name": "Zac",
+        "path": "assets/champions/DA_Zac19.png"
+      },
+      "DA_Zeri19": {
+        "name": "Zeri",
+        "path": "assets/champions/DA_Zeri19.png"
+      },
+      "DA_Ziggs19": {
+        "name": "Ziggs",
+        "path": "assets/champions/DA_Ziggs19.png"
+      },
+      "DA_Zoe19": {
+        "name": "Zoe",
+        "path": "assets/champions/DA_Zoe19.png"
+      }
+    },
+    "tft-item": {
+      "DA_AdaptiveHelm": {
+        "name": "Adaptive Helm",
+        "path": "assets/items/DA_AdaptiveHelm.png"
+      },
+      "DA_AdaptiveHelm_Radiant": {
+        "name": "Radiant Adaptive Helm",
+        "path": "assets/radiant/DA_AdaptiveHelm_Radiant.png"
+      },
+      "DA_Arcanist19_Emblem": {
+        "name": "Arcanist Emblem",
+        "path": "assets/items/DA_Arcanist19_Emblem.png"
+      },
+      "DA_ArchangelsStaff": {
+        "name": "Archangel's Staff",
+        "path": "assets/items/DA_ArchangelsStaff.png"
+      },
+      "DA_ArchangelsStaffRadiant": {
+        "name": "Radiant Archangel's Staff",
+        "path": "assets/radiant/DA_ArchangelsStaffRadiant.png"
+      },
+      "DA_Artifact_AegisOfDawn": {
+        "name": "Aegis of Dawn",
+        "path": "assets/artifacts/DA_Artifact_AegisOfDawn.png"
+      },
+      "DA_Artifact_AegisOfDusk": {
+        "name": "Aegis of Dusk",
+        "path": "assets/artifacts/DA_Artifact_AegisOfDusk.png"
+      },
+      "DA_Artifact_BlightingJewel": {
+        "name": "Blighting Jewel",
+        "path": "assets/artifacts/DA_Artifact_BlightingJewel.png"
+      },
+      "DA_Artifact_CappaJuice": {
+        "name": "Cappa Juice",
+        "path": "assets/artifacts/DA_Artifact_CappaJuice.png"
+      },
+      "DA_Artifact_Dawncore": {
+        "name": "Dawncore",
+        "path": "assets/artifacts/DA_Artifact_Dawncore.png"
+      },
+      "DA_Artifact_DeathsDefiance": {
+        "name": "Death's Defiance",
+        "path": "assets/artifacts/DA_Artifact_DeathsDefiance.png"
+      },
+      "DA_Artifact_EternalPact": {
+        "name": "Eternal Pact",
+        "path": "assets/artifacts/DA_Artifact_EternalPact.png"
+      },
+      "DA_Artifact_Fishbones": {
+        "name": "Fishbones",
+        "path": "assets/artifacts/DA_Artifact_Fishbones.png"
+      },
+      "DA_Artifact_ForbiddenIdol": {
+        "name": "Forbidden Idol",
+        "path": "assets/artifacts/DA_Artifact_ForbiddenIdol.png"
+      },
+      "DA_Artifact_GamblersBlade": {
+        "name": "Gambler's Blade",
+        "path": "assets/artifacts/DA_Artifact_GamblersBlade.png"
+      },
+      "DA_Artifact_GoldCollector": {
+        "name": "Gold Collector",
+        "path": "assets/artifacts/DA_Artifact_GoldCollector.png"
+      },
+      "DA_Artifact_HellfireHatchet": {
+        "name": "Hellfire Hatchet",
+        "path": "assets/artifacts/DA_Artifact_HellfireHatchet.png"
+      },
+      "DA_Artifact_HorizonFocus": {
+        "name": "Horizon Focus",
+        "path": "assets/artifacts/DA_Artifact_HorizonFocus.png"
+      },
+      "DA_Artifact_Hullcrusher": {
+        "name": "Hullcrusher",
+        "path": "assets/artifacts/DA_Artifact_Hullcrusher.png"
+      },
+      "DA_Artifact_InfinityForce": {
+        "name": "Infinity Force",
+        "path": "assets/artifacts/DA_Artifact_InfinityForce.png"
+      },
+      "DA_Artifact_LichBane": {
+        "name": "Lich Bane",
+        "path": "assets/artifacts/DA_Artifact_LichBane.png"
+      },
+      "DA_Artifact_LightshieldCrest": {
+        "name": "Lightshield Crest",
+        "path": "assets/artifacts/DA_Artifact_LightshieldCrest.png"
+      },
+      "DA_Artifact_LudensTempest": {
+        "name": "Luden's Tempest",
+        "path": "assets/artifacts/DA_Artifact_LudensTempest.png"
+      },
+      "DA_Artifact_Manazane": {
+        "name": "Manazane",
+        "path": "assets/artifacts/DA_Artifact_Manazane.png"
+      },
+      "DA_Artifact_Mittens": {
+        "name": "Mittens",
+        "path": "assets/artifacts/DA_Artifact_Mittens.png"
+      },
+      "DA_Artifact_MogulsMail": {
+        "name": "Mogul's Mail",
+        "path": "assets/artifacts/DA_Artifact_MogulsMail.png"
+      },
+      "DA_Artifact_NavoriFlickerblade": {
+        "name": "Flickerblades",
+        "path": "assets/artifacts/DA_Artifact_NavoriFlickerblade.png"
+      },
+      "DA_Artifact_RapidFireCannon": {
+        "name": "Rapid Firecannon",
+        "path": "assets/artifacts/DA_Artifact_RapidFireCannon.png"
+      },
+      "DA_Artifact_SeekersArmguard": {
+        "name": "Seeker's Armguard",
+        "path": "assets/artifacts/DA_Artifact_SeekersArmguard.png"
+      },
+      "DA_Artifact_SilvermereDawn": {
+        "name": "Silvermere Dawn",
+        "path": "assets/artifacts/DA_Artifact_SilvermereDawn.png"
+      },
+      "DA_Artifact_StatikkShiv": {
+        "name": "Statikk Shiv",
+        "path": "assets/artifacts/DA_Artifact_StatikkShiv.png"
+      },
+      "DA_Artifact_TheIndomitable": {
+        "name": "The Indomitable",
+        "path": "assets/artifacts/DA_Artifact_TheIndomitable.png"
+      },
+      "DA_Artifact_TitanicHydra": {
+        "name": "Titanic Hydra",
+        "path": "assets/artifacts/DA_Artifact_TitanicHydra.png"
+      },
+      "DA_Artifact_VoidGauntlet": {
+        "name": "Void Gauntlet",
+        "path": "assets/artifacts/DA_Artifact_VoidGauntlet.png"
+      },
+      "DA_Artifact_WitsEnd": {
+        "name": "Wit's End",
+        "path": "assets/artifacts/DA_Artifact_WitsEnd.png"
+      },
+      "DA_Artifact_ZhonyasParadox": {
+        "name": "Zhonya's Paradox",
+        "path": "assets/artifacts/DA_Artifact_ZhonyasParadox.png"
+      },
+      "DA_Bard19_UniqueItem": {
+        "name": "Bard's Horn of the Traveler",
+        "path": "assets/items/DA_Bard19_UniqueItem.png"
+      },
+      "DA_Bloodthirster": {
+        "name": "Bloodthirster",
+        "path": "assets/items/DA_Bloodthirster.png"
+      },
+      "DA_BloodthirsterRadiant": {
+        "name": "Radiant Bloodthirster",
+        "path": "assets/radiant/DA_BloodthirsterRadiant.png"
+      },
+      "DA_BlueBuff": {
+        "name": "Blue Buff",
+        "path": "assets/items/DA_BlueBuff.png"
+      },
+      "DA_BlueBuffRadiant": {
+        "name": "Radiant Blue Buff",
+        "path": "assets/radiant/DA_BlueBuffRadiant.png"
+      },
+      "DA_Bodyguard19_Emblem": {
+        "name": "Bodyguard Emblem",
+        "path": "assets/items/DA_Bodyguard19_Emblem.png"
+      },
+      "DA_BrambleVest": {
+        "name": "Bramble Vest",
+        "path": "assets/items/DA_BrambleVest.png"
+      },
+      "DA_BrambleVestRadiant": {
+        "name": "Radiant Bramble Vest",
+        "path": "assets/radiant/DA_BrambleVestRadiant.png"
+      },
+      "DA_ChaliceOfPower": {
+        "name": "Chalice of Power",
+        "path": "assets/items/DA_ChaliceOfPower.png"
+      },
+      "DA_Choreographer19_Emblem": {
+        "name": "Choreographer Emblem",
+        "path": "assets/items/DA_Choreographer19_Emblem.png"
+      },
+      "DA_Component_BFSword": {
+        "name": "B.F. Sword",
+        "path": "assets/items/DA_Component_BFSword.png"
+      },
+      "DA_Component_ChainVest": {
+        "name": "Chain Vest",
+        "path": "assets/items/DA_Component_ChainVest.png"
+      },
+      "DA_Component_FryingPan": {
+        "name": "Frying Pan",
+        "path": "assets/items/DA_Component_FryingPan.png"
+      },
+      "DA_Component_GiantsBelt": {
+        "name": "Giant's Belt",
+        "path": "assets/items/DA_Component_GiantsBelt.png"
+      },
+      "DA_Component_NeedlesslyLargeRod": {
+        "name": "Needlessly Large Rod",
+        "path": "assets/items/DA_Component_NeedlesslyLargeRod.png"
+      },
+      "DA_Component_NegatronCloak": {
+        "name": "Negatron Cloak",
+        "path": "assets/items/DA_Component_NegatronCloak.png"
+      },
+      "DA_Component_RecurveBow": {
+        "name": "Recurve Bow",
+        "path": "assets/items/DA_Component_RecurveBow.png"
+      },
+      "DA_Component_SparringGloves": {
+        "name": "Sparring Gloves",
+        "path": "assets/items/DA_Component_SparringGloves.png"
+      },
+      "DA_Component_Spatula": {
+        "name": "Spatula",
+        "path": "assets/items/DA_Component_Spatula.png"
+      },
+      "DA_Component_TearOfTheGoddess": {
+        "name": "Tear Of The Goddess",
+        "path": "assets/items/DA_Component_TearOfTheGoddess.png"
+      },
+      "DA_Consumable_ChampionDuplicator": {
+        "name": "Champion Duplicator",
+        "path": "assets/items/DA_Consumable_ChampionDuplicator.png"
+      },
+      "DA_Consumable_GoldenItemRemover": {
+        "name": "Golden Item Remover",
+        "path": "assets/items/DA_Consumable_GoldenItemRemover.png"
+      },
+      "DA_Consumable_ItemRemover": {
+        "name": "Item Remover",
+        "path": "assets/items/DA_Consumable_ItemRemover.png"
+      },
+      "DA_Consumable_LesserChampionDuplicator": {
+        "name": "Lesser Champion Duplicator",
+        "path": "assets/items/DA_Consumable_LesserChampionDuplicator.png"
+      },
+      "DA_Crownguard": {
+        "name": "Crownguard",
+        "path": "assets/items/DA_Crownguard.png"
+      },
+      "DA_CrownguardRadiant": {
+        "name": "Prismatic Crownguard",
+        "path": "assets/radiant/DA_CrownguardRadiant.png"
+      },
+      "DA_Deathblade": {
+        "name": "Deathblade",
+        "path": "assets/items/DA_Deathblade.png"
+      },
+      "DA_DeathbladeRadiant": {
+        "name": "Radiant Deathblade",
+        "path": "assets/radiant/DA_DeathbladeRadiant.png"
+      },
+      "DA_DemonVision19_Emblem": {
+        "name": "Rock Emblem",
+        "path": "assets/items/DA_DemonVision19_Emblem.png"
+      },
+      "DA_DragonsClaw": {
+        "name": "Dragon's Claw",
+        "path": "assets/items/DA_DragonsClaw.png"
+      },
+      "DA_DragonsClawRadiant": {
+        "name": "Radiant Dragon's Claw",
+        "path": "assets/radiant/DA_DragonsClawRadiant.png"
+      },
+      "DA_EdgeOfNight": {
+        "name": "Edge of Night",
+        "path": "assets/items/DA_EdgeOfNight.png"
+      },
+      "DA_EdgeOfNightRadiant": {
+        "name": "Radiant Edge of Night",
+        "path": "assets/radiant/DA_EdgeOfNightRadiant.png"
+      },
+      "DA_Evenshroud": {
+        "name": "Evenshroud",
+        "path": "assets/items/DA_Evenshroud.png"
+      },
+      "DA_EvenshroudRadiant": {
+        "name": "Radiant Evenshroud",
+        "path": "assets/radiant/DA_EvenshroudRadiant.png"
+      },
+      "DA_Frontman19_Emblem": {
+        "name": "Frontman Emblem",
+        "path": "assets/items/DA_Frontman19_Emblem.png"
+      },
+      "DA_GargoyleStoneplate": {
+        "name": "Gargoyle Stoneplate",
+        "path": "assets/items/DA_GargoyleStoneplate.png"
+      },
+      "DA_GargoyleStoneplate_Radiant": {
+        "name": "Radiant Gargoyle Stoneplate",
+        "path": "assets/radiant/DA_GargoyleStoneplate_Radiant.png"
+      },
+      "DA_GiantSlayer": {
+        "name": "Giant Slayer",
+        "path": "assets/items/DA_GiantSlayer.png"
+      },
+      "DA_GiantSlayer_Radiant": {
+        "name": "Radiant Giant Slayer",
+        "path": "assets/radiant/DA_GiantSlayer_Radiant.png"
+      },
+      "DA_GuinsoosRageblade": {
+        "name": "Guinsoo's Rageblade",
+        "path": "assets/items/DA_GuinsoosRageblade.png"
+      },
+      "DA_GuinsoosRagebladeRadiant": {
+        "name": "Radiant Guinsoo's Rageblade",
+        "path": "assets/radiant/DA_GuinsoosRagebladeRadiant.png"
+      },
+      "DA_HandOfJustice": {
+        "name": "Hand Of Justice",
+        "path": "assets/items/DA_HandOfJustice.png"
+      },
+      "DA_HandOfJusticeRadiant": {
+        "name": "Radiant Hand of Justice",
+        "path": "assets/radiant/DA_HandOfJusticeRadiant.png"
+      },
+      "DA_Heartsteel19_Emblem": {
+        "name": "Heartsteel Emblem",
+        "path": "assets/items/DA_Heartsteel19_Emblem.png"
+      },
+      "DA_Heartsteel19_PrismaticQuestItem": {
+        "name": "Heartsteel Prismatic Quest",
+        "path": "assets/items/DA_Heartsteel19_PrismaticQuestItem.png"
+      },
+      "DA_Heavenscale19_DangerousItem": {
+        "name": "Scroll of The Beast",
+        "path": "assets/items/DA_Heavenscale19_DangerousItem.png"
+      },
+      "DA_Heavenscale19_HeavenlyPrayer": {
+        "name": "Scroll of Heavenly Prayer",
+        "path": "assets/items/DA_Heavenscale19_HeavenlyPrayer.png"
+      },
+      "DA_HextechGunblade": {
+        "name": "Hextech Gunblade",
+        "path": "assets/items/DA_HextechGunblade.png"
+      },
+      "DA_HextechGunbladeRadiant": {
+        "name": "Radiant Hextech Gunblade",
+        "path": "assets/radiant/DA_HextechGunbladeRadiant.png"
+      },
+      "DA_Hitmaker19_Emblem": {
+        "name": "Hitmaker Emblem",
+        "path": "assets/items/DA_Hitmaker19_Emblem.png"
+      },
+      "DA_IllBeats19_Emblem": {
+        "name": "IllBeats Emblem",
+        "path": "assets/items/DA_IllBeats19_Emblem.png"
+      },
+      "DA_InfinityEdge": {
+        "name": "Infinity Edge",
+        "path": "assets/items/DA_InfinityEdge.png"
+      },
+      "DA_InfinityEdgeRadiant": {
+        "name": "Radiant Infinity Edge",
+        "path": "assets/radiant/DA_InfinityEdgeRadiant.png"
+      },
+      "DA_IonicSpark": {
+        "name": "Ionic Spark",
+        "path": "assets/items/DA_IonicSpark.png"
+      },
+      "DA_IonicSpark19_Emblem": {
+        "name": "Ionic Spark Emblem",
+        "path": "assets/items/DA_IonicSpark19_Emblem.png"
+      },
+      "DA_IonicSpark19_GreaterEncore": {
+        "name": "Encore",
+        "path": "assets/items/DA_IonicSpark19_GreaterEncore.png"
+      },
+      "DA_IonicSpark19_LargeAPConsumable": {
+        "name": "Large Hex Mix",
+        "path": "assets/items/DA_IonicSpark19_LargeAPConsumable.png"
+      },
+      "DA_IonicSpark19_LargeASConsumable": {
+        "name": "Large Shark Chips",
+        "path": "assets/items/DA_IonicSpark19_LargeASConsumable.png"
+      },
+      "DA_IonicSpark19_LargeCritConsumable": {
+        "name": "Large Purritos Bag",
+        "path": "assets/items/DA_IonicSpark19_LargeCritConsumable.png"
+      },
+      "DA_IonicSpark19_LargeHPConsumable": {
+        "name": "Large SHREDDED Celery",
+        "path": "assets/items/DA_IonicSpark19_LargeHPConsumable.png"
+      },
+      "DA_IonicSpark19_LesserEncore": {
+        "name": "Small Encore",
+        "path": "assets/items/DA_IonicSpark19_LesserEncore.png"
+      },
+      "DA_IonicSpark19_PrismaticQuestItem": {
+        "name": "Ionic Spark Prismatic Quest",
+        "path": "assets/items/DA_IonicSpark19_PrismaticQuestItem.png"
+      },
+      "DA_IonicSpark19_SmallADConsumable": {
+        "name": "Fearless Charm",
+        "path": "assets/items/DA_IonicSpark19_SmallADConsumable.png"
+      },
+      "DA_IonicSpark19_SmallAPConsumable": {
+        "name": "Passion Charm",
+        "path": "assets/items/DA_IonicSpark19_SmallAPConsumable.png"
+      },
+      "DA_IonicSpark19_SmallASConsumable": {
+        "name": "Energetic Charm",
+        "path": "assets/items/DA_IonicSpark19_SmallASConsumable.png"
+      },
+      "DA_IonicSpark19_SmallCritConsumable": {
+        "name": "Lucky Charm",
+        "path": "assets/items/DA_IonicSpark19_SmallCritConsumable.png"
+      },
+      "DA_IonicSpark19_SmallHPConsumable": {
+        "name": "Joyous Charm",
+        "path": "assets/items/DA_IonicSpark19_SmallHPConsumable.png"
+      },
+      "DA_IonicSparkRadiant": {
+        "name": "Radiant Ionic Spark",
+        "path": "assets/radiant/DA_IonicSparkRadiant.png"
+      },
+      "DA_Item_Artifact_TalismanOfAscension": {
+        "name": "Talisman of Ascension",
+        "path": "assets/artifacts/DA_Item_Artifact_TalismanOfAscension.png"
+      },
+      "DA_Jazz19_Emblem": {
+        "name": "Jazz Emblem",
+        "path": "assets/items/DA_Jazz19_Emblem.png"
+      },
+      "DA_JeweledGauntlet": {
+        "name": "Jeweled Gauntlet",
+        "path": "assets/items/DA_JeweledGauntlet.png"
+      },
+      "DA_JeweledGauntletRadiant": {
+        "name": "Radiant Jeweled Gauntlet",
+        "path": "assets/radiant/DA_JeweledGauntletRadiant.png"
+      },
+      "DA_Juggernaut19_Emblem": {
+        "name": "Juggernaut Emblem",
+        "path": "assets/items/DA_Juggernaut19_Emblem.png"
+      },
+      "DA_KDA19_Emblem": {
+        "name": "K/DA Emblem",
+        "path": "assets/items/DA_KDA19_Emblem.png"
+      },
+      "DA_KDA19_PrismaticQuestItem": {
+        "name": "KDA Prismatic Quest",
+        "path": "assets/items/DA_KDA19_PrismaticQuestItem.png"
+      },
+      "DA_KrakensFury": {
+        "name": "Kraken's Fury",
+        "path": "assets/items/DA_KrakensFury.png"
+      },
+      "DA_KrakensFury_Radiant": {
+        "name": "Radiant Kraken's Fury",
+        "path": "assets/radiant/DA_KrakensFury_Radiant.png"
+      },
+      "DA_LastWhisper": {
+        "name": "Last Whisper",
+        "path": "assets/items/DA_LastWhisper.png"
+      },
+      "DA_LastWhisperRadiant": {
+        "name": "Radiant Last Whisper",
+        "path": "assets/radiant/DA_LastWhisperRadiant.png"
+      },
+      "DA_LuckyItemChest": {
+        "name": "Lucky Item Chest",
+        "path": "assets/items/DA_LuckyItemChest.png"
+      },
+      "DA_Manager19_Emblem": {
+        "name": "Manager Emblem",
+        "path": "assets/items/DA_Manager19_Emblem.png"
+      },
+      "DA_MasterworkUpgrade": {
+        "name": "Masterwork Upgrade",
+        "path": "assets/items/DA_MasterworkUpgrade.png"
+      },
+      "DA_Morellonomicon": {
+        "name": "Morellonomicon",
+        "path": "assets/items/DA_Morellonomicon.png"
+      },
+      "DA_MorellonomiconRadiant": {
+        "name": "Radiant Morellonomicon",
+        "path": "assets/radiant/DA_MorellonomiconRadiant.png"
+      },
+      "DA_Mosher19_Emblem": {
+        "name": "Slayer Emblem",
+        "path": "assets/items/DA_Mosher19_Emblem.png"
+      },
+      "DA_NashorsTooth": {
+        "name": "Nashor's Tooth",
+        "path": "assets/items/DA_NashorsTooth.png"
+      },
+      "DA_NashorsToothRadiant": {
+        "name": "Radiant Nashor's Tooth",
+        "path": "assets/radiant/DA_NashorsToothRadiant.png"
+      },
+      "DA_Oceansong19_Emblem": {
+        "name": "Beach Pop Emblem",
+        "path": "assets/items/DA_Oceansong19_Emblem.png"
+      },
+      "DA_Pentakill19_Emblem": {
+        "name": "Pentakill Emblem",
+        "path": "assets/items/DA_Pentakill19_Emblem.png"
+      },
+      "DA_Pentakill19_PrismaticQuestItem": {
+        "name": "Pentakill Prismatic Quest",
+        "path": "assets/items/DA_Pentakill19_PrismaticQuestItem.png"
+      },
+      "DA_ProtectorsVow": {
+        "name": "Protector's Vow",
+        "path": "assets/items/DA_ProtectorsVow.png"
+      },
+      "DA_ProtectorsVowRadiant": {
+        "name": "Radiant Protector's Vow",
+        "path": "assets/radiant/DA_ProtectorsVowRadiant.png"
+      },
+      "DA_Quicksilver": {
+        "name": "Quicksilver",
+        "path": "assets/items/DA_Quicksilver.png"
+      },
+      "DA_QuicksilverRadiant": {
+        "name": "Radiant Quicksilver",
+        "path": "assets/radiant/DA_QuicksilverRadiant.png"
+      },
+      "DA_RabadonsDeathcap": {
+        "name": "Rabadon's Deathcap",
+        "path": "assets/items/DA_RabadonsDeathcap.png"
+      },
+      "DA_RabadonsDeathcap_Radiant": {
+        "name": "Radiant Rabadon's Deathcap",
+        "path": "assets/radiant/DA_RabadonsDeathcap_Radiant.png"
+      },
+      "DA_RadiantLuckyItemChest": {
+        "name": "Radiant Lucky Item Chest",
+        "path": "assets/radiant/DA_RadiantLuckyItemChest.png"
+      },
+      "DA_RanduinsOmen": {
+        "name": "Randuin's Omen",
+        "path": "assets/items/DA_RanduinsOmen.png"
+      },
+      "DA_RedBuff": {
+        "name": "Red Buff",
+        "path": "assets/items/DA_RedBuff.png"
+      },
+      "DA_RedBuffRadiant": {
+        "name": "Radiant Red Buff",
+        "path": "assets/radiant/DA_RedBuffRadiant.png"
+      },
+      "DA_Reforger": {
+        "name": "Reforger",
+        "path": "assets/items/DA_Reforger.png"
+      },
+      "DA_Renegade19_Emblem": {
+        "name": "Renegade Emblem",
+        "path": "assets/items/DA_Renegade19_Emblem.png"
+      },
+      "DA_ScissorSalvager": {
+        "name": "Salvager",
+        "path": "assets/items/DA_ScissorSalvager.png"
+      },
+      "DA_SpearOfShojin": {
+        "name": "Spear of Shojin",
+        "path": "assets/items/DA_SpearOfShojin.png"
+      },
+      "DA_SpearOfShojinRadiant": {
+        "name": "Radiant Spear of Shojin",
+        "path": "assets/radiant/DA_SpearOfShojinRadiant.png"
+      },
+      "DA_SpiritVisage": {
+        "name": "Spirit Visage",
+        "path": "assets/items/DA_SpiritVisage.png"
+      },
+      "DA_SpiritVisage_Radiant": {
+        "name": "Radiant Spirit Visage",
+        "path": "assets/radiant/DA_SpiritVisage_Radiant.png"
+      },
+      "DA_SteadfastHeart": {
+        "name": "Steadfast Heart",
+        "path": "assets/items/DA_SteadfastHeart.png"
+      },
+      "DA_SteadfastHeartRadiant": {
+        "name": "Radiant Steadfast Heart",
+        "path": "assets/radiant/DA_SteadfastHeartRadiant.png"
+      },
+      "DA_SteraksGage": {
+        "name": "Sterak's Gage",
+        "path": "assets/items/DA_SteraksGage.png"
+      },
+      "DA_SteraksGageRadiant": {
+        "name": "Radiant Sterak's Gage",
+        "path": "assets/radiant/DA_SteraksGageRadiant.png"
+      },
+      "DA_StrikersFlail": {
+        "name": "Striker's Flail",
+        "path": "assets/items/DA_StrikersFlail.png"
+      },
+      "DA_StrikersFlailRadiant": {
+        "name": "Radiant Striker's Flail",
+        "path": "assets/radiant/DA_StrikersFlailRadiant.png"
+      },
+      "DA_SunfireCape": {
+        "name": "Sunfire Cape",
+        "path": "assets/items/DA_SunfireCape.png"
+      },
+      "DA_SunfireCape_Radiant": {
+        "name": "Radiant Sunfire Cape",
+        "path": "assets/radiant/DA_SunfireCape_Radiant.png"
+      },
+      "DA_Swiftstriker19_Emblem": {
+        "name": "Swiftstriker Emblem",
+        "path": "assets/items/DA_Swiftstriker19_Emblem.png"
+      },
+      "DA_TacticiansCape": {
+        "name": "Tactician's Cape",
+        "path": "assets/items/DA_TacticiansCape.png"
+      },
+      "DA_TacticiansCrown": {
+        "name": "Tacticians Crown",
+        "path": "assets/items/DA_TacticiansCrown.png"
+      },
+      "DA_TacticiansShield": {
+        "name": "Tacticians Shield",
+        "path": "assets/items/DA_TacticiansShield.png"
+      },
+      "DA_ThiefsGloves": {
+        "name": "Thief's Gloves",
+        "path": "assets/items/DA_ThiefsGloves.png"
+      },
+      "DA_ThiefsGlovesRadiant": {
+        "name": "Radiant Thief's Gloves",
+        "path": "assets/radiant/DA_ThiefsGlovesRadiant.png"
+      },
+      "DA_TitansResolve": {
+        "name": "Titan's Resolve",
+        "path": "assets/items/DA_TitansResolve.png"
+      },
+      "DA_TitansResolve_Radiant": {
+        "name": "Radiant Titan's Resolve",
+        "path": "assets/radiant/DA_TitansResolve_Radiant.png"
+      },
+      "DA_TrueDamage19_Emblem": {
+        "name": "True Damage Emblem",
+        "path": "assets/items/DA_TrueDamage19_Emblem.png"
+      },
+      "DA_TrueDamage19_PrismaticQuestItem": {
+        "name": "True Damage Prismatic Quest",
+        "path": "assets/items/DA_TrueDamage19_PrismaticQuestItem.png"
+      },
+      "DA_Virtuosos19_Emblem": {
+        "name": "Classical Emblem",
+        "path": "assets/items/DA_Virtuosos19_Emblem.png"
+      },
+      "DA_VoidStaff": {
+        "name": "Void Staff",
+        "path": "assets/items/DA_VoidStaff.png"
+      },
+      "DA_VoidStaffRadiant": {
+        "name": "Radiant Void Staff",
+        "path": "assets/radiant/DA_VoidStaffRadiant.png"
+      },
+      "DA_WarmogsArmor": {
+        "name": "Warmog's Armor",
+        "path": "assets/items/DA_WarmogsArmor.png"
+      },
+      "DA_WarmogsArmorRadiant": {
+        "name": "Radiant Warmog's Armor",
+        "path": "assets/radiant/DA_WarmogsArmorRadiant.png"
+      },
+      "DA_ZekesHerald": {
+        "name": "Zeke's Herald",
+        "path": "assets/items/DA_ZekesHerald.png"
+      },
+      "DA_ZZRotPortal": {
+        "name": "Zz'Rot Portal",
+        "path": "assets/items/DA_ZZRotPortal.png"
+      },
+      "TFT_Consumable_ChampionDuplicator_I": {
+        "name": "Tiny Champion Duplicator",
+        "path": "assets/items/TFT_Consumable_ChampionDuplicator_I.png"
+      },
+      "TFT_Emblem_CHANGEME": {
+        "name": "Prodigy Emblem",
+        "path": "assets/items/TFT_Emblem_CHANGEME.png"
+      }
+    },
+    "tft-augments": {
+      "DA_18_FOURcing": {
+        "name": "FOURcing",
+        "path": "assets/augments/DA_18_FOURcing.png"
+      },
+      "DA_18_WeightTheWorth": {
+        "name": "Weight The Worth",
+        "path": "assets/augments/DA_18_WeightTheWorth.png"
+      },
+      "DA_19_AimHigh": {
+        "name": "Aim High",
+        "path": "assets/augments/DA_19_AimHigh.png"
+      },
+      "DA_19_ArcanistCirclet": {
+        "name": "Arcanist Circlet",
+        "path": "assets/augments/DA_19_ArcanistCirclet.png"
+      },
+      "DA_19_ArcanistCrown": {
+        "name": "Arcanist Crown",
+        "path": "assets/augments/DA_19_ArcanistCrown.png"
+      },
+      "DA_19_ChoreographerCirclet": {
+        "name": "Choreographer Circlet",
+        "path": "assets/augments/DA_19_ChoreographerCirclet.png"
+      },
+      "DA_19_ChoreographerCrown": {
+        "name": "Choreographer Crown",
+        "path": "assets/augments/DA_19_ChoreographerCrown.png"
+      },
+      "DA_19_DemonVisionCirclet": {
+        "name": "Rock Circlet",
+        "path": "assets/augments/DA_19_DemonVisionCirclet.png"
+      },
+      "DA_19_DemonVisionCrown": {
+        "name": "Rock Crown",
+        "path": "assets/augments/DA_19_DemonVisionCrown.png"
+      },
+      "DA_19_HeartsteelCirclet": {
+        "name": "Heartsteel Circlet",
+        "path": "assets/augments/DA_19_HeartsteelCirclet.png"
+      },
+      "DA_19_HeartsteelCrown": {
+        "name": "Heartsteel Crown",
+        "path": "assets/augments/DA_19_HeartsteelCrown.png"
+      },
+      "DA_19_HeartsteelPrismaticTour": {
+        "name": "Heartsteel Prismatic Tour",
+        "path": "assets/augments/DA_19_HeartsteelPrismaticTour.png"
+      },
+      "DA_19_HeartsteelPrismaticTourPlus": {
+        "name": "Heartsteel Prismatic Tour+",
+        "path": "assets/augments/DA_19_HeartsteelPrismaticTourPlus.png"
+      },
+      "DA_19_HitmakerCirclet": {
+        "name": "Hitmaker Circlet",
+        "path": "assets/augments/DA_19_HitmakerCirclet.png"
+      },
+      "DA_19_HitmakerCrown": {
+        "name": "Hitmaker Crown",
+        "path": "assets/augments/DA_19_HitmakerCrown.png"
+      },
+      "DA_19_IllBeatsCirclet": {
+        "name": "Illbeats Circlet",
+        "path": "assets/augments/DA_19_IllBeatsCirclet.png"
+      },
+      "DA_19_IllBeatsCrown": {
+        "name": "Illbeats Crown",
+        "path": "assets/augments/DA_19_IllBeatsCrown.png"
+      },
+      "DA_19_IonicSparkCirclet": {
+        "name": "Ionic Spark Circlet",
+        "path": "assets/augments/DA_19_IonicSparkCirclet.png"
+      },
+      "DA_19_IonicSparkCrown": {
+        "name": "Ionic Spark Crown",
+        "path": "assets/augments/DA_19_IonicSparkCrown.png"
+      },
+      "DA_19_IonicSparkPrismaticTour": {
+        "name": "Ionic Spark Prismatic Tour",
+        "path": "assets/augments/DA_19_IonicSparkPrismaticTour.png"
+      },
+      "DA_19_IonicSparkPrismaticTourPlus": {
+        "name": "Ionic Spark Prismatic Tour+",
+        "path": "assets/augments/DA_19_IonicSparkPrismaticTourPlus.png"
+      },
+      "DA_19_JazzCirclet": {
+        "name": "Jazz Circlet",
+        "path": "assets/augments/DA_19_JazzCirclet.png"
+      },
+      "DA_19_JazzCrown": {
+        "name": "Jazz Crown",
+        "path": "assets/augments/DA_19_JazzCrown.png"
+      },
+      "DA_19_KDACirclet": {
+        "name": "K/DA Circlet",
+        "path": "assets/augments/DA_19_KDACirclet.png"
+      },
+      "DA_19_KDACrown": {
+        "name": "K/DA Crown",
+        "path": "assets/augments/DA_19_KDACrown.png"
+      },
+      "DA_19_KDAPrismaticTour": {
+        "name": "K/DA Prismatic Tour",
+        "path": "assets/augments/DA_19_KDAPrismaticTour.png"
+      },
+      "DA_19_KDAPrismaticTourPlus": {
+        "name": "K/DA Prismatic Tour+",
+        "path": "assets/augments/DA_19_KDAPrismaticTourPlus.png"
+      },
+      "DA_19_MosherCirclet": {
+        "name": "Slayer Circlet",
+        "path": "assets/augments/DA_19_MosherCirclet.png"
+      },
+      "DA_19_MosherCrown": {
+        "name": "Slayer Crown",
+        "path": "assets/augments/DA_19_MosherCrown.png"
+      },
+      "DA_19_OceanSongCirclet": {
+        "name": "Beach Pop Circlet",
+        "path": "assets/augments/DA_19_OceanSongCirclet.png"
+      },
+      "DA_19_OceanSongCrown": {
+        "name": "Beach Pop Crown",
+        "path": "assets/augments/DA_19_OceanSongCrown.png"
+      },
+      "DA_19_PentakillCirclet": {
+        "name": "Pentakill Circlet",
+        "path": "assets/augments/DA_19_PentakillCirclet.png"
+      },
+      "DA_19_PentakillCrown": {
+        "name": "Pentakill Crown",
+        "path": "assets/augments/DA_19_PentakillCrown.png"
+      },
+      "DA_19_PentakillPrismaticTour": {
+        "name": "Pentakill Prismatic Tour",
+        "path": "assets/augments/DA_19_PentakillPrismaticTour.png"
+      },
+      "DA_19_PentakillPrismaticTourPlus": {
+        "name": "Pentakill Prismatic Tour+",
+        "path": "assets/augments/DA_19_PentakillPrismaticTourPlus.png"
+      },
+      "DA_19_PyramidScheme": {
+        "name": "Pyramid Scheme",
+        "path": "assets/augments/DA_19_PyramidScheme.png"
+      },
+      "DA_19_RareCollection": {
+        "name": "Rare Collection",
+        "path": "assets/augments/DA_19_RareCollection.png"
+      },
+      "DA_19_RenegadeCirclet": {
+        "name": "Renegade Circlet",
+        "path": "assets/augments/DA_19_RenegadeCirclet.png"
+      },
+      "DA_19_RenegadeCrown": {
+        "name": "Renegade Crown",
+        "path": "assets/augments/DA_19_RenegadeCrown.png"
+      },
+      "DA_19_SwiftstrikerCirclet": {
+        "name": "Swiftstriker Circlet",
+        "path": "assets/augments/DA_19_SwiftstrikerCirclet.png"
+      },
+      "DA_19_SwiftstrikerCrown": {
+        "name": "Swiftstriker Crown",
+        "path": "assets/augments/DA_19_SwiftstrikerCrown.png"
+      },
+      "DA_19_TrueDamageCirclet": {
+        "name": "True Damage Circlet",
+        "path": "assets/augments/DA_19_TrueDamageCirclet.png"
+      },
+      "DA_19_TrueDamageCrown": {
+        "name": "True Damage Crown",
+        "path": "assets/augments/DA_19_TrueDamageCrown.png"
+      },
+      "DA_19_TrueDamagePrismaticTour": {
+        "name": "True Damage Prismatic Tour",
+        "path": "assets/augments/DA_19_TrueDamagePrismaticTour.png"
+      },
+      "DA_19_VirtuososCirclet": {
+        "name": "Classical Circlet",
+        "path": "assets/augments/DA_19_VirtuososCirclet.png"
+      },
+      "DA_19_VirtuososCrown": {
+        "name": "Classical Crown",
+        "path": "assets/augments/DA_19_VirtuososCrown.png"
+      },
+      "DA_AdvancedLoan": {
+        "name": "Advanced Loan",
+        "path": "assets/augments/DA_AdvancedLoan.png"
+      },
+      "DA_AdvancedLoanPlus": {
+        "name": "Advanced Loan+",
+        "path": "assets/augments/DA_AdvancedLoanPlus.png"
+      },
+      "DA_AllThatShimmers": {
+        "name": "All That Shimmers",
+        "path": "assets/augments/DA_AllThatShimmers.png"
+      },
+      "DA_AllThatShimmers+": {
+        "name": "All That Shimmers+",
+        "path": "assets/augments/DA_AllThatShimmers+.png"
+      },
+      "DA_Annie19_HeroAugment": {
+        "name": "Tibbers! I Can't See the Stage",
+        "path": "assets/augments/DA_Annie19_HeroAugment.png"
+      },
+      "DA_ArcaneViktory": {
+        "name": "Arcane Viktor-y",
+        "path": "assets/augments/DA_ArcaneViktory.png"
+      },
+      "DA_ArmedAndGenerous": {
+        "name": "Armed and Generous",
+        "path": "assets/augments/DA_ArmedAndGenerous.png"
+      },
+      "DA_ArmorStand": {
+        "name": "Armor Stand",
+        "path": "assets/augments/DA_ArmorStand.png"
+      },
+      "DA_Ascension": {
+        "name": "Ascension",
+        "path": "assets/augments/DA_Ascension.png"
+      },
+      "DA_Augment19_Heartsteel_BigSolo": {
+        "name": "Big Solo",
+        "path": "assets/augments/DA_Augment19_Heartsteel_BigSolo.png"
+      },
+      "DA_Augment19_Heartsteel_SmallSquad": {
+        "name": "Small Squad",
+        "path": "assets/augments/DA_Augment19_Heartsteel_SmallSquad.png"
+      },
+      "DA_Augment19_Manager_ManagementTrack": {
+        "name": "Management Track",
+        "path": "assets/augments/DA_Augment19_Manager_ManagementTrack.png"
+      },
+      "DA_Augment19_Manager_ManagementTrackPlus": {
+        "name": "Management Track+",
+        "path": "assets/augments/DA_Augment19_Manager_ManagementTrackPlus.png"
+      },
+      "DA_Augment19_Manager_StakeholderMeeting": {
+        "name": "Stakeholder Management",
+        "path": "assets/augments/DA_Augment19_Manager_StakeholderMeeting.png"
+      },
+      "DA_Augment19_Manager_StakeholderMeetingLate": {
+        "name": "Stakeholder Management+",
+        "path": "assets/augments/DA_Augment19_Manager_StakeholderMeetingLate.png"
+      },
+      "DA_AugmentedPower": {
+        "name": "Augmented Power",
+        "path": "assets/augments/DA_AugmentedPower.png"
+      },
+      "DA_BacklineBlueprint": {
+        "name": "Backline Blueprint",
+        "path": "assets/augments/DA_BacklineBlueprint.png"
+      },
+      "DA_BackupBows": {
+        "name": "Backup Bows",
+        "path": "assets/augments/DA_BackupBows.png"
+      },
+      "DA_BandOfThieves": {
+        "name": "Band of Thieves",
+        "path": "assets/augments/DA_BandOfThieves.png"
+      },
+      "DA_BandOfThievesII": {
+        "name": "Band of Thieves II",
+        "path": "assets/augments/DA_BandOfThievesII.png"
+      },
+      "DA_BandOfThievesIIPlus": {
+        "name": "Band of Thieves II+",
+        "path": "assets/augments/DA_BandOfThievesIIPlus.png"
+      },
+      "DA_BandOfThievesIIPlusPlus": {
+        "name": "Band of Thieves II++",
+        "path": "assets/augments/DA_BandOfThievesIIPlusPlus.png"
+      },
+      "DA_BaronsLair": {
+        "name": "Baron's Lair",
+        "path": "assets/augments/DA_BaronsLair.png"
+      },
+      "DA_BattleOfTheBands": {
+        "name": "Battle of the Bands",
+        "path": "assets/augments/DA_BattleOfTheBands.png"
+      },
+      "DA_BeltOverflow": {
+        "name": "Belt Overflow",
+        "path": "assets/augments/DA_BeltOverflow.png"
+      },
+      "DA_BeltSmith1": {
+        "name": "Beltsmith",
+        "path": "assets/augments/DA_BeltSmith1.png"
+      },
+      "DA_BeltSmith2": {
+        "name": "Beltsmith II",
+        "path": "assets/augments/DA_BeltSmith2.png"
+      },
+      "DA_BigGrabBag": {
+        "name": "Big Grab Bag",
+        "path": "assets/augments/DA_BigGrabBag.png"
+      },
+      "DA_BirthdayPresent": {
+        "name": "Birthday Present",
+        "path": "assets/augments/DA_BirthdayPresent.png"
+      },
+      "DA_BirthdayReunion": {
+        "name": "Birthday Reunion",
+        "path": "assets/augments/DA_BirthdayReunion.png"
+      },
+      "DA_BodyguardTraining": {
+        "name": "Bodyguard Training",
+        "path": "assets/augments/DA_BodyguardTraining.png"
+      },
+      "DA_BonusGift": {
+        "name": "Bonus Gifts",
+        "path": "assets/augments/DA_BonusGift.png"
+      },
+      "DA_BonusGiftPlus": {
+        "name": "Bonus Gifts+",
+        "path": "assets/augments/DA_BonusGiftPlus.png"
+      },
+      "DA_BoosterBox": {
+        "name": "Booster Box",
+        "path": "assets/augments/DA_BoosterBox.png"
+      },
+      "DA_BoosterPack": {
+        "name": "Booster Pack",
+        "path": "assets/augments/DA_BoosterPack.png"
+      },
+      "DA_BoosterPackPlus": {
+        "name": "Booster Pack+",
+        "path": "assets/augments/DA_BoosterPackPlus.png"
+      },
+      "DA_BoosterPackPlusPlus": {
+        "name": "Booster Pack++",
+        "path": "assets/augments/DA_BoosterPackPlusPlus.png"
+      },
+      "DA_BoxingLessons": {
+        "name": "Boxing Lessons",
+        "path": "assets/augments/DA_BoxingLessons.png"
+      },
+      "DA_BranchingOut": {
+        "name": "Branching Out",
+        "path": "assets/augments/DA_BranchingOut.png"
+      },
+      "DA_BranchingOutPlus": {
+        "name": "Branching Out+",
+        "path": "assets/augments/DA_BranchingOutPlus.png"
+      },
+      "DA_BuildABud": {
+        "name": "Build A Bud",
+        "path": "assets/augments/DA_BuildABud.png"
+      },
+      "DA_BundleOShrooms": {
+        "name": "Bundle o' Shrooms II",
+        "path": "assets/augments/DA_BundleOShrooms.png"
+      },
+      "DA_BuriedTreasuresIII": {
+        "name": "Buried Treasures III",
+        "path": "assets/augments/DA_BuriedTreasuresIII.png"
+      },
+      "DA_CalculatedLoss": {
+        "name": "Calculated Loss",
+        "path": "assets/augments/DA_CalculatedLoss.png"
+      },
+      "DA_CalledShot": {
+        "name": "Called Shot",
+        "path": "assets/augments/DA_CalledShot.png"
+      },
+      "DA_CallToChaos": {
+        "name": "Call To Chaos",
+        "path": "assets/augments/DA_CallToChaos.png"
+      },
+      "DA_CapitalGainsI": {
+        "name": "Capital Gains",
+        "path": "assets/augments/DA_CapitalGainsI.png"
+      },
+      "DA_CapitalGainsII": {
+        "name": "Capital Gains II",
+        "path": "assets/augments/DA_CapitalGainsII.png"
+      },
+      "DA_CaretakersAlly": {
+        "name": "Caretaker's Ally",
+        "path": "assets/augments/DA_CaretakersAlly.png"
+      },
+      "DA_CaretakersFavor": {
+        "name": "Caretaker's Favor",
+        "path": "assets/augments/DA_CaretakersFavor.png"
+      },
+      "DA_CarveAPath": {
+        "name": "Carve a Path",
+        "path": "assets/augments/DA_CarveAPath.png"
+      },
+      "DA_CasterApprentice": {
+        "name": "Caster Apprentice",
+        "path": "assets/augments/DA_CasterApprentice.png"
+      },
+      "DA_CelestialBlessingI": {
+        "name": "Celestial Blessing",
+        "path": "assets/augments/DA_CelestialBlessingI.png"
+      },
+      "DA_CelestialBlessingII": {
+        "name": "Celestial Blessing II",
+        "path": "assets/augments/DA_CelestialBlessingII.png"
+      },
+      "DA_CelestialBlessingIII": {
+        "name": "Celestial Blessing III",
+        "path": "assets/augments/DA_CelestialBlessingIII.png"
+      },
+      "DA_ChaliceOfPowerAugment": {
+        "name": "Chalice of Power",
+        "path": "assets/augments/DA_ChaliceOfPowerAugment.png"
+      },
+      "DA_ChampDelivery": {
+        "name": "Champ Delivery",
+        "path": "assets/augments/DA_ChampDelivery.png"
+      },
+      "DA_ChampDeliveryPlus": {
+        "name": "Champ Delivery+",
+        "path": "assets/augments/DA_ChampDeliveryPlus.png"
+      },
+      "DA_ChampDeliveryPlusPlus": {
+        "name": "Champ Delivery++",
+        "path": "assets/augments/DA_ChampDeliveryPlusPlus.png"
+      },
+      "DA_ChampionAirdrop": {
+        "name": "Champion Airdrop",
+        "path": "assets/augments/DA_ChampionAirdrop.png"
+      },
+      "DA_CheatCode": {
+        "name": "Cheat Code",
+        "path": "assets/augments/DA_CheatCode.png"
+      },
+      "DA_CheatCodeGold": {
+        "name": "Cheat Code II",
+        "path": "assets/augments/DA_CheatCodeGold.png"
+      },
+      "DA_CheatCodePrismatic": {
+        "name": "Cheat Code III",
+        "path": "assets/augments/DA_CheatCodePrismatic.png"
+      },
+      "DA_Choreographer19_DanceParty": {
+        "name": "Dance Party",
+        "path": "assets/augments/DA_Choreographer19_DanceParty.png"
+      },
+      "DA_Classical19_CombatAugment": {
+        "name": "Immortalized in Theater",
+        "path": "assets/augments/DA_Classical19_CombatAugment.png"
+      },
+      "DA_ClearMind": {
+        "name": "Clear Mind",
+        "path": "assets/augments/DA_ClearMind.png"
+      },
+      "DA_Cloning": {
+        "name": "Cloning",
+        "path": "assets/augments/DA_Cloning.png"
+      },
+      "DA_ClutteredMind": {
+        "name": "Cluttered Mind",
+        "path": "assets/augments/DA_ClutteredMind.png"
+      },
+      "DA_CognitiveOverload": {
+        "name": "Cognitive Overload",
+        "path": "assets/augments/DA_CognitiveOverload.png"
+      },
+      "DA_ComebackStory": {
+        "name": "Comeback Story",
+        "path": "assets/augments/DA_ComebackStory.png"
+      },
+      "DA_CommerceCore": {
+        "name": "Commerce Core",
+        "path": "assets/augments/DA_CommerceCore.png"
+      },
+      "DA_ComponentQuest": {
+        "name": "Component Quest",
+        "path": "assets/augments/DA_ComponentQuest.png"
+      },
+      "DA_ConstructACompanion": {
+        "name": "Construct a Companion",
+        "path": "assets/augments/DA_ConstructACompanion.png"
+      },
+      "DA_CookingPot": {
+        "name": "Cooking Pot",
+        "path": "assets/augments/DA_CookingPot.png"
+      },
+      "DA_Corrosion": {
+        "name": "Corrosion",
+        "path": "assets/augments/DA_Corrosion.png"
+      },
+      "DA_CraftedCrafting": {
+        "name": "Crafted Crafting",
+        "path": "assets/augments/DA_CraftedCrafting.png"
+      },
+      "DA_CritQuintessence": {
+        "name": "Crit Rune+",
+        "path": "assets/augments/DA_CritQuintessence.png"
+      },
+      "DA_CryMeARiver": {
+        "name": "Cry Me A River",
+        "path": "assets/augments/DA_CryMeARiver.png"
+      },
+      "DA_CursedCrown": {
+        "name": "Cursed Crown",
+        "path": "assets/augments/DA_CursedCrown.png"
+      },
+      "DA_CyberneticImplants_Gold": {
+        "name": "Cybernetic Implants",
+        "path": "assets/augments/DA_CyberneticImplants_Gold.png"
+      },
+      "DA_CyberneticUplink_Gold": {
+        "name": "Cybernetic Uplink",
+        "path": "assets/augments/DA_CyberneticUplink_Gold.png"
+      },
+      "DA_DangerousDuet": {
+        "name": "Strange Duet",
+        "path": "assets/augments/DA_DangerousDuet.png"
+      },
+      "DA_DangerousDuetII": {
+        "name": "Strange Duet II",
+        "path": "assets/augments/DA_DangerousDuetII.png"
+      },
+      "DA_DangerousDuetIII": {
+        "name": "Strange Duet III",
+        "path": "assets/augments/DA_DangerousDuetIII.png"
+      },
+      "DA_DeadlierBlades": {
+        "name": "Deadlier Blades",
+        "path": "assets/augments/DA_DeadlierBlades.png"
+      },
+      "DA_DeadlierCaps": {
+        "name": "Deadlier Caps",
+        "path": "assets/augments/DA_DeadlierCaps.png"
+      },
+      "DA_DemonVision19_Deathbringer": {
+        "name": "Deathbringer",
+        "path": "assets/augments/DA_DemonVision19_Deathbringer.png"
+      },
+      "DA_DemonVision19_RockAllNite": {
+        "name": "Rock All Nite",
+        "path": "assets/augments/DA_DemonVision19_RockAllNite.png"
+      },
+      "DA_DoubleTrouble": {
+        "name": "Double Trouble",
+        "path": "assets/augments/DA_DoubleTrouble.png"
+      },
+      "DA_Dummify": {
+        "name": "Dummify",
+        "path": "assets/augments/DA_Dummify.png"
+      },
+      "DA_DuoQueue": {
+        "name": "Duo Queue",
+        "path": "assets/augments/DA_DuoQueue.png"
+      },
+      "DA_DuplicatorDeal": {
+        "name": "Duplicator Deal",
+        "path": "assets/augments/DA_DuplicatorDeal.png"
+      },
+      "DA_EarlyLearnings": {
+        "name": "Early Learnings",
+        "path": "assets/augments/DA_EarlyLearnings.png"
+      },
+      "DA_ElectrochargeI": {
+        "name": "Electrocharge",
+        "path": "assets/augments/DA_ElectrochargeI.png"
+      },
+      "DA_ElectrochargeII": {
+        "name": "Electrocharge II",
+        "path": "assets/augments/DA_ElectrochargeII.png"
+      },
+      "DA_Elise19_HeroAugment": {
+        "name": "Bite Marks",
+        "path": "assets/augments/DA_Elise19_HeroAugment.png"
+      },
+      "DA_EpicRolldown": {
+        "name": "Epic Rolldown",
+        "path": "assets/augments/DA_EpicRolldown.png"
+      },
+      "DA_Epoch": {
+        "name": "Epoch",
+        "path": "assets/augments/DA_Epoch.png"
+      },
+      "DA_EpochPlus": {
+        "name": "Epoch+",
+        "path": "assets/augments/DA_EpochPlus.png"
+      },
+      "DA_ExclusiveCustomization": {
+        "name": "Exclusive Customization",
+        "path": "assets/augments/DA_ExclusiveCustomization.png"
+      },
+      "DA_ExpectedUnexpectedness": {
+        "name": "Expected Unexpectedness",
+        "path": "assets/augments/DA_ExpectedUnexpectedness.png"
+      },
+      "DA_Expedition": {
+        "name": "Expedition",
+        "path": "assets/augments/DA_Expedition.png"
+      },
+      "DA_ExtraBuckles": {
+        "name": "Extra Buckles",
+        "path": "assets/augments/DA_ExtraBuckles.png"
+      },
+      "DA_FeelingLucky": {
+        "name": "Feeling Lucky+",
+        "path": "assets/augments/DA_FeelingLucky.png"
+      },
+      "DA_FighterApprentice": {
+        "name": "Fighter Apprentice",
+        "path": "assets/augments/DA_FighterApprentice.png"
+      },
+      "DA_FighterFlight": {
+        "name": "Fighter Flight",
+        "path": "assets/augments/DA_FighterFlight.png"
+      },
+      "DA_FighterFlightII": {
+        "name": "Fighter Flight II",
+        "path": "assets/augments/DA_FighterFlightII.png"
+      },
+      "DA_FindYourCenter": {
+        "name": "Find Your Center",
+        "path": "assets/augments/DA_FindYourCenter.png"
+      },
+      "DA_Flexible": {
+        "name": "Flexible",
+        "path": "assets/augments/DA_Flexible.png"
+      },
+      "DA_FlowingTears": {
+        "name": "Flowing Tears",
+        "path": "assets/augments/DA_FlowingTears.png"
+      },
+      "DA_FocusedFire": {
+        "name": "Focused Fire",
+        "path": "assets/augments/DA_FocusedFire.png"
+      },
+      "DA_ForgeAFriend": {
+        "name": "Forge A Friend",
+        "path": "assets/augments/DA_ForgeAFriend.png"
+      },
+      "DA_ForgedInStrength": {
+        "name": "Forged In Strength",
+        "path": "assets/augments/DA_ForgedInStrength.png"
+      },
+      "DA_FourFourTime": {
+        "name": "4/4 Time",
+        "path": "assets/augments/DA_FourFourTime.png"
+      },
+      "DA_FrontlineFoundation": {
+        "name": "Frontline Foundation",
+        "path": "assets/augments/DA_FrontlineFoundation.png"
+      },
+      "DA_FutureFocused": {
+        "name": "Future Focused",
+        "path": "assets/augments/DA_FutureFocused.png"
+      },
+      "DA_GainGold": {
+        "name": "Knowledge Download II",
+        "path": "assets/augments/DA_GainGold.png"
+      },
+      "DA_GiantAndMighty": {
+        "name": "Giant and Mighty",
+        "path": "assets/augments/DA_GiantAndMighty.png"
+      },
+      "DA_GildedSteel": {
+        "name": "Gilded Steel",
+        "path": "assets/augments/DA_GildedSteel.png"
+      },
+      "DA_GlassCannon_Gold": {
+        "name": "Glass Cannon II",
+        "path": "assets/augments/DA_GlassCannon_Gold.png"
+      },
+      "DA_GlassCannon_Silver": {
+        "name": "Glass Cannon",
+        "path": "assets/augments/DA_GlassCannon_Silver.png"
+      },
+      "DA_Glitterbomb19_RerollExe": {
+        "name": "reroll.exe",
+        "path": "assets/augments/DA_Glitterbomb19_RerollExe.png"
+      },
+      "DA_GoldDestiny": {
+        "name": "Gold Destiny",
+        "path": "assets/augments/DA_GoldDestiny.png"
+      },
+      "DA_GoldDestinyPlus": {
+        "name": "Gold Destiny+",
+        "path": "assets/augments/DA_GoldDestinyPlus.png"
+      },
+      "DA_GoldenEgg": {
+        "name": "The Golden Egg",
+        "path": "assets/augments/DA_GoldenEgg.png"
+      },
+      "DA_GoldenGamble": {
+        "name": "Golden Gamble",
+        "path": "assets/augments/DA_GoldenGamble.png"
+      },
+      "DA_GoldenGamblePlus": {
+        "name": "Golden Gamble+",
+        "path": "assets/augments/DA_GoldenGamblePlus.png"
+      },
+      "DA_GoldenGamblePlusPlus": {
+        "name": "Golden Gamble++",
+        "path": "assets/augments/DA_GoldenGamblePlusPlus.png"
+      },
+      "DA_GoodForSomethingI": {
+        "name": "Good For Something",
+        "path": "assets/augments/DA_GoodForSomethingI.png"
+      },
+      "DA_GoodFOURtune": {
+        "name": "Good FOURtune",
+        "path": "assets/augments/DA_GoodFOURtune.png"
+      },
+      "DA_GroupHugI": {
+        "name": "Group Hug",
+        "path": "assets/augments/DA_GroupHugI.png"
+      },
+      "DA_GroupHugII": {
+        "name": "Group Hug II",
+        "path": "assets/augments/DA_GroupHugII.png"
+      },
+      "DA_HardBargain": {
+        "name": "Hard Bargain",
+        "path": "assets/augments/DA_HardBargain.png"
+      },
+      "DA_HealingOrbsI": {
+        "name": "Healing Orbs",
+        "path": "assets/augments/DA_HealingOrbsI.png"
+      },
+      "DA_HealingOrbsII": {
+        "name": "Healing Orbs II",
+        "path": "assets/augments/DA_HealingOrbsII.png"
+      },
+      "DA_HeartOfSteel": {
+        "name": "Heart of Steel",
+        "path": "assets/augments/DA_HeartOfSteel.png"
+      },
+      "DA_Heavenscale19_TheImmortalJourney": {
+        "name": "The Immortal Journey",
+        "path": "assets/augments/DA_Heavenscale19_TheImmortalJourney.png"
+      },
+      "DA_HedgeFund": {
+        "name": "Hedge Fund",
+        "path": "assets/augments/DA_HedgeFund.png"
+      },
+      "DA_HeroicGrabBag": {
+        "name": "Heroic Grab Bag",
+        "path": "assets/augments/DA_HeroicGrabBag.png"
+      },
+      "DA_HeroicGrabBagPlus": {
+        "name": "Heroic Grab Bag+",
+        "path": "assets/augments/DA_HeroicGrabBagPlus.png"
+      },
+      "DA_HeroicGrabBagPlusPlus": {
+        "name": "Heroic Grab Bag++",
+        "path": "assets/augments/DA_HeroicGrabBagPlusPlus.png"
+      },
+      "DA_HoldTheLine": {
+        "name": "Hold the Line",
+        "path": "assets/augments/DA_HoldTheLine.png"
+      },
+      "DA_Hustler": {
+        "name": "Hustler",
+        "path": "assets/augments/DA_Hustler.png"
+      },
+      "DA_InfinityProtection": {
+        "name": "Infinity Protection",
+        "path": "assets/augments/DA_InfinityProtection.png"
+      },
+      "DA_InvestedPlus": {
+        "name": "Invested+",
+        "path": "assets/augments/DA_InvestedPlus.png"
+      },
+      "DA_InvestedPlusPlus": {
+        "name": "Invested++",
+        "path": "assets/augments/DA_InvestedPlusPlus.png"
+      },
+      "DA_InvestmentStrategy": {
+        "name": "Investment Strategy II",
+        "path": "assets/augments/DA_InvestmentStrategy.png"
+      },
+      "DA_InvestmentStrategyI": {
+        "name": "Investment Strategy",
+        "path": "assets/augments/DA_InvestmentStrategyI.png"
+      },
+      "DA_IonicSpark19_ForeverBurningBrighter": {
+        "name": "Forever Burning Brighter",
+        "path": "assets/augments/DA_IonicSpark19_ForeverBurningBrighter.png"
+      },
+      "DA_IonicSpark19_LightUpTheSky": {
+        "name": "Light up the Sky",
+        "path": "assets/augments/DA_IonicSpark19_LightUpTheSky.png"
+      },
+      "DA_IonicSpark19_OurHeartsAligned": {
+        "name": "Our Hearts Aligned",
+        "path": "assets/augments/DA_IonicSpark19_OurHeartsAligned.png"
+      },
+      "DA_IronAssets": {
+        "name": "Iron Assets",
+        "path": "assets/augments/DA_IronAssets.png"
+      },
+      "DA_ItemGrabBag": {
+        "name": "Item Grab Bag",
+        "path": "assets/augments/DA_ItemGrabBag.png"
+      },
+      "DA_ItsMeBaby": {
+        "name": "It's Me, Baby",
+        "path": "assets/augments/DA_ItsMeBaby.png"
+      },
+      "DA_Jazz19_DigOnThis": {
+        "name": "Dig on This",
+        "path": "assets/augments/DA_Jazz19_DigOnThis.png"
+      },
+      "DA_JeweledLotus_I": {
+        "name": "Jeweled Lotus",
+        "path": "assets/augments/DA_JeweledLotus_I.png"
+      },
+      "DA_JeweledLotus_II": {
+        "name": "Jeweled Lotus II",
+        "path": "assets/augments/DA_JeweledLotus_II.png"
+      },
+      "DA_KDA19_RunningWild": {
+        "name": "Running Wild",
+        "path": "assets/augments/DA_KDA19_RunningWild.png"
+      },
+      "DA_KDA19_StarPower": {
+        "name": "Star Power",
+        "path": "assets/augments/DA_KDA19_StarPower.png"
+      },
+      "DA_Kennen19_HeroAugment": {
+        "name": "He's Electric",
+        "path": "assets/augments/DA_Kennen19_HeroAugment.png"
+      },
+      "DA_KickStart": {
+        "name": "Kick Start",
+        "path": "assets/augments/DA_KickStart.png"
+      },
+      "DA_Kingslayer": {
+        "name": "Kingslayer",
+        "path": "assets/augments/DA_Kingslayer.png"
+      },
+      "DA_KnowledgeDownload": {
+        "name": "Knowledge Download",
+        "path": "assets/augments/DA_KnowledgeDownload.png"
+      },
+      "DA_LateGameScaling": {
+        "name": "Late Game Scaling",
+        "path": "assets/augments/DA_LateGameScaling.png"
+      },
+      "DA_LateGameSpecialist": {
+        "name": "Late Game Specialist",
+        "path": "assets/augments/DA_LateGameSpecialist.png"
+      },
+      "DA_LatentForge": {
+        "name": "Latent Forge",
+        "path": "assets/augments/DA_LatentForge.png"
+      },
+      "DA_LegionOfThrees": {
+        "name": "Legion Of Threes",
+        "path": "assets/augments/DA_LegionOfThrees.png"
+      },
+      "DA_LevelUp": {
+        "name": "Level Up!",
+        "path": "assets/augments/DA_LevelUp.png"
+      },
+      "DA_Lillia19_HeroAugment": {
+        "name": "Dancin' n' Prancin'",
+        "path": "assets/augments/DA_Lillia19_HeroAugment.png"
+      },
+      "DA_LivingForge": {
+        "name": "Living Forge",
+        "path": "assets/augments/DA_LivingForge.png"
+      },
+      "DA_LuckyGloves": {
+        "name": "Lucky Gloves",
+        "path": "assets/augments/DA_LuckyGloves.png"
+      },
+      "DA_LuckyGlovesPlus": {
+        "name": "Lucky Gloves+",
+        "path": "assets/augments/DA_LuckyGlovesPlus.png"
+      },
+      "DA_LuxurySubscription": {
+        "name": "Luxury Subscription",
+        "path": "assets/augments/DA_LuxurySubscription.png"
+      },
+      "DA_MadScience": {
+        "name": "Mad Science",
+        "path": "assets/augments/DA_MadScience.png"
+      },
+      "DA_MagicRoll": {
+        "name": "Magic Roll",
+        "path": "assets/augments/DA_MagicRoll.png"
+      },
+      "DA_MakeshiftArmorI": {
+        "name": "Makeshift Armor",
+        "path": "assets/augments/DA_MakeshiftArmorI.png"
+      },
+      "DA_MakeshiftArmorII": {
+        "name": "Makeshift Armor II",
+        "path": "assets/augments/DA_MakeshiftArmorII.png"
+      },
+      "DA_MarksmanApprentice": {
+        "name": "Marksman Apprentice",
+        "path": "assets/augments/DA_MarksmanApprentice.png"
+      },
+      "DA_MaxBuild": {
+        "name": "Max Build",
+        "path": "assets/augments/DA_MaxBuild.png"
+      },
+      "DA_Min_Max": {
+        "name": "Min-Max",
+        "path": "assets/augments/DA_Min_Max.png"
+      },
+      "DA_MissedConnections": {
+        "name": "Missed Connections",
+        "path": "assets/augments/DA_MissedConnections.png"
+      },
+      "DA_MoneyHungry_NotBroken": {
+        "name": "Money Hungry",
+        "path": "assets/augments/DA_MoneyHungry_NotBroken.png"
+      },
+      "DA_MoneyHungryPlus": {
+        "name": "Money Hungry+",
+        "path": "assets/augments/DA_MoneyHungryPlus.png"
+      },
+      "DA_MoneyMonsoon": {
+        "name": "Money Monsoon",
+        "path": "assets/augments/DA_MoneyMonsoon.png"
+      },
+      "DA_NestingAnvils": {
+        "name": "Nesting Anvils",
+        "path": "assets/augments/DA_NestingAnvils.png"
+      },
+      "DA_NestingAnvilsPlus": {
+        "name": "Nesting Anvils+",
+        "path": "assets/augments/DA_NestingAnvilsPlus.png"
+      },
+      "DA_NoScoutNoPivot": {
+        "name": "NO SCOUT NO PIVOT",
+        "path": "assets/augments/DA_NoScoutNoPivot.png"
+      },
+      "DA_Oceansong19_EconAugment": {
+        "name": "Unearthed Treasure",
+        "path": "assets/augments/DA_Oceansong19_EconAugment.png"
+      },
+      "DA_Olaf19_HeroAugment": {
+        "name": "Axe Crescendo",
+        "path": "assets/augments/DA_Olaf19_HeroAugment.png"
+      },
+      "DA_Omelas": {
+        "name": "Sacrificial Dummy",
+        "path": "assets/augments/DA_Omelas.png"
+      },
+      "DA_OneBuffTwoBuff": {
+        "name": "One Buff Two Buff",
+        "path": "assets/augments/DA_OneBuffTwoBuff.png"
+      },
+      "DA_OneTwoFive": {
+        "name": "One, Two, Five!",
+        "path": "assets/augments/DA_OneTwoFive.png"
+      },
+      "DA_OneTwosThree": {
+        "name": "One Twos Three",
+        "path": "assets/augments/DA_OneTwosThree.png"
+      },
+      "DA_PandorasBench": {
+        "name": "Pandora's Bench",
+        "path": "assets/augments/DA_PandorasBench.png"
+      },
+      "DA_PandorasBox": {
+        "name": "Pandora's Box",
+        "path": "assets/augments/DA_PandorasBox.png"
+      },
+      "DA_PandorasItemsI": {
+        "name": "Pandora's Items",
+        "path": "assets/augments/DA_PandorasItemsI.png"
+      },
+      "DA_PandorasItemsIII": {
+        "name": "Pandora's Items III",
+        "path": "assets/augments/DA_PandorasItemsIII.png"
+      },
+      "DA_PandorasItemsIIMinus": {
+        "name": "Pandora's Items II",
+        "path": "assets/augments/DA_PandorasItemsIIMinus.png"
+      },
+      "DA_PandorasItemsIIPlus": {
+        "name": "Pandora's Items II+",
+        "path": "assets/augments/DA_PandorasItemsIIPlus.png"
+      },
+      "DA_PandorasItemsIIPlusPlus": {
+        "name": "Pandora's Items II++",
+        "path": "assets/augments/DA_PandorasItemsIIPlusPlus.png"
+      },
+      "DA_PartialAscension": {
+        "name": "Partial Ascension",
+        "path": "assets/augments/DA_PartialAscension.png"
+      },
+      "DA_PatienceIsAVirtue": {
+        "name": "Patience Is A Virtue",
+        "path": "assets/augments/DA_PatienceIsAVirtue.png"
+      },
+      "DA_PatientStudy": {
+        "name": "Patient Study",
+        "path": "assets/augments/DA_PatientStudy.png"
+      },
+      "DA_Pentakill19_GatheringStorm": {
+        "name": "Gathering Storm",
+        "path": "assets/augments/DA_Pentakill19_GatheringStorm.png"
+      },
+      "DA_Pilfer": {
+        "name": "Pilfer",
+        "path": "assets/augments/DA_Pilfer.png"
+      },
+      "DA_Pinata": {
+        "name": "Piñata",
+        "path": "assets/augments/DA_Pinata.png"
+      },
+      "DA_PlotArmor": {
+        "name": "Plot Armor",
+        "path": "assets/augments/DA_PlotArmor.png"
+      },
+      "DA_PortableForge": {
+        "name": "Portable Forge",
+        "path": "assets/augments/DA_PortableForge.png"
+      },
+      "DA_PrismaticDestiny": {
+        "name": "Prismatic Destiny",
+        "path": "assets/augments/DA_PrismaticDestiny.png"
+      },
+      "DA_PrismaticDestinyPlus": {
+        "name": "Prismatic Destiny+",
+        "path": "assets/augments/DA_PrismaticDestinyPlus.png"
+      },
+      "DA_PrismaticTicket": {
+        "name": "Prismatic Ticket",
+        "path": "assets/augments/DA_PrismaticTicket.png"
+      },
+      "DA_PromisedProtection": {
+        "name": "Promised Protection",
+        "path": "assets/augments/DA_PromisedProtection.png"
+      },
+      "DA_QuickStreaks": {
+        "name": "Quick Streaks",
+        "path": "assets/augments/DA_QuickStreaks.png"
+      },
+      "DA_RadiantRascal": {
+        "name": "Radiant Rascal",
+        "path": "assets/augments/DA_RadiantRascal.png"
+      },
+      "DA_RadiantRelic": {
+        "name": "Radiant Relics",
+        "path": "assets/augments/DA_RadiantRelic.png"
+      },
+      "DA_RanduinsOmenAugment": {
+        "name": "Randuin's Omen",
+        "path": "assets/augments/DA_RanduinsOmenAugment.png"
+      },
+      "DA_Recombobulator": {
+        "name": "Recombobulator",
+        "path": "assets/augments/DA_Recombobulator.png"
+      },
+      "DA_Renegade19_HighRolling": {
+        "name": "High Rolling",
+        "path": "assets/augments/DA_Renegade19_HighRolling.png"
+      },
+      "DA_Renekton19_HeroAugment": {
+        "name": "Lifeguard on Duty",
+        "path": "assets/augments/DA_Renekton19_HeroAugment.png"
+      },
+      "DA_Replication": {
+        "name": "Replication",
+        "path": "assets/augments/DA_Replication.png"
+      },
+      "DA_ReunionShowI": {
+        "name": "Reunion Show",
+        "path": "assets/augments/DA_ReunionShowI.png"
+      },
+      "DA_ReunionShowII": {
+        "name": "Reunion Show II",
+        "path": "assets/augments/DA_ReunionShowII.png"
+      },
+      "DA_RollingForDays": {
+        "name": "Rolling For Days",
+        "path": "assets/augments/DA_RollingForDays.png"
+      },
+      "DA_Royalties": {
+        "name": "Royalties",
+        "path": "assets/augments/DA_Royalties.png"
+      },
+      "DA_SalvageBin": {
+        "name": "Salvage Bin",
+        "path": "assets/augments/DA_SalvageBin.png"
+      },
+      "DA_SalvageBinPlus": {
+        "name": "Salvage Bin+",
+        "path": "assets/augments/DA_SalvageBinPlus.png"
+      },
+      "DA_SeraphimsStaff": {
+        "name": "Seraphim's Staff",
+        "path": "assets/augments/DA_SeraphimsStaff.png"
+      },
+      "DA_Sett19_HeroAugment": {
+        "name": "Punch Line",
+        "path": "assets/augments/DA_Sett19_HeroAugment.png"
+      },
+      "DA_ShimmerscaleEssence": {
+        "name": "Shimmerscale Essence",
+        "path": "assets/augments/DA_ShimmerscaleEssence.png"
+      },
+      "DA_ShoppingSpree": {
+        "name": "Shopping Spree",
+        "path": "assets/augments/DA_ShoppingSpree.png"
+      },
+      "DA_SilverDestiny": {
+        "name": "Silver Destiny",
+        "path": "assets/augments/DA_SilverDestiny.png"
+      },
+      "DA_SilverDestinyPlus": {
+        "name": "Silver Destiny+",
+        "path": "assets/augments/DA_SilverDestinyPlus.png"
+      },
+      "DA_SilverDestinyPlusPlus": {
+        "name": "Silver Destiny++",
+        "path": "assets/augments/DA_SilverDestinyPlusPlus.png"
+      },
+      "DA_SilverSpoon": {
+        "name": "Silver Spoon",
+        "path": "assets/augments/DA_SilverSpoon.png"
+      },
+      "DA_Slammin": {
+        "name": "Slammin'",
+        "path": "assets/augments/DA_Slammin.png"
+      },
+      "DA_SlamminPlus": {
+        "name": "Slammin'+",
+        "path": "assets/augments/DA_SlamminPlus.png"
+      },
+      "DA_SliceOfLife": {
+        "name": "Slice of Life",
+        "path": "assets/augments/DA_SliceOfLife.png"
+      },
+      "DA_SlightlyMagicRoll": {
+        "name": "Slightly Magic Roll",
+        "path": "assets/augments/DA_SlightlyMagicRoll.png"
+      },
+      "DA_SmallGrabBag": {
+        "name": "Small Grab Bag",
+        "path": "assets/augments/DA_SmallGrabBag.png"
+      },
+      "DA_SoloLeveling": {
+        "name": "Solo Leveling",
+        "path": "assets/augments/DA_SoloLeveling.png"
+      },
+      "DA_SoloPlate": {
+        "name": "Solo Plate",
+        "path": "assets/augments/DA_SoloPlate.png"
+      },
+      "DA_SoulAwakening": {
+        "name": "Soul Awakening",
+        "path": "assets/augments/DA_SoulAwakening.png"
+      },
+      "DA_SpeedyDoubleKill": {
+        "name": "Speedy Double Kill",
+        "path": "assets/augments/DA_SpeedyDoubleKill.png"
+      },
+      "DA_SpiritOfRedemption": {
+        "name": "Spirit Of Redemption",
+        "path": "assets/augments/DA_SpiritOfRedemption.png"
+      },
+      "DA_SpreadingRoots": {
+        "name": "Spreading Roots",
+        "path": "assets/augments/DA_SpreadingRoots.png"
+      },
+      "DA_SpreadingRootsPlus": {
+        "name": "Spreading Roots+",
+        "path": "assets/augments/DA_SpreadingRootsPlus.png"
+      },
+      "DA_Staffsmith": {
+        "name": "Staffsmith II",
+        "path": "assets/augments/DA_Staffsmith.png"
+      },
+      "DA_StaffSmith1": {
+        "name": "Staffsmith",
+        "path": "assets/augments/DA_StaffSmith1.png"
+      },
+      "DA_StarOfTheShow": {
+        "name": "Star of the Show",
+        "path": "assets/augments/DA_StarOfTheShow.png"
+      },
+      "DA_StatsOnStats": {
+        "name": "Stats On Stats",
+        "path": "assets/augments/DA_StatsOnStats.png"
+      },
+      "DA_StatsOnStatsII": {
+        "name": "Stats On Stats II",
+        "path": "assets/augments/DA_StatsOnStatsII.png"
+      },
+      "DA_Steamroll": {
+        "name": "Keeping Tempo",
+        "path": "assets/augments/DA_Steamroll.png"
+      },
+      "DA_SubmitToThePit": {
+        "name": "Submit to the Pit",
+        "path": "assets/augments/DA_SubmitToThePit.png"
+      },
+      "DA_SweetTreats": {
+        "name": "Sweet Treats",
+        "path": "assets/augments/DA_SweetTreats.png"
+      },
+      "DA_Swiftstriker19_DeathByAThousandCuts": {
+        "name": "Death by a Thousand Cuts",
+        "path": "assets/augments/DA_Swiftstriker19_DeathByAThousandCuts.png"
+      },
+      "DA_SwordOverflow": {
+        "name": "Sword Overflow",
+        "path": "assets/augments/DA_SwordOverflow.png"
+      },
+      "DA_Swordsmith": {
+        "name": "Swordsmith II",
+        "path": "assets/augments/DA_Swordsmith.png"
+      },
+      "DA_SwordSmith1": {
+        "name": "Swordsmith",
+        "path": "assets/augments/DA_SwordSmith1.png"
+      },
+      "DA_TacticiansKitchen": {
+        "name": "Tactician's Kitchen",
+        "path": "assets/augments/DA_TacticiansKitchen.png"
+      },
+      "DA_TankApprentice": {
+        "name": "Tank Apprentice",
+        "path": "assets/augments/DA_TankApprentice.png"
+      },
+      "DA_TeamBuilding": {
+        "name": "Team Building",
+        "path": "assets/augments/DA_TeamBuilding.png"
+      },
+      "DA_ThatsThatEspresso": {
+        "name": "Espresso",
+        "path": "assets/augments/DA_ThatsThatEspresso.png"
+      },
+      "DA_TheDrop": {
+        "name": "The Drop",
+        "path": "assets/augments/DA_TheDrop.png"
+      },
+      "DA_TheDropGold": {
+        "name": "The Drop II",
+        "path": "assets/augments/DA_TheDropGold.png"
+      },
+      "DA_TheGoldenDragon": {
+        "name": "The Golden Dragon",
+        "path": "assets/augments/DA_TheGoldenDragon.png"
+      },
+      "DA_TheTower": {
+        "name": "The Tower",
+        "path": "assets/augments/DA_TheTower.png"
+      },
+      "DA_TheTraitTree": {
+        "name": "The Trait Tree",
+        "path": "assets/augments/DA_TheTraitTree.png"
+      },
+      "DA_TheTraitTreePlus": {
+        "name": "The Trait Tree+",
+        "path": "assets/augments/DA_TheTraitTreePlus.png"
+      },
+      "DA_ThreeFourTime": {
+        "name": "3/4 Time",
+        "path": "assets/augments/DA_ThreeFourTime.png"
+      },
+      "DA_ThreeStepsAhead": {
+        "name": "Three Steps Ahead",
+        "path": "assets/augments/DA_ThreeStepsAhead.png"
+      },
+      "DA_TimeSkip": {
+        "name": "Time Skip",
+        "path": "assets/augments/DA_TimeSkip.png"
+      },
+      "DA_TonsOfStatsI": {
+        "name": "Tons of Stats!",
+        "path": "assets/augments/DA_TonsOfStatsI.png"
+      },
+      "DA_TonsOfStatsII": {
+        "name": "TONS of Stats!",
+        "path": "assets/augments/DA_TonsOfStatsII.png"
+      },
+      "DA_TradeSector": {
+        "name": "Trade Sector",
+        "path": "assets/augments/DA_TradeSector.png"
+      },
+      "DA_TradeSectorPlus": {
+        "name": "Trade Sector+",
+        "path": "assets/augments/DA_TradeSectorPlus.png"
+      },
+      "DA_TraitLadder": {
+        "name": "Trait Ladder",
+        "path": "assets/augments/DA_TraitLadder.png"
+      },
+      "DA_TrueDamage19_PainIntoPassion": {
+        "name": "Pain into Passion",
+        "path": "assets/augments/DA_TrueDamage19_PainIntoPassion.png"
+      },
+      "DA_TwinGuardians": {
+        "name": "Twin Guardians",
+        "path": "assets/augments/DA_TwinGuardians.png"
+      },
+      "DA_UpwardMobility": {
+        "name": "Upward Mobility",
+        "path": "assets/augments/DA_UpwardMobility.png"
+      },
+      "DA_URF": {
+        "name": "U.R.F",
+        "path": "assets/augments/DA_URF.png"
+      },
+      "DA_UrfsGrabBag": {
+        "name": "Urf's Grab Bag",
+        "path": "assets/augments/DA_UrfsGrabBag.png"
+      },
+      "DA_VerticalityI": {
+        "name": "Verticality",
+        "path": "assets/augments/DA_VerticalityI.png"
+      },
+      "DA_VerticalityII": {
+        "name": "Verticality II",
+        "path": "assets/augments/DA_VerticalityII.png"
+      },
+      "DA_VerticalityIII": {
+        "name": "Verticality III",
+        "path": "assets/augments/DA_VerticalityIII.png"
+      },
+      "DA_VIPAccess": {
+        "name": "Blind Box",
+        "path": "assets/augments/DA_VIPAccess.png"
+      },
+      "DA_VIPAccessII": {
+        "name": "Blind Box II",
+        "path": "assets/augments/DA_VIPAccessII.png"
+      },
+      "DA_VIPAccessIIPlus": {
+        "name": "Blind Box II",
+        "path": "assets/augments/DA_VIPAccessIIPlus.png"
+      },
+      "DA_VIPAccessPlus": {
+        "name": "Blind Box",
+        "path": "assets/augments/DA_VIPAccessPlus.png"
+      },
+      "DA_VIPAccessPlusPlus": {
+        "name": "Blind Box",
+        "path": "assets/augments/DA_VIPAccessPlusPlus.png"
+      },
+      "DA_WandOverflow": {
+        "name": "Wand Overflow",
+        "path": "assets/augments/DA_WandOverflow.png"
+      },
+      "DA_Warpath": {
+        "name": "Warpath",
+        "path": "assets/augments/DA_Warpath.png"
+      },
+      "DA_WeStickTogether": {
+        "name": "We Stick Together",
+        "path": "assets/augments/DA_WeStickTogether.png"
+      },
+      "DA_WorldTour": {
+        "name": "World Tour",
+        "path": "assets/augments/DA_WorldTour.png"
+      },
+      "DA_WorththeWait": {
+        "name": "Worth the Wait",
+        "path": "assets/augments/DA_WorththeWait.png"
+      },
+      "DA_WorththeWaitII": {
+        "name": "Worth the Wait II",
+        "path": "assets/augments/DA_WorththeWaitII.png"
+      },
+      "DA_WovenMagic": {
+        "name": "Woven Magic",
+        "path": "assets/augments/DA_WovenMagic.png"
+      },
+      "DA_YoungAndWildAndFree": {
+        "name": "Young and Wild and Free",
+        "path": "assets/augments/DA_YoungAndWildAndFree.png"
+      },
+      "DA_ZekesHeraldAugment": {
+        "name": "Zeke's Herald",
+        "path": "assets/augments/DA_ZekesHeraldAugment.png"
+      },
+      "DA_ZZRotAugment": {
+        "name": "Zz'Rot Portal",
+        "path": "assets/augments/DA_ZZRotAugment.png"
+      }
+    },
+    "tft-trait": {
+      "DA_Akali_TrueDamage19_UniqueTrait": {
+        "name": "Freestyle",
+        "path": "assets/traits/DA_Akali_TrueDamage19_UniqueTrait.png"
+      },
+      "DA_Alistar19_UniqueTrait": {
+        "name": "Country",
+        "path": "assets/traits/DA_Alistar19_UniqueTrait.png"
+      },
+      "DA_Amumu19_UniqueTrait": {
+        "name": "Emo",
+        "path": "assets/traits/DA_Amumu19_UniqueTrait.png"
+      },
+      "DA_Arcanist19": {
+        "name": "Arcanist",
+        "path": "assets/traits/DA_Arcanist19.png"
+      },
+      "DA_BaronNashor19_UniqueTrait": {
+        "name": "One Monster Band",
+        "path": "assets/traits/DA_BaronNashor19_UniqueTrait.png"
+      },
+      "DA_Bodyguard19": {
+        "name": "Bodyguard",
+        "path": "assets/traits/DA_Bodyguard19.png"
+      },
+      "DA_Choreographer19": {
+        "name": "Choreographer",
+        "path": "assets/traits/DA_Choreographer19.png"
+      },
+      "DA_Collab19": {
+        "name": "Collab",
+        "path": "assets/traits/DA_Collab19.png"
+      },
+      "DA_DemonVision19": {
+        "name": "Rock",
+        "path": "assets/traits/DA_DemonVision19.png"
+      },
+      "DA_DrMundo19_UniqueTrait": {
+        "name": "Record Mogul",
+        "path": "assets/traits/DA_DrMundo19_UniqueTrait.png"
+      },
+      "DA_EDM19": {
+        "name": "EDM",
+        "path": "assets/traits/DA_EDM19.png"
+      },
+      "DA_Encore19": {
+        "name": "Encore",
+        "path": "assets/traits/DA_Encore19.png"
+      },
+      "DA_Frontman19": {
+        "name": "Frontman",
+        "path": "assets/traits/DA_Frontman19.png"
+      },
+      "DA_Garen19_UniqueTrait": {
+        "name": "Synthwave",
+        "path": "assets/traits/DA_Garen19_UniqueTrait.png"
+      },
+      "DA_GlitterBomb19": {
+        "name": "Hyperpop",
+        "path": "assets/traits/DA_GlitterBomb19.png"
+      },
+      "DA_Gwen19_UniqueTrait": {
+        "name": "Melodic Heart",
+        "path": "assets/traits/DA_Gwen19_UniqueTrait.png"
+      },
+      "DA_Heartsteel19": {
+        "name": "Heartsteel",
+        "path": "assets/traits/DA_Heartsteel19.png"
+      },
+      "DA_Heavenscale19": {
+        "name": "Gu Feng",
+        "path": "assets/traits/DA_Heavenscale19.png"
+      },
+      "DA_Hitmaker19": {
+        "name": "Hitmaker",
+        "path": "assets/traits/DA_Hitmaker19.png"
+      },
+      "DA_Illbeats19": {
+        "name": "Illbeats",
+        "path": "assets/traits/DA_Illbeats19.png"
+      },
+      "DA_IonicSpark19": {
+        "name": "Ionic Spark",
+        "path": "assets/traits/DA_IonicSpark19.png"
+      },
+      "DA_Janna19_UniqueTrait": {
+        "name": "Windblessed",
+        "path": "assets/traits/DA_Janna19_UniqueTrait.png"
+      },
+      "DA_Jazz19": {
+        "name": "Jazz",
+        "path": "assets/traits/DA_Jazz19.png"
+      },
+      "DA_Juggernaut19": {
+        "name": "Juggernaut",
+        "path": "assets/traits/DA_Juggernaut19.png"
+      },
+      "DA_KDA19": {
+        "name": "K/DA",
+        "path": "assets/traits/DA_KDA19.png"
+      },
+      "DA_Malzahar19_UniqueTrait": {
+        "name": "Composer",
+        "path": "assets/traits/DA_Malzahar19_UniqueTrait.png"
+      },
+      "DA_Manager19": {
+        "name": "Manager",
+        "path": "assets/traits/DA_Manager19.png"
+      },
+      "DA_MissFortune19_UniqueTrait": {
+        "name": "8-Bit",
+        "path": "assets/traits/DA_MissFortune19_UniqueTrait.png"
+      },
+      "DA_Mosher19": {
+        "name": "Slayer",
+        "path": "assets/traits/DA_Mosher19.png"
+      },
+      "DA_MysticInstrument19": {
+        "name": "Mystical Instrument",
+        "path": "assets/traits/DA_MysticInstrument19.png"
+      },
+      "DA_Nidalee19_UniqueTrait": {
+        "name": "Mariachi",
+        "path": "assets/traits/DA_Nidalee19_UniqueTrait.png"
+      },
+      "DA_Nunu19_UniqueTrait": {
+        "name": "Disco",
+        "path": "assets/traits/DA_Nunu19_UniqueTrait.png"
+      },
+      "DA_OceanSong19": {
+        "name": "Beach Pop",
+        "path": "assets/traits/DA_OceanSong19.png"
+      },
+      "DA_Pentakill19": {
+        "name": "Pentakill",
+        "path": "assets/traits/DA_Pentakill19.png"
+      },
+      "DA_Prodigy19": {
+        "name": "Prodigy",
+        "path": "assets/traits/DA_Prodigy19.png"
+      },
+      "DA_Rakan19_UniqueTrait": {
+        "name": "Boy Band",
+        "path": "assets/traits/DA_Rakan19_UniqueTrait.png"
+      },
+      "DA_Rell19_UniqueTrait": {
+        "name": "Beat Master",
+        "path": "assets/traits/DA_Rell19_UniqueTrait.png"
+      },
+      "DA_Renegade19": {
+        "name": "Renegade",
+        "path": "assets/traits/DA_Renegade19.png"
+      },
+      "DA_RnB19": {
+        "name": "R&B",
+        "path": "assets/traits/DA_RnB19.png"
+      },
+      "DA_Seraphine19_IndieTrait": {
+        "name": "Indie",
+        "path": "assets/traits/DA_Seraphine19_IndieTrait.png"
+      },
+      "DA_Seraphine19_RisingStarTrait": {
+        "name": "Rising Star",
+        "path": "assets/traits/DA_Seraphine19_RisingStarTrait.png"
+      },
+      "DA_Seraphine19_SuperstarTrait": {
+        "name": "Superstar",
+        "path": "assets/traits/DA_Seraphine19_SuperstarTrait.png"
+      },
+      "DA_Sona19_UniqueTrait": {
+        "name": "Producer",
+        "path": "assets/traits/DA_Sona19_UniqueTrait.png"
+      },
+      "DA_Swiftstriker19": {
+        "name": "Swiftstriker",
+        "path": "assets/traits/DA_Swiftstriker19.png"
+      },
+      "DA_Teemo19_UniqueTrait": {
+        "name": "Hype Man",
+        "path": "assets/traits/DA_Teemo19_UniqueTrait.png"
+      },
+      "DA_Trickshot19": {
+        "name": "Trickshot",
+        "path": "assets/traits/DA_Trickshot19.png"
+      },
+      "DA_TrueDamage19": {
+        "name": "True Damage",
+        "path": "assets/traits/DA_TrueDamage19.png"
+      },
+      "DA_TwistedFate19_UniqueTrait": {
+        "name": "Tango",
+        "path": "assets/traits/DA_TwistedFate19_UniqueTrait.png"
+      },
+      "DA_Virtuosos19": {
+        "name": "Classical",
+        "path": "assets/traits/DA_Virtuosos19.png"
+      },
+      "DA_Zeri19_UniqueTrait": {
+        "name": "Goth",
+        "path": "assets/traits/DA_Zeri19_UniqueTrait.png"
+      }
+    }
+  }
+}
