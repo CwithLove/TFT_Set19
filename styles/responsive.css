@@ -141,7 +141,7 @@ img{max-width:100%}
  .lab-mobile-links button{min-height:28px}
  .lab-layout{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.2fr);gap:5px;align-items:start}
  .lab-field,.lab-library,.lab-right{width:100%;min-width:0}
- .lab-library{grid-column:1;grid-row:1;display:block;position:sticky;top:4px}
+ .lab-library{grid-column:1;grid-row:1;display:block;position:static;align-self:start;min-height:0;overflow:hidden}
  .lab-field{grid-column:2;grid-row:1;order:0}
  .lab-right{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .lab-pane,.lab-field{padding:5px;border-radius:6px}
@@ -161,4 +161,17 @@ img{max-width:100%}
  #labCanvas{width:min(100%,calc((100dvh - 64px)*1.15));height:auto;max-height:none}
  #labBoardSection,#labRosterSection,#labItemsSection,#labTeamsSection,#labEditorSection{scroll-margin-top:4px}
  .lab-field h3{font-size:12px;margin:4px 0}
+}
+
+/* V0.5.22: landscape palette stays in its own grid cell.
+   Only its contents scroll; the page never pins the palette over the lower panels. */
+@media screen and (max-width:1050px) and (orientation:landscape) and (max-height:550px){
+ .lab-layout{grid-template-rows:auto auto;align-items:start}
+ .lab-library{position:static;inset:auto;min-width:0;isolation:isolate}
+ .lab-library>.lab-pane{display:flex;flex-direction:column;min-height:0;height:min(340px,calc(100dvh - 12px));overflow:hidden}
+ .lab-library[data-palette="champ"] #labItemsSection,.lab-library[data-palette="item"] #labRosterSection{display:none}
+ .lab-library>.lab-pane>h2,.lab-library>.lab-pane>input,.lab-library>.lab-pane>select,#labItemTabs{flex:0 0 auto}
+ #labRoster,#labItems{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;align-content:start;grid-auto-rows:max-content;-webkit-overflow-scrolling:touch}
+ #labCanvas{width:min(100%,calc(max(120px,100dvh - 108px)*1.15));height:auto;max-height:none}
+ .lab-right{position:static;min-width:0;align-self:start}
 }
