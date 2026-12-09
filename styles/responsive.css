@@ -1,0 +1,88 @@
+/* Responsive presentation only. The canvas keeps its original logical coordinates. */
+main,section,.lookup-layout>* , .lab-layout>*{min-width:0}
+img{max-width:100%}
+#labCanvas{width:min(100%,80.53vh);height:auto;max-height:none;aspect-ratio:520/452;margin-inline:auto;object-fit:fill}
+.lab-mobile-nav{display:none}
+@media screen and (max-width:1050px){
+ main{padding-inline: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ .lab-layout{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+ .lab-field{grid-column:1;grid-row:1}
+ .lab-library{grid-column:2;grid-row:1}
+ .lab-right{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .lab-pane,.lab-field{padding:10px}
+ #labCanvas{width:100%;max-height:none}
+ #labRoster{max-height:300px;overscroll-behavior:contain}
+ #labItems{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .lab-mobile-nav{display:block;position:sticky;top:0;z-index:25;background:#0e1420f7;border:1px solid var(--line);border-radius:8px;padding:5px;margin:8px 0;box-shadow:0 3px 8px #0005}
+ .lab-mobile-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .lab-mobile-links button{min-width:0;padding:7px 2px;font-size:12px;min-height:40px}
+ .lab-mobile-feedback{display:flex;align-items:center;gap:6px;margin-top:3px}
+ #labMobileStatus{font-size:11px;color:var(--muted);flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+ #labCancelHeld{padding:3px 9px;font-size:12px;min-height:30px}
+ #labBoardSection,#labRosterSection,#labItemsSection,#labTeamsSection,#labEditorSection{scroll-margin-top:115px}
+ .lab-toolbar label{min-width:0}
+ .lab-toolbar input,.lab-toolbar select{max-width:100%}
+ .lab-buttons button{min-height:36px}
+}
+@media screen and (max-width:760px){
+ main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ h1{font-size:24px;line-height:1.2}
+ header{margin-bottom:12px;padding-bottom:12px}
+ .tabs{gap:5px;margin-bottom:12px}
+ .tabs button{flex:1 1 43%;min-width:0;min-height:42px;padding:8px 5px;line-height:1.3;font-size:13px}
+ .controls{gap:8px}
+ .controls>label{flex:1 1 135px;min-width:0}
+ .controls input,.controls select{width:100%;min-width:0;max-width:100%}
+ input,select{font-size:16px}
+ .lookup-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ .lookup-list{position:static;max-height:30vh;grid-template-columns:repeat(2,minmax(0,1fr));overscroll-behavior:contain}
+ .lookup-list button{min-height:44px;font-size:12px;overflow-wrap:anywhere}
+ .lookup-detail,.champion-analysis,.combat-card{padding:10px}
+ .champion-columns{grid-template-columns:minmax(0,1fr)}
+ .quick-build .lookup-link{min-width:0;flex:1 1 28%;overflow-wrap:anywhere}
+ .lookup-link{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .trait-members{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab-layout{display:flex;flex-direction:column;gap:10px}
+ .lab-field,.lab-library,.lab-right{width:100%}
+ .lab-field{order:0}
+ .lab-library{order:1}
+ .lab-right{order:2;display:flex;flex-direction:column}
+ .lab-toolbar{gap:5px}
+ .lab-toolbar>button{flex:1 1 auto;min-height:40px;font-size:13px;padding:6px}
+ .lab-toolbar>label{flex:1 1 74px;font-size:11px}
+ .lab-toolbar input,.lab-toolbar select{width:100%;min-width:0;padding:6px}
+ .lab-team label{flex-direction:row;align-items:center}
+ .lab-team select{min-height:36px}
+ .lab-traits{gap:3px}
+ .lab-trait{padding:3px 5px}
+ #labRoster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:245px}
+ .lab-roster-unit{min-height:44px;margin:0;min-width:0}
+ .lab-roster-unit span{overflow-wrap:anywhere}
+ #labItems{gap:5px}
+ #labItemTabs button{min-height:38px;white-space:normal;font-size:11px}
+ .lab-slot{width:44px;height:44px}
+ .lab-result{flex-wrap:wrap}
+ .lab-field h3{margin:8px 0}
+ .lab-mobile-feedback{min-height:30px}
+}
+/* Small-screen table cards retain every cell and its original filter state. */
+@media screen and (max-width:600px){
+ .wrap{border:0;overflow:visible}
+ .wrap table,.wrap tbody{display:block;width:100%;min-width:0;background:transparent}
+ .wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .wrap tbody tr{display:block;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin:0 0 9px;padding:6px 10px}
+ .wrap tbody tr[hidden]{display:none!important}
+ .wrap td,#unlockRows td{display:block;width:100%;min-width:0!important;padding:7px 0;text-align:left!important;border-bottom:1px solid #303e5266;white-space:normal;overflow-wrap:anywhere}
+ .wrap td:last-child{border-bottom:0}
+ .wrap td[data-mobile-label]::before{content:attr(data-mobile-label);display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
+ .wrap td:first-child{font-weight:700;color:var(--gold)}
+ .wrap td[colspan]::before{display:none}
+ .item,.unit,.unlock-champ,.inline-game-name{max-width:100%;white-space:normal}
+ .unit{margin:2px 3px 2px 0}
+ .inline-game-name{display:inline-flex}
+}
+@media (pointer:coarse){button{touch-action:manipulation}.lab-roster-unit,.lab-item{cursor:pointer}}
+@media screen and (max-width:1050px) and (orientation:landscape) and (max-height:550px){
+ .lab-mobile-nav{position:relative;top:auto}
+ #labBoardSection,#labRosterSection,#labItemsSection,#labTeamsSection,#labEditorSection{scroll-margin-top:8px}
+}
