@@ -1,5 +1,10 @@
 (function(root){"use strict";
 const timings={
+DA_Amumu19:{cast:1.17,manaLock:1.17,attackMana:5,source:"https://tftflow.com/champions/set19/amumu"},
+DA_Annie19:{cast:1.2,manaLock:1.2,attackMana:5,source:"https://tftflow.com/champions/set19/annie"},
+DA_Aphelios19:{cast:2.2,manaLock:4,attackMana:10,source:"https://tftflow.com/champions/set19/aphelios"},
+DA_Ashe19:{cast:.33,manaLock:.33,attackMana:10,source:"https://tftflow.com/champions/set19/ashe"},
+DA_Aurora19:{cast:.5,manaLock:.4,attackMana:7,regen:2,source:"https://tftflow.com/champions/set19/aurora"},
 DA_BaronNashor19:{cast:1.92,manaLock:1.91,effect:.5,attackMana:10,source:"https://tftflow.com/champions/set19/baron-nashor"},
 DA_19_Ahri:{cast:1.82,manaLock:1.82,attackMana:7,regen:2,effect:.52},
 DA_AkaliKDA19:{cast:.37,manaLock:.37,attackMana:10},
@@ -35,7 +40,24 @@ function akaliRoute(s,u,E){
  }
  return candidates.sort((a,b)=>b.fresh-a.fresh||E.distance(origin,a.start)-E.distance(origin,b.start)||b.hit.length-a.hit.length||a.cells.length-b.cells.length||key(a.start)-key(b.start))[0];
 }
+// Pack A2: coefficients retain the repository snapshot. Release points, cone geometry,
+// blink location and scattered bolt paths are approximations, not measured Riot geometry.
+const nearest=(s,u,E,n)=>enemies(s,u,E).sort((a,b)=>E.distance(u,a)-E.distance(u,b)||a.id-b.id).slice(0,n);
+const xy=p=>({x:p.c+(p.r&1)*.5,y:p.r*.8660254});
+function rayHits(s,u,E,origin,angle,width=.48){
+ const a=xy(origin),dx=Math.cos(angle),dy=Math.sin(angle);
+ return enemies(s,u,E).map(v=>{const p=xy(v),x=p.x-a.x,y=p.y-a.y;return {v,t:x*dx+y*dy,d:Math.abs(x*dy-y*dx)}}).filter(x=>x.t>0&&x.d<=width).sort((a,b)=>a.t-b.t||a.v.id-b.v.id).map(x=>x.v);
+}
+function bestRay(s,u,E,origin){const a=xy(origin);return enemies(s,u,E).map(v=>{const p=xy(v),angle=Math.atan2(p.y-a.y,p.x-a.x);return {angle,hit:rayHits(s,u,E,origin,angle)}}).sort((a,b)=>b.hit.length-a.hit.length||b.hit.reduce((n,v)=>n+v.hp,0)-a.hit.reduce((n,v)=>n+v.hp,0))[0]}
+function applyBurn(s,u,E,v){const old=v.effects.find(e=>e.kind==="burn");if(!old||old.value<=.01)E.effect(s,v,{kind:"burn",value:.01,source:u,next:old?.next??s.time+1,duration:4,key:"burn"});E.effect(s,v,{kind:"stat",stat:"wound",value:.33,duration:4,key:"wound"})}
+function addChakrams(u,n){const before=u.chakrams||0;u.chakrams=Math.min(15,before+n);(u.traitStacks??={}).Chakram=u.chakrams;if(before<15&&u.chakrams===15){u.ad+=u.baseAd*tier(u,[.3,.3,5]);u.range=99}}
 const skills={
+DA_Amumu19:({state:s,unit:u,api:E})=>{E.schedule(s,u,.55,()=>{E.heal(s,u,u,ap(E,u,[450,575,725]));for(const v of nearest(s,u,E,4))E.projectile(s,u,v,.12+E.distance(u,v)*.04,()=>{E.spell(s,u,v,ap(E,u,[100,150,240]),"magic");E.stun(s,v,tier(u,[1.25,1.5,1.75]),u)},"bandage")})},
+DA_Annie19:({state:s,unit:u,api:E})=>{const v=target(s,u,E);if(!v)return;u.manaLockedUntil=Infinity;E.schedule(s,u,.45,()=>{const before=new Set(u.shields);E.shield(s,u,u,ap(E,u,[325,375,525]),4);u.annieShield=u.shields.find(x=>!before.has(x))||null;if(!u.annieShield)u.manaLockedUntil=s.time;const a=xy(u),b=xy(v),angle=Math.atan2(b.y-a.y,b.x-a.x);for(const x of enemies(s,u,E)){const p=xy(x),dx=p.x-a.x,dy=p.y-a.y,delta=Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle));if(E.distance(u,x)<=2&&Math.abs(delta)<=Math.PI/3){E.spell(s,u,x,ap(E,u,[80,120,180]),"magic");applyBurn(s,u,E,x);s.zones.push({r:x.r,c:x.c,radius:0,start:s.time,end:s.time+.4,side:u.side,blast:true})}}})},
+DA_Aphelios19:({state:s,unit:u,api:E})=>{const vs=nearest(s,u,E,3),n=ad(E,u,[315,475,3000])+ap(E,u,[60,90,300]);E.effect(s,u,{kind:"stat",stat:"as",value:u.baseAs*.75,duration:4,key:"aphelios:as"});for(const v of vs)E.schedule(s,u,1.1,()=>{E.projectile(s,u,v,.15+E.distance(u,v)*.04,()=>{E.spell(s,u,v,n,"physical");const p={r:v.r,c:v.c},a=xy(u),b=xy(p),angle=Math.atan2(b.y-a.y,b.x-a.x);for(let j=0;j<16;j++){const theta=angle+j*Math.PI/8,hits=rayHits(s,u,E,p,theta,.28);for(const x of hits)E.spell(s,u,x,n*tier(u,[.15,.15,1]),"physical")}},"bolt")})},
+DA_Ashe19:({state:s,unit:u,api:E})=>{const cast=Math.max(.15,.33-.18*Math.max(0,Math.min(1,(E.stat(u,"as")-.75)/4.25)));u.actionLockedUntil=s.time+cast;u.manaLockedUntil=Infinity;u.asheShots=6;E.effect(s,u,{kind:"stat",stat:"as",value:u.baseAs*(.3+.2*E.stat(u,"ap")/100),duration:60,key:"ashe:as"});(u.traitStacks??={}).Flurry=6},
+DA_Aurora19:({state:s,unit:u,api:E})=>{const origin={r:u.r,c:u.c},occupied=new Set(E.living(s).filter(v=>v!==u).map(v=>v.r*E.W+v.c)),vs=enemies(s,u,E);const spots=[origin,...E.neighbors(origin)].filter(p=>!occupied.has(p.r*E.W+p.c));const best=spots.map(p=>({p,ray:bestRay(s,u,E,p)})).filter(x=>x.ray).sort((a,b)=>b.ray.hit.length-a.ray.hit.length||E.distance(origin,a.p)-E.distance(origin,b.p))[0];if(!best)return;u.motion={...origin,start:s.time,end:s.time+.12,jump:true};u.r=best.p.r;u.c=best.p.c;E.schedule(s,u,.4,()=>{const hits=rayHits(s,u,E,best.p,best.ray.angle),priority=[...hits].sort((a,b)=>b.hp-a.hp||a.id-b.id).slice(0,2);for(const v of hits){E.spell(s,u,v,ap(E,u,priority.includes(v)?[320,480,2000]:[95,145,1500]),"magic");s.zones.push({r:v.r,c:v.c,radius:0,start:s.time,end:s.time+.25,side:u.side,blast:true})}if(!E.living(s).some(v=>v!==u&&v.r===origin.r&&v.c===origin.c)){u.motion={r:u.r,c:u.c,start:s.time,end:s.time+.1,jump:true};u.r=origin.r;u.c=origin.c}})},
+
 // Ensemble members are timed attack effects, not independently targetable units.
 DA_BaronNashor19:({state:s,unit:u,api:E})=>{E.schedule(s,u,.5,()=>{const vs=enemies(s,u,E);if(!vs.length)return;for(const v of vs){E.stun(s,v,1,u,"knockup");E.spell(s,u,v,ad(E,u,[550,825,2475])/vs.length,"physical");E.spell(s,u,v,ap(E,u,[650,1000,3000])/vs.length,"magic")}const start=s.time;s.zones.push({r:u.r,c:u.c,radius:0,start,end:start+3,side:u.side,ensemble:true,owner:u.id});for(let j=0;j<4;j++)for(let k=0;k<8;k++)E.schedule(s,u,.2+j*.65+k*.035,()=>{const list=enemies(s,u,E).sort((a,b)=>a.id-b.id);const v=list[k%list.length];if(v)E.projectile(s,u,v,.18,()=>E.spell(s,u,v,ad(E,u,[35,55,250]),"physical"),"note")},{persist:true})})},
 
@@ -69,6 +91,12 @@ DA_Locke19:({state:s,unit:u,api:E})=>{const vs=enemies(s,u,E).filter(v=>E.distan
 DA_Nidalee19:({state:s,unit:u,api:E})=>{if(u.form==="cougar"){const count=tier(u,[4,4,99]),gap=.36,flight=.28;u.actionLockedUntil=s.time+.76+count*gap;for(let j=0;j<count;j++)E.schedule(s,u,.76+j*gap,()=>{if(u.form!=="cougar")return;const vs=enemies(s,u,E).sort((a,b)=>(a.id===u.lastPounce)-(b.id===u.lastPounce)||E.distance(u,a)-E.distance(u,b)||a.id-b.id),v=vs[0];if(!v)return;u.lastPounce=v.id;jump(s,u,E,v,flight);E.schedule(s,u,flight,()=>E.spell(s,u,v,ap(E,u,[150,225,2000])*(1+tier(u,[.4,.4,.75])*j),"magic"))})}else{const v=target(s,u,E);if(!v)return;E.schedule(s,u,.76,()=>{E.heal(s,u,u,ap(E,u,[350,525,2000]));E.projectile(s,u,v,.12+E.distance(u,v)*.065,()=>{E.spell(s,u,v,ap(E,u,[360,540,3000]),"magic");const cells=E.neighbors(v).sort((a,b)=>a.r-b.r||a.c-b.c).slice(0,3);for(const p of cells)zone(s,u,E,p,1,.45,.45,vs=>vs.forEach(x=>E.spell(s,u,x,ap(E,u,[80,120,500]),"magic")))},"spear")})}}
 };
 function base(s,E){for(const u of s.units){const t=timings[u.champ];if(!t)continue;u.attackMana=t.attackMana;u.manaRegen+=t.regen||0}}
-function setup(s,E){for(const u of s.units){if(u.champ==="DA_19_Ahri"){u.foxFires=6;u.traitStacks??={};u.traitStacks.FoxFire=6}if(u.champ==="DA_AkaliKDA19")E.on(u,"tick",()=>{for(const v of enemies(s,u,E)){const painted=u.paintedEnemies?.has(v.id)||u.paintedHexes?.has(v.r*E.W+v.c);E.effect(s,v,{kind:"stat",stat:"vulnerable",value:painted?.1:0,duration:.1,key:"akali:paint:"+u.id})}})}for(const u of s.units)if(u.champ==="DA_Locke19"){u.marks={};E.on(u,"attackHit",({target})=>E.spell(s,u,target,ap(E,u,[50,75,500]),"magic",{canCrit:false}))}}
+function setup(s,E){
+for(const u of s.units){
+ if(u.champ==="DA_Annie19"){const release=()=>{if(u.annieShield&&(!u.shields.includes(u.annieShield)||u.annieShield.amount<=1e-8)){u.annieShield=null;u.manaLockedUntil=s.time}};E.on(u,"tick",release);E.on(u,"damaged",release)}
+ if(u.champ==="DA_Aphelios19"){addChakrams(u,u.heartsteelBias?5:0);E.on(u,"attack",()=>{if(u.attacks%4===0)addChakrams(u,1)});E.on(u,"attackHit",({target})=>{if(u.chakrams&&target.hp>0)E.hit(s,u,target,ad(E,u,[8,12,200])*u.chakrams,"physical",false,{kind:"chakram"})})}
+ if(u.champ==="DA_Ashe19"){u.replaceAttack=(v,crit)=>{if(!u.asheShots)return false;const amount=ad(E,u,[35,53,80])*(crit?E.stat(u,"critMultiplier"):1);for(let i=0;i<3;i++)s.shots.push({from:u.id,to:v.id,r:u.r,c:u.c,tr:v.r,tc:v.c,start:s.time,at:s.time+.12+E.distance(u,v)*.065+i*.055,amount,crit,flurry:true,lastArrow:i===2});u.asheShots--;u.traitStacks.Flurry=u.asheShots;if(!u.asheShots){u.effects=u.effects.filter(e=>e.key!=="ashe:as");u.manaLockedUntil=s.time+.12+E.distance(u,v)*.065+.11}return true}}
+}
+for(const u of s.units){if(u.champ==="DA_19_Ahri"){u.foxFires=6;u.traitStacks??={};u.traitStacks.FoxFire=6}if(u.champ==="DA_AkaliKDA19")E.on(u,"tick",()=>{for(const v of enemies(s,u,E)){const painted=u.paintedEnemies?.has(v.id)||u.paintedHexes?.has(v.r*E.W+v.c);E.effect(s,v,{kind:"stat",stat:"vulnerable",value:painted?.1:0,duration:.1,key:"akali:paint:"+u.id})}})}for(const u of s.units)if(u.champ==="DA_Locke19"){u.marks={};E.on(u,"attackHit",({target})=>E.spell(s,u,target,ap(E,u,[50,75,500]),"magic",{canCrit:false}))}}
 root.TFTSkills=skills;root.TFTSkillKit={timings,base,setup,zone,jump,line,area,target,akaliRoute};
 })(globalThis);
