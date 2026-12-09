@@ -59,11 +59,11 @@ function heal(s,source,u,amount){if(u.hp<=0)return 0;const reduction=clamp(stat(
 function syncShield(u){u.shield=u.shields.reduce((n,x)=>n+x.amount,0)}
 function shield(s,source,u,amount,duration=4){if(u.hp<=0)return 0;let n=Math.max(0,amount*(1+stat(u,"shieldAmp")));if(u.shieldConversion){const hp=n*Math.min(1,u.shieldConversion);u.maxHp+=hp;u.hp+=hp;n-=hp;}if(n<=0)return 0;u.shields.push({amount:n,expires:s.time+Math.max(0,duration)});syncShield(u);u.shieldReceived=(u.shieldReceived||0)+n;if(source)source.shieldGranted+=n;emit(s,"shield",u,{amount:Math.round(n)});return n}
 function effect(s,u,e){if(u.hp<=0)return false;if(u.statusImmune&&((e.kind==="burn")||(e.kind==="stat"&&["wound","slow"].includes(e.stat))))return false;const entry={...e,expires:s.time+Math.max(0,e.duration??0)};if(e.key)u.effects=u.effects.filter(x=>x.key!==e.key);u.effects.push(entry);return true}
-function stun(s,u,duration,source=null){if(u.hp<=0||has(u,"unstoppable")||has(u,"ccImmune"))return false;u.stunUntil=Math.max(u.stunUntil,s.time+Math.max(0,duration));emit(s,"stun",u,{amount:"Stun"});if(source)hook(s,source,"stunned",{target:u});return true}
+function stun(s,u,duration,source=null,kind='stun'){if(u.hp<=0||has(u,"unstoppable")||has(u,"ccImmune"))return false;u.stunUntil=Math.max(u.stunUntil,s.time+Math.max(0,duration));if(kind==="knockup"){u.knockupStart=s.time;u.knockupEnd=s.time+Math.max(0,duration)}emit(s,"stun",u,{amount:kind==="knockup"?"Knock-up":"Stun"});if(source)hook(s,source,"stunned",{target:u});return true}
 function hook(s,u,name,payload){const fn=u.hooks[name];if(typeof fn==="function")fn(payload,s,api);else if(Array.isArray(fn))for(const f of fn)f(payload,s,api)}
 function on(u,name,fn){if(!u.hooks[name])u.hooks[name]=[];u.hooks[name].push(fn)}
 function hit(s,u,v,amount,type="physical",critical=false,opts={}){
- if(v.hp<=0||has(v,'invulnerable')||!Number.isFinite(amount)||amount<=0)return 0;
+ if(v.hp<=0||(opts.kind==='attack'&&has(v,'attackUntargetable'))||has(v,'invulnerable')||!Number.isFinite(amount)||amount<=0)return 0;
  const crit=opts.canCrit? s.random()<clamp(stat(u,"crit"),0,1):critical;
  const raw=amount*(opts.canCrit&&crit?stat(u,"critMultiplier"):1)*(u.damageScale??1)*(opts.fixed?1:1+.15*(u.marks?.[v.id]||0));
  const resist=type==="magic"?stat(v,"mr")*(1-clamp(stat(v,"shred"),0,1)):stat(v,"armor")*(1-clamp(stat(v,"sunder"),0,1));
