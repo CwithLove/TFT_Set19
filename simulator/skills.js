@@ -1,5 +1,9 @@
 (function(root){"use strict";
 const timings={
+DA_KSante19:{cast:.53,manaLock:.53,attackMana:5,estimatedCast:true},
+DA_Kaisa19:{cast:.25,manaLock:0,attackMana:10,estimatedCast:true},
+DA_Karthus19:{cast:1.88,manaLock:1.88,attackMana:7,regen:2,estimatedCast:true},
+DA_Katarina19:{cast:.30,manaLock:.29,attackMana:10,estimatedCast:true},
 DA_Janna19:{cast:1.51,manaLock:.14,attackMana:7,regen:2},
 DA_Jax19:{cast:.65,manaLock:.65,attackMana:10,estimatedCast:true},
 DA_Jhin19:{cast:.84,manaLock:0,attackMana:0},
@@ -84,7 +88,28 @@ const gragasFactor=(s,u,E)=>1+.12*E.living(s).filter(v=>v!==u&&v.side===u.side&&
 function illaoiPlatinum(u){if(u.illaoiPlatinum||u.illaoiFame<185)return;u.illaoiPlatinum=true;u.durability+=.15;u.traitStacks.Platinum=1}
 function gravesFinish(s,u){if(u.gravesShots>0||u.gravesPending>0)return;u.effects=u.effects.filter(e=>e.key!=="graves:as");u.manaLockedUntil=s.time}
 // Pack J. Projectile geometry, violin aggregation and release points are simulated.
+// Pack K1: charge displacement (2 hex), taunt radius/duration, projectile timing and Requiem decay are provisional.
+function ksanteCharge(s,u,E,v){
+ const key=p=>p.r*E.W+p.c,ax=p=>({q:p.c-(p.r-(p.r&1))/2,r:p.r}),off=(q,r)=>({r,c:q+(r-(r&1))/2}),inside=p=>p.r>=0&&p.r<E.H&&p.c>=0&&p.c<E.W;
+ const start={r:u.r,c:u.c},from=xy(u),to=xy(v),dx=to.x-from.x,dy=to.y-from.y;
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],v0=ax(v);
+ const [dq,dr]=dirs.map(([q,r])=>({q,r,p:xy(off(v0.q+q,v0.r+r))})).sort((a,b)=>((b.p.x-to.x)*dx+(b.p.y-to.y)*dy)-((a.p.x-to.x)*dx+(a.p.y-to.y)*dy)).map(x=>[x.q,x.r])[0];
+ const occupied=E.occupiedCells(s,u);occupied.delete(key(v));if(v.returnCell)occupied.add(key(v.returnCell));
+ const hits=new Set([v]),canPush=!E.has(v,"unstoppable")&&!E.has(v,"ccImmune");
+ let landing={r:v.r,c:v.c},follow={...start},moved=0;
+ if(canPush)for(let i=1;i<=2;i++){const p=off(v0.q+dq*i,v0.r+dr*i);if(!inside(p))break;if(occupied.has(key(p))){for(const x of enemies(s,u,E))if(key(x)===key(p))hits.add(x);break}follow={...landing};landing=p;moved++}
+ const duration=.28+.13*moved;
+ if(moved){v.motion={r:v.r,c:v.c,start:s.time,end:s.time+duration};u.motion={r:u.r,c:u.c,start:s.time,end:s.time+duration};v.r=landing.r;v.c=landing.c;u.r=follow.r;u.c=follow.c;u.moveAt=s.time+duration;v.moveAt=Math.max(v.moveAt||0,s.time+duration)}
+ for(const x of hits)E.stun(s,x,1.25,u);
+ u.actionLockedUntil=Math.max(u.actionLockedUntil||0,s.time+duration);
+ E.schedule(s,u,duration,()=>{if(v.hp>0)E.spell(s,u,v,ad(E,u,[150,225,360]),"physical");s.zones.push({r:landing.r,c:landing.c,radius:0,start:s.time,end:s.time+.32,side:u.side,slam:true});for(const x of area(s,u,E,u,2)){E.effect(s,x,{kind:"taunt",source:u.id,duration:2,key:"ksante:taunt"});x.target=u.id}});
+}
 const skills={
+DA_KSante19:({state:s,unit:u,api:E})=>{const before=new Set(u.shields);E.shield(s,u,u,ap(E,u,[550,650,800]),4);u.ksanteShield=u.shields.find(x=>!before.has(x))||null;u.manaLockedUntil=u.ksanteShield?Infinity:s.time+.53;E.schedule(s,u,.25,()=>{const v=target(s,u,E);if(!v)return;if(E.distance(u,v)>1){if(!jump(s,u,E,v,.2))return;E.schedule(s,u,.2,()=>ksanteCharge(s,u,E,v))}else ksanteCharge(s,u,E,v)})},
+DA_Kaisa19:({state:s,unit:u})=>{u.as+=u.baseAs*.15;u.traitStacks.ASStacks++},
+DA_Karthus19:({state:s,unit:u,api:E})=>{u.manaLockedUntil=Infinity;u.traitStacks.Recasts=0;const n=ap(E,u,[440,660,1000]);function release(v,factor,delay){if(!v){u.manaLockedUntil=s.time;u.actionLockedUntil=s.time;return}const start=s.time;u.actionLockedUntil=start+delay; s.zones.push({kind:"karthusRequiem",target:v.id,start,end:start+delay+.12,impact:start+delay,side:u.side});E.schedule(s,u,delay,()=>{const x=v.hp>0&&!E.has(v,"untargetable")?v:target(s,u,E);if(!x){u.manaLockedUntil=s.time;return}E.spell(s,u,x,n*factor,"magic");if(x.hp<=0){const next=nearest(s,u,E,1)[0];if(next){u.target=next.id;u.traitStacks.Recasts++;release(next,factor*.7,.65);return}}u.manaLockedUntil=s.time;u.actionLockedUntil=s.time})}release(target(s,u,E),1,1.88)},
+DA_Katarina19:({state:s,unit:u,api:E})=>{const v=target(s,u,E);E.schedule(s,u,.12,()=>{s.zones.push({kind:"kataSpin",r:u.r,c:u.c,start:s.time,end:s.time+.32,side:u.side});for(const x of area(s,u,E,u,1)){E.effect(s,x,{kind:"captivated",duration:8,key:"kata:captivate"});E.spell(s,u,x,ap(E,u,[120,180,285]),"magic")}});E.schedule(s,u,.29,()=>{if(v?.hp>0){E.effect(s,v,{kind:"captivated",duration:8,key:"kata:captivate"});E.spell(s,u,v,ap(E,u,[240,360,610]),"magic");s.zones.push({kind:"kataStrike",r:v.r,c:v.c,start:s.time,end:s.time+.22,side:u.side})}})},
+
 DA_Janna19:({state:s,unit:u,api:E})=>{E.schedule(s,u,.14,()=>{const foes=enemies(s,u,E).sort((a,b)=>E.compareTargets(u,a,b)).slice(0,3);for(const v of foes)E.projectile(s,u,v,.24+E.pairDistance(u,v)*.12,()=>E.spell(s,u,v,ap(E,u,[155,250,9999]),"magic"),"jannaDragon");if(!u.jannaStorm&&u.casts>=tier(u,[4,4,1])){u.jannaStorm=true;u.traitStacks.Gale=1;const total=ap(E,u,[1950,3000,9000]);s.zones.push({kind:"jannaStorm",start:s.time,end:s.time+45,side:u.side});for(let i=1;i<=45;i++)E.schedule(s,u,i,()=>{for(const v of enemies(s,u,E))E.spell(s,u,v,total/45,"magic")},{persist:true})}})},
 DA_Jax19:({state:s,unit:u,api:E})=>{E.schedule(s,u,.45,()=>{const v=target(s,u,E);if(v){const dealt=E.spell(s,u,v,ap(E,u,[200,300,480]),"magic");E.heal(s,u,u,dealt*.2)}u.as+=u.baseAs*.15;u.traitStacks.ASStacks=(u.traitStacks.ASStacks||0)+1;if(u.edmUpgrade){const origin={r:u.r,c:u.c},a=xy(origin);for(const x of enemies(s,u,E).sort((a,b)=>E.compareTargets(u,a,b)).slice(0,2)){const b=xy(x),angle=Math.atan2(b.y-a.y,b.x-a.x),hits=rayHits(s,u,E,origin,angle,.48),length=10;s.zones.push({...origin,kind:"jaxLaser",angle,length,start:s.time,end:s.time+.25,side:u.side});hits.forEach((v,i)=>E.spell(s,u,v,ap(E,u,[50,75,115])*.6**i,"magic"))}}})},
 DA_Jinx19:({state:s,unit:u,api:E})=>{const bonus=Math.max(0,E.stat(u,"as")/u.baseAs-1),count=16+Math.floor((bonus+1e-8)/.35);u.traitStacks.Missiles=count;u.traitStacks.Fired=0;for(let i=0;i<count;i++)E.schedule(s,u,.10+2.10*i/Math.max(1,count-1),()=>{const foes=enemies(s,u,E).sort((a,b)=>E.compareTargets(u,a,b));if(!foes.length)return;const near=foes.filter(v=>E.distance(u,v)<=u.range),pool=near.length?near:[foes[0]],v=pool[Math.floor(s.random()*pool.length)];u.traitStacks.Fired++;E.projectile(s,u,v,.16+E.pairDistance(u,v)*.085,()=>E.spell(s,u,v,ad(E,u,[43,65,350])+ap(E,u,[6,9,30]),"physical"),"jinxRocket")})},
@@ -152,6 +177,10 @@ DA_Nidalee19:({state:s,unit:u,api:E})=>{if(u.form==="cougar"){const count=tier(u
 function base(s,E){for(const u of s.units){const t=timings[u.champ];if(!t)continue;u.attackMana=t.attackMana;u.manaRegen+=t.regen||0;if(u.champ==="DA_Bard19"&&u.items.includes(HORN)){u.bardHorn=true;u.maxMana+=130;u.attackMana+=HORN_BONUS_MANA}}}
 function setup(s,E){
 for(const u of s.units){
+ if(u.champ==="DA_KSante19"){const release=()=>{if(u.ksanteShield&&(!u.shields.includes(u.ksanteShield)||u.ksanteShield.amount<=1e-8)){u.ksanteShield=null;u.manaLockedUntil=Math.max(s.time,u.actionLockedUntil||0)}};E.on(u,"tick",release);E.on(u,"damaged",release);if(u.heartsteelBias){u.armor+=25;u.mr+=25;E.on(u,"attackHit",({target:v})=>{if(v.hp>0)E.hit(s,u,v,(E.stat(u,"armor")+E.stat(u,"mr"))*tier(u,[.5,.75,1.2]),"physical",false,{kind:"ksanteBonus"})})}}
+ if(u.champ==="DA_Kaisa19"){(u.traitStacks??={}).ASStacks=0;u.traitStacks.Missiles=0;E.on(u,"attack",({target:v})=>{if(u.attacks%3)return;for(let i=0;i<3;i++)E.schedule(s,u,.06+i*.09,()=>{const x=v.hp>0&&!E.has(v,"untargetable")?v:target(s,u,E);if(!x)return;u.traitStacks.Missiles++;E.projectile(s,u,x,.18+E.pairDistance(u,x)*.08,()=>E.spell(s,u,x,ad(E,u,[33,50,80])+ap(E,u,[6,9,15]),"physical"),"kaisaMissile")})})}
+ if(u.champ==="DA_Karthus19"){(u.traitStacks??={}).Recasts=0}
+
  if(u.champ==="DA_Janna19"){(u.traitStacks??={}).Gale=0}
  if(u.champ==="DA_Jax19"){(u.traitStacks??={}).ASStacks=0}
  if(u.champ==="DA_Jinx19"){(u.traitStacks??={}).Missiles=16;u.traitStacks.Fired=0}
