@@ -1,5 +1,6 @@
 (function(root){"use strict";
 const timings={
+DA_BaronNashor19:{cast:1.92,manaLock:1.91,effect:.5,attackMana:10,source:"https://tftflow.com/champions/set19/baron-nashor"},
 DA_19_Ahri:{cast:1.82,manaLock:1.82,attackMana:7,regen:2,effect:.52},
 DA_AkaliKDA19:{cast:.37,manaLock:.37,attackMana:10},
 DA_Akali_TrueDamage19:{cast:2.04,manaLock:2.04,attackMana:10},
@@ -17,14 +18,17 @@ function jump(s,u,E,v,duration){const occupied=new Set(E.living(s).filter(x=>x!=
 function line(s,u,E,start,end){const xy=p=>({x:p.c+(p.r&1)*.5,y:p.r*.8660254}),a=xy(start),b=xy(end),dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;return enemies(s,u,E).filter(v=>{const p=xy(v),t=len?((p.x-a.x)*dx+(p.y-a.y)*dy)/len:0;return t>=0&&t<=1&&Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)<=.48})}
 function zone(s,u,E,p,r,seconds,interval,fn){s.zones.push({r:p.r,c:p.c,radius:r,start:s.time,end:s.time+seconds,side:u.side});for(let t=interval;t<=seconds+1e-8;t+=interval)E.schedule(s,u,t,()=>fn(area(s,u,E,p,r)),{persist:true})}
 const skills={
+// Ensemble members are timed attack effects, not independently targetable units.
+DA_BaronNashor19:({state:s,unit:u,api:E})=>{E.schedule(s,u,.5,()=>{const vs=enemies(s,u,E);if(!vs.length)return;for(const v of vs){E.stun(s,v,1,u);E.spell(s,u,v,ad(E,u,[550,825,2475])/vs.length,"physical");E.spell(s,u,v,ap(E,u,[650,1000,3000])/vs.length,"magic")}const start=s.time;s.zones.push({r:u.r,c:u.c,radius:0,start,end:start+3,side:u.side,ensemble:true,owner:u.id});for(let j=0;j<4;j++)for(let k=0;k<8;k++)E.schedule(s,u,.2+j*.65+k*.035,()=>{const list=enemies(s,u,E).sort((a,b)=>a.id-b.id);const v=list[k%list.length];if(v)E.projectile(s,u,v,.18,()=>E.spell(s,u,v,ad(E,u,[35,55,250]),"physical"),"note")},{persist:true})})},
+
 // Pack A: damage coefficients from the repository's 19.1 snapshot.
 // Unpublished sub-hit spacing, geometry and flow movement multiplier are estimates.
 DA_19_Ahri:({state:s,unit:u,api:E})=>{
- const count=u.foxFires??6,flow=count>=14,v=target(s,u,E);if(!v)return;
+ const count=u.foxFires??6,flow=count>=14,v=target(s,u,E);if(!v)return;u.foxVisible=count;
  const launch=(x,amount,style)=>E.projectile(s,u,x,.12+E.distance(u,x)*.045,()=>{const hitTarget=x.hp>0?x:target(s,u,E);if(hitTarget)E.spell(s,u,hitTarget,amount,"magic")},style);
  if(flow)E.schedule(s,u,.52,()=>launch(v,ap(E,u,[235,350,2000]),"heart"));
- for(let j=0;j<count;j++)E.schedule(s,u,.52+j*(.95/Math.max(1,count-1)),()=>{let x=v.hp>0?v:target(s,u,E);if(!x)return;if(flow){const vs=area(s,u,E,x,2).sort((a,b)=>a.id-b.id);x=vs[j%vs.length]||x}launch(x,ap(E,u,[28,42,400]),"foxfire")});
- E.schedule(s,u,1.82,()=>{u.foxFires=Math.min(14,count+tier(u,[2,2,4]));u.traitStacks.FoxFire=u.foxFires;if(u.foxFires===14)u.moveSpeed=1.5});
+ for(let j=0;j<count;j++)E.schedule(s,u,.52+j*(.95/Math.max(1,count-1)),()=>{u.foxVisible=Math.max(0,count-j-1);let x=v.hp>0?v:target(s,u,E);if(!x)return;if(flow){const vs=area(s,u,E,x,2).sort((a,b)=>a.id-b.id);x=vs[j%vs.length]||x}launch(x,ap(E,u,[28,42,400]),"foxfire")});
+ E.schedule(s,u,1.82,()=>{u.foxFires=Math.min(14,count+tier(u,[2,2,4]));u.traitStacks.FoxFire=u.foxFires;u.foxVisible=u.foxFires;if(u.foxFires===14)u.moveSpeed=1.5});
 },
 DA_AkaliKDA19:({state:s,unit:u,api:E})=>{
  const start={r:u.r,c:u.c},vs=enemies(s,u,E);if(!vs.length)return;
