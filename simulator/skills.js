@@ -17,6 +17,24 @@ const area=(s,u,E,p,r)=>enemies(s,u,E).filter(v=>E.distance(p,v)<=r);
 function jump(s,u,E,v,duration){const occupied=new Set(E.living(s).filter(x=>x!==u).map(x=>x.r*E.W+x.c));const p=E.neighbors(v).filter(p=>!occupied.has(p.r*E.W+p.c)).sort((a,b)=>E.distance(u,a)-E.distance(u,b)||a.r-b.r||a.c-b.c)[0];if(!p)return false;u.motion={r:u.r,c:u.c,start:s.time,end:s.time+duration,jump:true};u.r=p.r;u.c=p.c;return true}
 function line(s,u,E,start,end){const xy=p=>({x:p.c+(p.r&1)*.5,y:p.r*.8660254}),a=xy(start),b=xy(end),dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;return enemies(s,u,E).filter(v=>{const p=xy(v),t=len?((p.x-a.x)*dx+(p.y-a.y)*dy)/len:0;return t>=0&&t<=1&&Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)<=.48})}
 function zone(s,u,E,p,r,seconds,interval,fn){s.zones.push({r:p.r,c:p.c,radius:r,start:s.time,end:s.time+seconds,side:u.side});for(let t=interval;t<=seconds+1e-8;t+=interval)E.schedule(s,u,t,()=>fn(area(s,u,E,p,r)),{persist:true})}
+// Akali: search straight hex rays originating no further than one hex away.
+function akaliRoute(s,u,E){
+ const vs=enemies(s,u,E),origin={r:u.r,c:u.c},key=p=>p.r*E.W+p.c;
+ const byCell=new Map(vs.map(v=>[key(v),v])),occupied=new Set(E.living(s).filter(v=>v!==u).map(key));
+ const axial=p=>({q:p.c-(p.r-(p.r&1))/2,r:p.r}),offset=(q,r)=>({r,c:q+(r-(r&1))/2});
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],inside=p=>p.r>=0&&p.r<E.H&&p.c>=0&&p.c<E.W;
+ const candidates=[];
+ for(const start of [origin,...E.neighbors(origin)])for(const [dq,dr] of dirs){
+  const z=axial(start),ray=[],hits=[];
+  for(let i=0;i<E.W+E.H;i++){const p=offset(z.q+i*dq,z.r+i*dr);if(!inside(p))break;ray.push(p);const v=byCell.get(key(p));if(v)hits.push({v,i})}
+  if(!hits.length)continue;
+  const last=hits[hits.length-1],cells=ray.slice(0,last.i+1);
+  // Land just beyond the final target when possible; never occupy a living unit's cell.
+  const landing=ray.slice(last.i+1).find(p=>!occupied.has(key(p)))||E.neighbors(last.v).filter(p=>!occupied.has(key(p))).sort((a,b)=>{const x=axial(a),y=axial(b);return ((y.q-z.q)*dq+(y.r-z.r)*dr)-((x.q-z.q)*dq+(x.r-z.r)*dr)||E.distance(origin,a)-E.distance(origin,b)||key(a)-key(b)})[0]||origin;
+  candidates.push({start,cells,hit:hits.map(x=>x.v),landing,fresh:hits.filter(x=>!u.paintedEnemies?.has(x.v.id)&&!u.paintedHexes?.has(key(x.v))).length});
+ }
+ return candidates.sort((a,b)=>b.fresh-a.fresh||E.distance(origin,a.start)-E.distance(origin,b.start)||b.hit.length-a.hit.length||a.cells.length-b.cells.length||key(a.start)-key(b.start))[0];
+}
 const skills={
 // Ensemble members are timed attack effects, not independently targetable units.
 DA_BaronNashor19:({state:s,unit:u,api:E})=>{E.schedule(s,u,.5,()=>{const vs=enemies(s,u,E);if(!vs.length)return;for(const v of vs){E.stun(s,v,1,u);E.spell(s,u,v,ad(E,u,[550,825,2475])/vs.length,"physical");E.spell(s,u,v,ap(E,u,[650,1000,3000])/vs.length,"magic")}const start=s.time;s.zones.push({r:u.r,c:u.c,radius:0,start,end:start+3,side:u.side,ensemble:true,owner:u.id});for(let j=0;j<4;j++)for(let k=0;k<8;k++)E.schedule(s,u,.2+j*.65+k*.035,()=>{const list=enemies(s,u,E).sort((a,b)=>a.id-b.id);const v=list[k%list.length];if(v)E.projectile(s,u,v,.18,()=>E.spell(s,u,v,ad(E,u,[35,55,250]),"physical"),"note")},{persist:true})})},
@@ -31,13 +49,11 @@ DA_19_Ahri:({state:s,unit:u,api:E})=>{
  E.schedule(s,u,1.82,()=>{u.foxFires=Math.min(14,count+tier(u,[2,2,4]));u.traitStacks.FoxFire=u.foxFires;u.foxVisible=u.foxFires;if(u.foxFires===14)u.moveSpeed=1.5});
 },
 DA_AkaliKDA19:({state:s,unit:u,api:E})=>{
- const start={r:u.r,c:u.c},vs=enemies(s,u,E);if(!vs.length)return;
  u.paintedHexes??=new Set();u.paintedEnemies??=new Set();
- const choices=vs.map(v=>({v,hit:line(s,u,E,start,v)})).sort((a,b)=>b.hit.filter(x=>!u.paintedEnemies.has(x.id)).length-a.hit.filter(x=>!u.paintedEnemies.has(x.id)).length||b.hit.length-a.hit.length||E.distance(u,b.v)-E.distance(u,a.v)||a.v.id-b.v.id);
- const chosen=choices[0],end={r:chosen.v.r,c:chosen.v.c},cells=[];
- const xy=p=>({x:p.c+(p.r&1)*.5,y:p.r*.8660254}),o=xy(start),z=xy(end),dx=z.x-o.x,dy=z.y-o.y,den=dx*dx+dy*dy||1;
- for(let r=0;r<E.H;r++)for(let c=0;c<E.W;c++){const p=xy({r,c}),t=((p.x-o.x)*dx+(p.y-o.y)*dy)/den;if(t>=0&&t<=1&&Math.hypot(p.x-o.x-t*dx,p.y-o.y-t*dy)<=.48)cells.push({r,c})}
- jump(s,u,E,chosen.v,.30);
+ const chosen=akaliRoute(s,u,E);if(!chosen)return;const cells=chosen.cells;
+ const origin={r:u.r,c:u.c},landing=chosen.landing;
+ u.motion={...origin,start:s.time,end:s.time+.30,via:chosen.start,viaFraction:.18};
+ u.r=landing.r;u.c=landing.c;
  E.schedule(s,u,.30,()=>{const n=ad(E,u,[70,105,5000])+ap(E,u,[10,15,999]);for(const x of chosen.hit){if(x.hp<=0)continue;E.spell(s,u,x,n,"physical");u.paintedEnemies.add(x.id)}for(const p of cells){u.paintedHexes.add(p.r*E.W+p.c);s.zones.push({...p,radius:0,start:s.time,end:60,side:u.side,paint:true})}if(u.casts%3===0){for(const x of enemies(s,u,E).filter(x=>u.paintedEnemies.has(x.id)||u.paintedHexes.has(x.r*E.W+x.c)))E.spell(s,u,x,n*3.25,"physical");u.paintedEnemies.clear();u.paintedHexes.clear();s.zones=s.zones.filter(z=>!z.paint||z.side!==u.side)}});
 },
 DA_Akali_TrueDamage19:({state:s,unit:u,api:E})=>{
@@ -54,5 +70,5 @@ DA_Nidalee19:({state:s,unit:u,api:E})=>{if(u.form==="cougar"){const count=tier(u
 };
 function base(s,E){for(const u of s.units){const t=timings[u.champ];if(!t)continue;u.attackMana=t.attackMana;u.manaRegen+=t.regen||0}}
 function setup(s,E){for(const u of s.units){if(u.champ==="DA_19_Ahri"){u.foxFires=6;u.traitStacks??={};u.traitStacks.FoxFire=6}if(u.champ==="DA_AkaliKDA19")E.on(u,"tick",()=>{for(const v of enemies(s,u,E)){const painted=u.paintedEnemies?.has(v.id)||u.paintedHexes?.has(v.r*E.W+v.c);E.effect(s,v,{kind:"stat",stat:"vulnerable",value:painted?.1:0,duration:.1,key:"akali:paint:"+u.id})}})}for(const u of s.units)if(u.champ==="DA_Locke19"){u.marks={};E.on(u,"attackHit",({target})=>E.spell(s,u,target,ap(E,u,[50,75,500]),"magic",{canCrit:false}))}}
-root.TFTSkills=skills;root.TFTSkillKit={timings,base,setup,zone,jump,line,area,target};
+root.TFTSkills=skills;root.TFTSkillKit={timings,base,setup,zone,jump,line,area,target,akaliRoute};
 })(globalThis);
